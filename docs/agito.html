@@ -343,231 +343,676 @@
       font-weight:600;
     }
 
-    /* TOKEN SIMULATOR & BLUEPRINT INSPECTOR */
+    /* 100VH WORKSTATION LAYOUT & DENSITY ENGINE (SECTION 05) */
     :root {
       --token-primary: #5D2BC7;
       --token-primary-subtle: #f5f3ff;
       --token-primary-border: #ddd6fe;
       --token-radius: 4px;
     }
-    .token-sim-toolbar {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding: 0.75rem 1.25rem;
+    .engine-toolbar {
+      padding: 10px 16px;
       background: #fafafa;
       border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .control-label {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-    }
-    .token-sim-group {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-    }
-    .token-sim-label {
-      color: #71717a;
+      font-size: 10px;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      color: #71717a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
     }
-    .token-color-picker {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .token-color-btn {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      outline: 1px solid #d4d4d8;
-      cursor: pointer;
-      padding: 0;
-      transition: transform 0.15s ease, outline-color 0.15s ease;
-    }
-    .token-color-btn:hover {
-      transform: scale(1.15);
-    }
-    .token-color-btn.active {
-      outline: 2px solid var(--token-primary);
-      transform: scale(1.1);
-    }
-    .token-radius-picker {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-    .token-pill-btn {
-      font-family: ui-monospace, monospace;
-      font-size: 10.5px;
-      padding: 3px 8px;
+    .segmented-control {
+      display: inline-flex;
+      background: #f4f4f5;
+      padding: 2px;
+      border-radius: 6px;
       border: 1px solid #e4e4e7;
-      background: #ffffff;
+    }
+    .seg-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border: none;
+      background: transparent;
       color: #71717a;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
-    }
-    .token-pill-btn:hover {
-      color: #18181b;
-      border-color: #a1a1aa;
-    }
-    .token-pill-btn.active {
-      background: #18181b;
-      color: #ffffff;
-      border-color: #18181b;
-      font-weight: 600;
-    }
-    .token-sim-divider {
-      width: 1px;
-      height: 18px;
-      background: #e4e4e7;
-    }
-    .blueprint-group {
-      margin-left: auto;
-    }
-    .blueprint-toggle-btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
+      gap: 5px;
+    }
+    .seg-btn:hover {
+      color: #18181b;
+    }
+    .seg-btn.active {
+      background: #ffffff;
+      color: #18181b;
+      font-weight: 600;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .caliper-btn {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
       font-weight: 600;
       padding: 4px 10px;
       border: 1px solid #d4d4d8;
       background: #ffffff;
-      color: #18181b;
+      color: #52525b;
       border-radius: 4px;
       cursor: pointer;
       transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-    .blueprint-toggle-btn:hover {
-      border-color: var(--token-primary);
-      color: var(--token-primary);
+    .caliper-btn:hover {
+      border-color: #5D2BC7;
+      color: #5D2BC7;
     }
-    .blueprint-toggle-btn.active {
+    .caliper-btn.active {
       background: #18181b;
       color: #ffffff;
       border-color: #18181b;
     }
-    .blueprint-indicator {
-      font-size: 10px;
-      line-height: 1;
+    .workbench-stage {
+      padding: 16px;
+      background: #f4f4f6;
+      position: relative;
     }
-    @media (max-width: 768px) {
-      .token-sim-toolbar {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.75rem;
-      }
-      .token-sim-divider {
-        display: none;
-      }
-      .blueprint-group {
-        margin-left: 0;
-      }
+    .workbench-stage[data-density="compact"] {
+      --cell-py: 4px;
+      --cell-font: 11.5px;
+      --th-font: 10px;
+      --th-py: 6px;
+      --control-h: 30px;
+      --row-h: 32px;
+      --tag-scale: 0.9;
+      --kpi-num: 15px;
+      --form-h: 30px;
     }
-
-    /* TOKEN DYNAMICS & BLUEPRINT OVERLAYS */
-    .token-primary-fill {
-      fill: var(--token-primary, #5D2BC7);
-      transition: fill 0.2s ease;
+    .workbench-stage[data-density="default"] {
+      --cell-py: 8px;
+      --cell-font: 12.5px;
+      --th-font: 10.5px;
+      --th-py: 8px;
+      --control-h: 36px;
+      --row-h: 40px;
+      --tag-scale: 1;
+      --kpi-num: 18px;
+      --form-h: 36px;
     }
-    .token-primary-stroke {
-      stroke: var(--token-primary, #5D2BC7);
-      transition: stroke 0.2s ease;
+    .workbench-stage.caliper-active .caliper-marker {
+      display: flex !important;
     }
-    .token-primary-text {
-      fill: var(--token-primary, #5D2BC7);
-      transition: fill 0.2s ease;
+    .workbench-stage.caliper-active .cad-caliper-box {
+      outline: 1px dashed #5D2BC7 !important;
+      outline-offset: -1px;
     }
-    .floorplan-tag {
-      color: var(--token-primary, #5D2BC7);
-      background: var(--token-primary-subtle, #f5f3ff);
-      transition: color 0.2s ease, background-color 0.2s ease;
-    }
-    .token-radius-target {
-      rx: var(--token-radius, 2px);
-      transition: rx 0.2s ease;
-    }
-
-    /* BLUEPRINT MODE STYLING */
-    .blueprint-grid-bg {
-      display: none;
-    }
-    .blueprint-overlay {
-      display: none;
-    }
-    .blueprint-active .blueprint-grid-bg {
-      display: block;
-    }
-    .blueprint-active .blueprint-overlay {
-      display: block;
-    }
-    .blueprint-active .floorplan-diagram {
+    .workstation-frame {
       background: #ffffff;
-      border-color: #a1a1aa;
-      box-shadow: 0 0 0 1px #e4e4e7;
+      border: 1px solid #d4d4d8;
+      border-radius: 6px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 480px;
+      position: relative;
     }
-
-    /* FLOORPLAN FILTER & ZOOM TABS */
-    .floorplan-nav-strip {
+    .ws-topbar {
+      height: 44px;
+      border-bottom: 1px solid #e4e4e7;
+      background: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .ws-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .ws-brand-dot {
+      width: 10px;
+      height: 10px;
+      background: #5D2BC7;
+      border-radius: 50%;
+    }
+    .ws-brand-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #18181b;
+      letter-spacing: -0.01em;
+    }
+    .ws-nav-crumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: #71717a;
+    }
+    .ws-nav-crumbs span.active {
+      color: #18181b;
+      font-weight: 600;
+    }
+    .ws-top-actions {
       display: flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 12px;
-      background: #fafafa;
-      border-top: 1px solid #e4e4e7;
-      border-bottom: 1px solid #e4e4e7;
-      flex-wrap: wrap;
     }
-    .floorplan-nav-label {
+    .ws-badge {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 10px;
-      font-weight: 600;
-      color: #71717a;
-      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      background: #f4f4f5;
+      color: #52525b;
+      border-radius: 3px;
+      font-weight: 500;
     }
-    .floorplan-nav-tabs {
+    .caliper-marker {
+      display: none;
+      position: absolute;
+      background: #18181b;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      padding: 1px 5px;
+      border-radius: 2px;
+      z-index: 100;
+      pointer-events: none;
+      white-space: nowrap;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+    .floorplan-view {
+      display: none;
+      flex: 1;
+      overflow: hidden;
+      flex-direction: column;
+    }
+    .floorplan-view.active {
       display: flex;
-      align-items: center;
-      gap: 4px;
-      flex-wrap: wrap;
     }
-    .floorplan-nav-btn {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      font-weight: 600;
-      padding: 4px 8px;
+    .ov-kpi-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 10px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #e4e4e7;
+      flex-shrink: 0;
+    }
+    .ov-kpi-card {
+      background: #ffffff;
       border: 1px solid #e4e4e7;
       border-radius: 4px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: border-color 0.15s ease;
+    }
+    .ov-kpi-card:hover {
+      border-color: #5D2BC7;
+    }
+    .ov-kpi-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      color: #71717a;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .ov-kpi-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: var(--kpi-num, 16px);
+      font-weight: 700;
+      color: #18181b;
+      letter-spacing: -0.02em;
+    }
+    .ov-split-body {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .ov-left-queue {
+      width: 60%;
+      border-right: 1px solid #e4e4e7;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
       background: #ffffff;
+      position: relative;
+    }
+    .ov-right-audit {
+      width: 40%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: #fafafa;
+      position: relative;
+    }
+    .panel-subhead {
+      height: 32px;
+      padding: 0 12px;
+      background: #fafafa;
+      border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .panel-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #52525b;
+      letter-spacing: 0.04em;
+    }
+    .dense-table-container {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: auto;
+    }
+    .ws-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: var(--cell-font, 12px);
+    }
+    .ws-table th {
+      position: sticky;
+      top: 0;
+      background: #fafafa;
+      padding: var(--th-py, 7px) 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: var(--th-font, 10px);
+      font-weight: 600;
+      color: #71717a;
+      border-bottom: 1px solid #e4e4e7;
+      white-space: nowrap;
+      z-index: 10;
+    }
+    .ws-table td {
+      padding: var(--cell-py, 6px) 10px;
+      border-bottom: 1px solid #f4f4f5;
+      color: #18181b;
+      white-space: nowrap;
+      height: var(--row-h, 34px);
+    }
+    .ws-table tr:hover td {
+      background: #f8fafc;
+    }
+    .col-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 600;
+    }
+    .badge-status {
+      display: inline-block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 1px 6px;
+      border-radius: 3px;
+      transform: scale(var(--tag-scale, 1));
+      transform-origin: left center;
+    }
+    .badge-status.active {
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+    }
+    .badge-status.pending {
+      background: #fffbeb;
+      color: #b45309;
+      border: 1px solid #fde68a;
+    }
+    .badge-status.review {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+    .audit-feed {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .audit-item {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      font-size: 11px;
+    }
+    .audit-item-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      color: #71717a;
+    }
+    .audit-actor {
+      font-weight: 600;
+      color: #18181b;
+    }
+    .fl-filter-bar {
+      padding: 8px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .ws-input {
+      height: var(--control-h, 32px);
+      padding: 0 10px;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      color: #18181b;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    .ws-input:focus {
+      border-color: #5D2BC7;
+    }
+    .ws-btn-primary {
+      height: var(--control-h, 32px);
+      padding: 0 12px;
+      background: #5D2BC7;
+      color: #ffffff;
+      border: none;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: opacity 0.15s ease;
+    }
+    .ws-btn-primary:hover {
+      opacity: 0.9;
+    }
+    .ws-btn-secondary {
+      height: var(--control-h, 32px);
+      padding: 0 10px;
+      background: #ffffff;
+      color: #52525b;
+      border: 1px solid #d4d4d8;
+      border-radius: 4px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .frozen-col {
+      position: sticky;
+      right: 0;
+      background: #ffffff;
+      border-left: 1px solid #e4e4e7;
+      box-shadow: -2px 0 5px rgba(0,0,0,0.03);
+      z-index: 5;
+    }
+    .ws-table th.frozen-col {
+      z-index: 15;
+      background: #fafafa;
+    }
+    .ws-footer-ledger {
+      height: 36px;
+      border-top: 1px solid #e4e4e7;
+      background: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-shrink: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      color: #71717a;
+    }
+    .fl-object-header {
+      padding: 12px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #e4e4e7;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .entity-title-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .entity-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9.5px;
+      color: #5D2BC7;
+      font-weight: 600;
+    }
+    .entity-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: #18181b;
+      letter-spacing: -0.01em;
+    }
+    .sub-tabs-strip {
+      height: 32px;
+      border-bottom: 1px solid #e4e4e7;
+      background: #ffffff;
+      padding: 0 16px;
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .sub-tab {
+      font-size: 11.5px;
+      font-weight: 500;
       color: #71717a;
       cursor: pointer;
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: center;
+    }
+    .sub-tab.active {
+      color: #18181b;
+      font-weight: 600;
+    }
+    .sub-tab.active::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #5D2BC7;
+    }
+    .form-3col-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    .form-card-col {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .form-col-title {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      color: #18181b;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      border-bottom: 1px solid #f4f4f5;
+      padding-bottom: 6px;
+    }
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .form-label {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      color: #71717a;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+    .form-val-box {
+      height: var(--form-h, 32px);
+      padding: 0 8px;
+      background: #fafafa;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      font-size: 12px;
+      color: #18181b;
+    }
+    .fl-analytical-split {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+    .an-left-dossiers {
+      width: 35%;
+      border-right: 1px solid #e4e4e7;
+      background: #fafafa;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .an-right-calc {
+      width: 65%;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .dossier-card {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e4e4e7;
+      cursor: pointer;
+      background: #fafafa;
+      transition: background 0.15s ease;
+    }
+    .dossier-card:hover {
+      background: #ffffff;
+    }
+    .dossier-card.selected {
+      background: #ffffff;
+      border-left: 3px solid #5D2BC7;
+    }
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #18181b;
+      margin-bottom: 3px;
+    }
+    .dossier-delta {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 600;
+      color: #047857;
+    }
+    .matrix-grid-view {
+      display: none;
+      flex: 1;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 12px;
+      overflow-y: auto;
+      background: #f4f4f6;
+    }
+    .matrix-grid-view.active {
+      display: grid;
+    }
+    .matrix-thumb-card {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 6px;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
       transition: all 0.15s ease;
     }
-    .floorplan-nav-btn:hover {
-      background: #f4f4f6;
+    .matrix-thumb-card:hover {
+      border-color: #5D2BC7;
+      box-shadow: 0 4px 12px rgba(93, 43, 199, 0.08);
+    }
+    .matrix-thumb-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .matrix-thumb-title {
+      font-size: 12px;
+      font-weight: 700;
       color: #18181b;
-      border-color: #d4d4d8;
     }
-    .floorplan-nav-btn.active {
-      background: var(--token-primary, #5D2BC7);
-      color: #ffffff;
-      border-color: var(--token-primary, #5D2BC7);
+    .matrix-thumb-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 9px;
+      font-weight: 600;
+      color: #5D2BC7;
+      background: #f5f3ff;
+      border: 1px solid #ddd6fe;
+      padding: 1px 5px;
+      border-radius: 3px;
     }
-    #floorplan-inspector-canvas[data-active-floorplan="01"] .floorplan-specimen:not([data-floorplan-id="01"]),
-    #floorplan-inspector-canvas[data-active-floorplan="02"] .floorplan-specimen:not([data-floorplan-id="02"]),
-    #floorplan-inspector-canvas[data-active-floorplan="03"] .floorplan-specimen:not([data-floorplan-id="03"]),
-    #floorplan-inspector-canvas[data-active-floorplan="04"] .floorplan-specimen:not([data-floorplan-id="04"]) {
-      display: none;
-    }
-    #floorplan-inspector-canvas[data-active-floorplan="01"] .floorplan-gallery,
-    #floorplan-inspector-canvas[data-active-floorplan="02"] .floorplan-gallery,
-    #floorplan-inspector-canvas[data-active-floorplan="03"] .floorplan-gallery,
-    #floorplan-inspector-canvas[data-active-floorplan="04"] .floorplan-gallery {
-      grid-template-columns: 1fr;
+    .matrix-diagram-box {
+      height: 120px;
+      background: #fafafa;
+      border: 1px dashed #d4d4d8;
+      border-radius: 4px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
     }
 
     /* SPECIMEN VIEW SWITCHER */
@@ -1168,6 +1613,799 @@
       color: #5D2BC7;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     }
+
+    /* MASTER CANVAS CAD VIEWPORT ENGINE & EIGHTSHAPES ARCHITECTURAL SPECIMEN */
+    .cad-hud-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hud-coords {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #71717a;
+      padding: 3px 8px;
+      background: #ffffff;
+      border: 1px solid #eeeff2;
+      border-radius: 9999px;
+      min-width: 140px;
+      text-align: center;
+    }
+    .hud-zoom-group {
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      border: 1px solid #eeeff2;
+      border-radius: 9999px;
+      padding: 2px 4px;
+    }
+    .hud-btn {
+      background: transparent;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, monospace;
+      font-size: 12px;
+      font-weight: 600;
+      color: #52525b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .hud-btn:hover {
+      background: #f4f4f6;
+      color: #000000;
+    }
+    .hud-zoom-label {
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      color: #18181b;
+      font-weight: 600;
+      min-width: 38px;
+      text-align: center;
+    }
+    .hud-btn-action {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border: 1px solid #eeeff2;
+      background: #ffffff;
+      color: #52525b;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .hud-btn-action:hover {
+      background: #f4f4f6;
+      color: #000000;
+      border-color: #e4e4e7;
+    }
+    .cad-viewport {
+      position: relative;
+      width: 100%;
+      height: 520px;
+      background-color: #0c0d0f;
+      background-image: 
+        radial-gradient(circle at 50% 50%, rgba(93, 43, 199, 0.04) 0%, transparent 70%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 40px 40px, 40px 40px;
+      overflow: hidden;
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      border-bottom: 1px solid #eeeff2;
+    }
+    .cad-viewport.is-dragging {
+      cursor: grabbing;
+    }
+    .cad-viewport:fullscreen {
+      height: 100vh !important;
+      background-color: #0c0d0f !important;
+    }
+    .cad-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3840px;
+      height: 1200px;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+    .cad-stage.is-animating {
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cad-canvas-img {
+      display: block;
+      width: 3840px;
+      height: 1200px;
+      pointer-events: none;
+    }
+    .cad-pin {
+      position: absolute;
+      z-index: 20;
+      transform: translate(-50%, -50%);
+    }
+    .cad-pin-pill {
+      width: 26px;
+      height: 26px;
+      background: #18181b;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.1);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, box-shadow 0.2s ease;
+      outline: none;
+      padding: 0;
+    }
+    .cad-pin-pill:hover,
+    .cad-pin-pill.active {
+      background: #5D2BC7;
+      transform: scale(1.2);
+      box-shadow: 0 6px 18px rgba(93, 43, 199, 0.45), 0 0 0 2px #ffffff;
+    }
+    .token-rule {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #5D2BC7;
+      white-space: nowrap;
+    }
+    .risk-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10.5px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 2px 7px;
+      border-radius: 9999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* HERO ARCHITECTURAL SPECIMEN PLATE (EIGHTSHAPES STYLE) */
+    .specimen-plate-container {
+      width: 100%;
+      background: #ffffff;
+      border: 1px solid #eeeff2;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.04), 0 0 0 1px rgba(0, 0, 0, 0.02);
+      overflow: hidden;
+      margin-top: 2rem;
+      margin-bottom: 3rem;
+    }
+    .plate-header {
+      padding: 16px 24px;
+      border-bottom: 1px solid #f4f4f6;
+      background: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .plate-title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .plate-badge {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #52525b;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      padding: 3px 8px;
+      border-radius: 9999px;
+      letter-spacing: 0.03em;
+    }
+    .plate-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #000000;
+      letter-spacing: -0.015em;
+    }
+    .plate-meta-telemetry {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      color: #71717a;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .anatomy-toolbar {
+      padding: 10px 20px;
+      background: #fafafa;
+      border-bottom: 1px solid #f4f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .anatomy-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .anatomy-btn {
+      font-family: 'DM Sans', -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 400;
+      padding: 5px 12px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #71717a;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .anatomy-btn:hover {
+      background: #f4f4f6;
+      color: #000000;
+    }
+    .anatomy-btn.active {
+      background: #ffffff;
+      color: #000000;
+      font-weight: 600;
+      border-color: #e4e4e7;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .anatomy-hint {
+      font-size: 11.5px;
+      color: #a1a1aa;
+    }
+    .visual-stage {
+      position: relative;
+      width: 100%;
+      background: #09090b;
+      line-height: 0;
+      overflow: hidden;
+      border-bottom: 1px solid #eeeff2;
+    }
+    .specimen-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      opacity: 0.96;
+      transition: opacity 0.2s ease;
+    }
+    .anatomy-pin {
+      position: absolute;
+      width: 24px;
+      height: 24px;
+      background: #18181b;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 25;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), 0 0 0 1px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.15s ease, box-shadow 0.2s ease;
+      transform: translate(-50%, -50%);
+    }
+    .anatomy-pin:hover, .anatomy-pin.active {
+      background: #5D2BC7;
+      transform: translate(-50%, -50%) scale(1.18);
+      box-shadow: 0 6px 16px rgba(93, 43, 199, 0.4), 0 0 0 2px #ffffff;
+    }
+    .redline-box {
+      position: absolute;
+      border: 1.5px solid #5D2BC7;
+      background: rgba(93, 43, 199, 0.06);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .redline-box.active {
+      opacity: 1;
+    }
+    .redline-label {
+      position: absolute;
+      top: -22px;
+      left: 0;
+      background: #18181b;
+      color: #ffffff;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 4px;
+      white-space: nowrap;
+      line-height: normal;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .spec-table-wrap {
+      width: 100%;
+      background: #ffffff;
+      overflow-x: auto;
+      padding: 8px 12px 16px;
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      text-align: left;
+      font-size: 13px;
+    }
+    .spec-table th {
+      padding: 12px 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      color: #71717a;
+      border-bottom: 1px solid #eeeff2;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .spec-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #f4f4f6;
+      color: #18181b;
+      vertical-align: middle;
+      font-size: 13px;
+      line-height: 1.5;
+      transition: background-color 0.15s ease;
+    }
+    .spec-table tr {
+      cursor: pointer;
+    }
+    .spec-table tr:hover td {
+      background: #fafafa;
+    }
+    .spec-table tr.active td {
+      background: #f8f6fc;
+      border-bottom-color: #ede9fe;
+    }
+    .node-ref-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      background: #f4f4f5;
+      color: #18181b;
+      border-radius: 9999px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      border: 1px solid #e4e4e7;
+    }
+    .spec-table tr.active .node-ref-pill {
+      background: #5D2BC7;
+      color: #ffffff;
+      border-color: #5D2BC7;
+    }
+    .token-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #18181b;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .constraint-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #52525b;
+      white-space: nowrap;
+    }
+    .decision-narrative {
+      font-size: 12.5px;
+      color: #27272a;
+      line-height: 1.5;
+    }
+    .plate-footer {
+      padding: 12px 24px;
+      background: #fafafa;
+      border-top: 1px solid #f4f4f6;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #71717a;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .plate-footer strong {
+      color: #000000;
+      font-weight: 600;
+    }
+
+    /* SECTION 01: DUAL ARCHITECTURAL SPECIMEN & TOKEN DRIFT TELEMETRY */
+    .dual-specimen-stage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #eeeff2;
+      background: #fafafa;
+    }
+    @media (max-width: 860px) {
+      .dual-specimen-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+    .specimen-column {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      position: relative;
+    }
+    .specimen-column:first-child {
+      border-right: 1px solid #eeeff2;
+      background: #ffffff;
+    }
+    .specimen-column:last-child {
+      background: #fafafa;
+    }
+    .column-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .column-tag {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 9999px;
+      letter-spacing: 0.03em;
+    }
+    .tag-agency {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fecaca;
+    }
+    .tag-agito {
+      background: #f4f4f5;
+      color: #18181b;
+      border: 1px solid #e4e4e7;
+    }
+    .component-specimen-card {
+      background: #ffffff;
+      border: 1px solid #eeeff2;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.04);
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .specimen-column:first-child .component-specimen-card {
+      border-color: #fee2e2;
+      background: #fffdfd;
+    }
+    .specimen-column:last-child .component-specimen-card {
+      border-color: #e4e4e7;
+      background: #ffffff;
+    }
+    .spec-callout {
+      position: absolute;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 9.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      pointer-events: none;
+      white-space: nowrap;
+      transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      z-index: 5;
+    }
+    .callout-agency {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    .callout-agito {
+      background: #18181b;
+      color: #ffffff;
+    }
+    .token-bad {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .token-good {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: #18181b;
+      background: #f4f4f5;
+      border: 1px solid #e4e4e7;
+      padding: 2px 8px;
+      border-radius: 9999px;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .diff-arrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: #a1a1aa;
+      font-size: 11px;
+      padding: 0 4px;
+    }
+    .risk-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 10px;
+      color: #dc2626;
+      font-weight: 600;
+    }
+
+    /* STATE MACHINE SIMULATOR & SPECIFICITY CONTRAST */
+    .state-toolbar {
+      padding: 8px 16px;
+      background: #fafafa;
+      border-bottom: 1px solid #f4f4f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .state-label {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #71717a;
+      font-weight: 600;
+    }
+    .state-pills {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .state-btn {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      padding: 3px 9px;
+      border-radius: 4px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      color: #52525b;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .state-btn:hover {
+      background: #f4f4f6;
+      color: #000000;
+    }
+    .state-btn.active {
+      background: #18181b;
+      border-color: #18181b;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .stage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid #f4f4f6;
+    }
+    @media (max-width: 640px) {
+      .stage-grid { grid-template-columns: 1fr; }
+    }
+    .stage-col {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .stage-col:first-child {
+      border-right: 1px solid #f4f4f6;
+      background: #fffcfc;
+    }
+    .stage-col:last-child {
+      background: #ffffff;
+    }
+    .stage-col-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .col-title {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .col-badge {
+      font-family: ui-monospace, monospace;
+      font-size: 9.5px;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-weight: 600;
+    }
+    .col-badge-danger {
+      color: #dc2626;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+    }
+    .col-badge-success {
+      color: #047857;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+    }
+    .button-sandbox {
+      padding: 20px 14px;
+      background: #ffffff;
+      border-radius: 6px;
+      border: 1px solid #e4e4e7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 110px;
+      position: relative;
+    }
+    .btn-agency {
+      height: 38px;
+      padding: 0 21px;
+      background: #7B3FE4;
+      border-radius: 9px;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      box-shadow: 0 4px 14px rgba(123, 63, 228, 0.3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+      outline: none;
+    }
+    .btn-agency.state-hover {
+      background: #6a32cb;
+    }
+    .btn-agency.state-active {
+      background: #5a27b0;
+    }
+    .btn-agency.state-focus {
+      outline: none;
+      box-shadow: 0 4px 14px rgba(123, 63, 228, 0.3);
+    }
+    .btn-agency.state-disabled {
+      opacity: 0.45;
+      cursor: default;
+    }
+    .btn-agency.state-loading {
+      height: 42px;
+      padding: 0 26px;
+    }
+    .btn-agito {
+      height: 32px;
+      padding: 0 15px;
+      background: #5D2BC7;
+      border-radius: 4px;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      outline: none;
+      position: relative;
+    }
+    .btn-agito.state-hover {
+      background: #7339e8;
+    }
+    .btn-agito.state-active {
+      background: #4a21a3;
+      transform: scale(0.98);
+    }
+    .btn-agito.state-focus {
+      box-shadow: 0 0 0 2px #ffffff, 0 0 0 4px rgba(93, 43, 199, 0.4);
+    }
+    .btn-agito.state-disabled {
+      background: #f5f5f5;
+      color: rgba(0, 0, 0, 0.25);
+      border: 1px solid #d9d9d9;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+    .btn-agito.state-loading {
+      opacity: 0.85;
+      pointer-events: none;
+      padding-left: 28px;
+    }
+    .spinner-svg {
+      animation: spin 1s linear infinite;
+      display: inline-block;
+    }
+    @keyframes spin {
+      100% { transform: rotate(360deg); }
+    }
+    .state-verdict {
+      margin-top: 12px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.5;
+      padding: 7px 10px;
+      border-radius: 4px;
+    }
+    .verdict-danger {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .verdict-success {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+    }
+    .code-diff-wrap {
+      padding: 12px 16px;
+      background: #fafafa;
+      border-top: 1px solid #f4f4f6;
+    }
+    .code-diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .code-diff-grid { grid-template-columns: 1fr; }
+    }
+    .code-block {
+      background: #ffffff;
+      border: 1px solid #e4e4e7;
+      border-radius: 4px;
+      padding: 9px 11px;
+      font-family: ui-monospace, monospace;
+      font-size: 10.5px;
+      color: #18181b;
+      overflow-x: auto;
+    }
+    .code-header {
+      font-size: 10px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      display: flex;
+      justify-content: space-between;
+    }
   </style>
 </head>
 <body>
@@ -1296,22 +2534,149 @@
       </div>
     </div>
 
-    <!-- HERO PRODUCTION PLATE: 1920x1080 FULL HD WORKLIST RUNTIME -->
-    <div class="specimen-frame mount-case-specimen" style="margin-top: 2rem; margin-bottom: 3rem;">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Production Runtime · Agito Insurance Platform Worklist Specimen
-        </span>
-        <span class="specimen-pill specimen-pill-violet">
-          1920 × 1080 FHD · 100VH VIEWPORT LOCKED
-        </span>
+    <!-- HERO ARCHITECTURAL SPECIMEN PLATE: 1920x1080 FULL HD WORKLIST (EIGHTSHAPES ANATOMY & INVARIANT CONTRACT) -->
+    <div class="specimen-plate-container" id="hero-specimen-plate">
+      <!-- PLATE HEADER -->
+      <div class="plate-header">
+        <div class="plate-title-group">
+          <span class="plate-badge">SYSTEM ANATOMY · 01</span>
+          <span class="plate-title">Enterprise Worklist Runtime · Layout &amp; Token Invariant Specimen</span>
+        </div>
+        <div class="plate-meta-telemetry">
+          <span>FHD 1920×1080</span>
+          <span>·</span>
+          <span>100vh Locked Viewport</span>
+          <span>·</span>
+          <span style="color:#000000; font-weight:600;">core.json ➔ AntD v5</span>
+        </div>
       </div>
-      <div style="background:#09090b; padding:0; overflow:hidden; display:flex; justify-content:center; align-items:center;">
-        <img src="assets/agito-hero.png?v=1" alt="Agito Production Runtime Screen - 1920x1080 Worklist Ledger" style="width:100%; height:auto; display:block;" />
+
+      <!-- ANATOMY SELECTOR TOOLBAR -->
+      <div class="anatomy-toolbar">
+        <div class="anatomy-nav" role="tablist">
+          <button type="button" class="anatomy-btn active" data-ref="all">
+            <span>Tüm Anatomi</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="01">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">1</span>
+            <span>Topbar (48px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="02">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">2</span>
+            <span>Filtre Barı (40px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="03">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">3</span>
+            <span>Tablo Hücresi (38px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="04">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">4</span>
+            <span>Donuk Aksiyon Kolonu</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="05">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">5</span>
+            <span>Durum Göstergesi</span>
+          </button>
+        </div>
+        <span class="anatomy-hint">İşaretçilere veya satırlara tıklayarak mimari sözleşmeyi denetleyin</span>
       </div>
-      <div class="specimen-footer">
-        <span>Production Specimen: Agito Sigorta A.Ş. Worklist · 38px table cell height · 40px filter bar · Zero page-level scroll</span>
-        <span style="color:#18181b; font-weight:600;">Verified In-Repo Production Render</span>
+
+      <!-- VISUAL SPECIMEN CANVAS -->
+      <div class="visual-stage" id="hero-visual-stage">
+        <img src="assets/agito-hero.png?v=1" alt="Agito Production Runtime Screen - 1920x1080 Worklist Ledger" class="specimen-image" id="hero-specimen-img" />
+
+        <!-- ANATOMY PINS (REFINED CIRCULAR BADGES) -->
+        <div class="anatomy-pin" style="top: 2.2%; left: 16%;" data-pin="01" title="01 · Topbar Invariant">1</div>
+        <div class="anatomy-pin" style="top: 19.3%; left: 32%;" data-pin="02" title="02 · Filter Composite Bar">2</div>
+        <div class="anatomy-pin" style="top: 31.2%; left: 45%;" data-pin="03" title="03 · Master Table Row">3</div>
+        <div class="anatomy-pin" style="top: 31.2%; left: 96%;" data-pin="04" title="04 · Pinned Action Column">4</div>
+        <div class="anatomy-pin" style="top: 48.5%; left: 88%;" data-pin="05" title="05 · Status & Risk Indicator">5</div>
+
+        <!-- CAD REDLINE BOUNDING OVERLAYS -->
+        <!-- 01: Topbar (48px fixed) -->
+        <div class="redline-box" id="redline-01" style="top: 0; left: 0; width: 100%; height: 4.44%;">
+          <span class="redline-label">① TOPBAR: 48PX · metrics.headerHeight = 48 · FIXED</span>
+        </div>
+
+        <!-- 02: Filter Bar (40px) -->
+        <div class="redline-box" id="redline-02" style="top: 17.5%; left: 1.2%; width: 97.6%; height: 3.7%;">
+          <span class="redline-label">② FILTER COMPOSITE: 40PX · Input.controlHeight = 40</span>
+        </div>
+
+        <!-- 03: Table Row (38px high-density) -->
+        <div class="redline-box" id="redline-03" style="top: 29.5%; left: 1.2%; width: 97.6%; height: 3.52%;">
+          <span class="redline-label">③ TABLE ROW: 38PX · cellPaddingBlock = 8 · FONT: 14/22PX</span>
+        </div>
+
+        <!-- 04: Pinned Column (fixed: right) -->
+        <div class="redline-box" id="redline-04" style="top: 25.5%; right: 1.2%; width: 9.5%; height: 68%;">
+          <span class="redline-label" style="right:0; left:auto;">④ FROZEN ACTION: fixed: 'right' · OVERFLOW-X ISOLATION</span>
+        </div>
+
+        <!-- 05: Status / Tag Indicator -->
+        <div class="redline-box" id="redline-05" style="top: 47%; left: 84.5%; width: 8.5%; height: 3.2%;">
+          <span class="redline-label">⑤ TOKEN PILL: color.status.success · WCAG 4.5:1</span>
+        </div>
+      </div>
+
+      <!-- CONTRACT SPECIFICATION TABLE (EIGHTSHAPES ARCHITECTURAL LEDGER) -->
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width: 44px; text-align: center;">Ref</th>
+              <th style="width: 170px;">Mimari Düğüm</th>
+              <th style="width: 220px;">DTCG Token Sözleşmesi</th>
+              <th style="width: 180px;">Geometrik Invariant</th>
+              <th>Masadan Kaldırılan Karar (Eliminated Decision)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="01">
+              <td style="text-align: center;"><span class="node-ref-pill">1</span></td>
+              <td><strong>TopBar Header</strong></td>
+              <td><span class="token-tag">metrics.headerHeight = 48</span></td>
+              <td><span class="constraint-val">Height: 48px · Sabit Başlık</span></td>
+              <td class="decision-narrative">14 farklı üründeki keyfi başlık yükseklikleri kaldırıldı; platform genelinde tek tip kumanda paneli dayatıldı.</td>
+            </tr>
+            <tr data-row="02">
+              <td style="text-align: center;"><span class="node-ref-pill">2</span></td>
+              <td><strong>Filter Composite Bar</strong></td>
+              <td><span class="token-tag">Input.controlHeight = 40</span></td>
+              <td><span class="constraint-val">Height: 40px · 8px Grid Base</span></td>
+              <td class="decision-narrative">Arayüz geliştiricilerinin formlara keyfi padding vermesi engellendi; 40px floating-label arama standardı bağlandı.</td>
+            </tr>
+            <tr data-row="03">
+              <td style="text-align: center;"><span class="node-ref-pill">3</span></td>
+              <td><strong>Master Table Row</strong></td>
+              <td><span class="token-tag">Table.cellPaddingBlock = 8</span></td>
+              <td><span class="constraint-val">Height: 38px · Regular 400</span></td>
+              <td class="decision-narrative">Tablo içi satır kayması (CLS) sıfırlandı; 18 kolonluk aktüeryal verinin 100vh ekranda dikey taşma olmadan sığması sağlandı.</td>
+            </tr>
+            <tr data-row="04">
+              <td style="text-align: center;"><span class="node-ref-pill">4</span></td>
+              <td><strong>Frozen Action Column</strong></td>
+              <td><span class="token-tag">Table.column.fixed = 'right'</span></td>
+              <td><span class="constraint-val">Pinned Right · 0.5px Hairline</span></td>
+              <td class="decision-narrative">Yatay kaydırmada aksiyon butonlarının ekran dışına kaçması çözüldü; onay mekanizması sağ kenara kilitlendi.</td>
+            </tr>
+            <tr data-row="05">
+              <td style="text-align: center;"><span class="node-ref-pill">5</span></td>
+              <td><strong>Status Pill Indicator</strong></td>
+              <td><span class="token-tag">color.status.success.subtle</span></td>
+              <td><span class="constraint-val">Radius: 9999px · WCAG 4.5:1</span></td>
+              <td class="decision-narrative">Bileşen bazlı renk tercihi yasaklandı; MASAK/KVKK mevzuatına tam uyumlu semantik durum tokenları bağlandı.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PLATE FOOTER -->
+      <div class="plate-footer">
+        <div>Governance: <strong>14 Products · Zero Overrides</strong></div>
+        <div>Viewport: <strong>100vh Strict · Zero Page Scroll</strong></div>
+        <div>Source of Truth: <strong>core.json (DTCG Standard)</strong></div>
+        <div>Production: <strong>Wave 1 (40 Screens Delivered)</strong></div>
       </div>
     </div>
 
@@ -1405,149 +2770,344 @@
       </div>
     </div>
 
-    <!-- ARCHITECTURAL SPECIMEN: DUAL-VIEWPORT DIVERGENCE (GAVIN NELSON STANDARD) -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Architectural Specimen · Design-to-Code Divergence Contrast
-        </span>
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div class="specimen-view-switcher" role="tablist" aria-label="Specimen view mode">
-            <button type="button" class="specimen-view-btn active" data-specimen-view="split">Side-by-Side</button>
-            <button type="button" class="specimen-view-btn" data-specimen-view="agency">Agency Concept (✕ 13px Drift)</button>
-            <button type="button" class="specimen-view-btn" data-specimen-view="agito">Agito Contract (✓ 100vh Locked)</button>
-          </div>
-          <span class="specimen-pill specimen-pill-violet">
-            3X VELOCITY GAP ELIMINATED
-          </span>
+    <!-- ARCHITECTURAL SPECIMEN PLATE: ATOMIC DIVERGENCE & TOKEN DRIFT TELEMETRY -->
+    <div class="specimen-plate-container" id="divergence-specimen-plate">
+      <!-- PLATE HEADER -->
+      <div class="plate-header">
+        <div class="plate-title-group">
+          <span class="plate-badge">DRIFT TELEMETRY · 02</span>
+          <span class="plate-title">Design-to-Code Divergence · Policy Search Composite Specimen</span>
+        </div>
+        <div class="plate-meta-telemetry">
+          <span>Velocity: <strong>14h ➔ 2.5h / Screen</strong></span>
+          <span>·</span>
+          <span>Overrides: <strong>0 Custom CSS</strong></span>
+          <span>·</span>
+          <span style="color:#000000; font-weight:600;">core.json Parity</span>
         </div>
       </div>
 
-      <div class="specimen-grid-pair" id="specimen-divergence-grid" data-view="split">
-        <!-- SPECIMEN 01-A: AGENCY CONCEPT -->
-        <div class="specimen-column">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-            <span style="font-family:ui-monospace,monospace; font-size:11px; font-weight:600; color:#71717a;">
-              SPECIMEN 01-A · 1440PX AGENCY ARTBOARD
-            </span>
-            <span class="specimen-pill specimen-pill-danger">UNCONSTRAINED · 13PX DRIFT</span>
+      <!-- ANATOMY SELECTOR TOOLBAR -->
+      <div class="anatomy-toolbar">
+        <div class="anatomy-nav" role="tablist">
+          <button type="button" class="anatomy-btn active" data-ref="all">
+            <span>Tüm Sapmalar</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="01">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">1</span>
+            <span>Yükseklik (38px vs 40px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="02">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">2</span>
+            <span>İç Boşluk (13px vs 8px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="03">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">3</span>
+            <span>Köşe Yarıçapı (9px vs 4px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="04">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">4</span>
+            <span>Marka Rengi (#7B3FE4 vs #5D2BC7)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-ref="05">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">5</span>
+            <span>Geliştirme Hızı (14h vs 2.5h)</span>
+          </button>
+        </div>
+        <span class="anatomy-hint">Satırlara veya butonlara tıklayarak atomik sapmaları denetleyin</span>
+      </div>
+
+      <!-- DUAL ARCHITECTURAL STAGE (SIDE-BY-SIDE STRICT ARTIFACT) -->
+      <div class="dual-specimen-stage" id="divergence-stage">
+        <!-- COLUMN 1: AGENCY CONCEPT (AD-HOC FIGMA ARTIFACT) -->
+        <div class="specimen-column" id="col-agency">
+          <div class="column-header">
+            <span class="column-tag tag-agency">AJANS MODELİ · İZOLE FIGMA VEKTÖRÜ</span>
+            <span style="font-family:ui-monospace,monospace; font-size:10.5px; color:#b91c1c; font-weight:600;">14 CSS Override</span>
           </div>
 
-          <!-- FIGMA ASSET DROP-IN: Replace inner SVG or insert <img src="..." alt="Agency Specimen" style="width:100%; height:auto;" /> -->
-          <div style="border:1px solid #fecaca; border-radius:4px; background:#ffffff; padding:1rem; position:relative; overflow:hidden;">
-            <!-- Corner CAD crop marks -->
-            <span class="cad-dim" style="position:absolute; top:4px; left:6px;">+ 0,0</span>
-            <span class="cad-dim" style="position:absolute; top:4px; right:6px;">1440px +</span>
+          <div class="component-specimen-card" id="card-agency">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:12.5px; font-weight:600; color:#18181b;">Poliçe Sorgulama ve Filtreleme</span>
+              <span style="font-family:ui-monospace,monospace; font-size:10.5px; color:#b91c1c;">13px Ad-hoc Padding</span>
+            </div>
 
-            <!-- Mockup UI: Decorative Consumer Card with Broken Geometry -->
-            <div style="margin-top:0.75rem; border:1px solid #fca5a5; border-radius:9px; padding:13px; background:#fff5f5;">
-              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-                <span style="font-size:11px; font-weight:600; color:#991b1b;">Individual Life Policy #TR-994</span>
-                <span style="font-family:ui-monospace,monospace; font-size:9px; background:#fee2e2; color:#b91c1c; padding:2px 5px; border-radius:4px;">#7B3FE4 (ad-hoc hex)</span>
+            <div style="display:flex; gap:8px; position:relative;">
+              <!-- Agency Input (38px height, 13px padding, 9px radius) -->
+              <div style="flex:1; height:38px; background:#ffffff; border:1px solid #f87171; border-radius:9px; display:flex; align-items:center; padding:0 13px; font-size:12.5px; color:#b91c1c; position:relative;">
+                <span>POL-2026-88912 | Anadolu Lojistik</span>
+                <span class="spec-callout callout-agency" style="top:-18px; left:12px;" data-callout="02">PAD: 13PX</span>
+                <span class="spec-callout callout-agency" style="bottom:-18px; left:12px;" data-callout="01">HEIGHT: 38PX</span>
               </div>
-              <div style="font-size:12px; color:#7f1d1d; margin-bottom:10px;">₺24,500.00 / Annual Premium</div>
-              <div style="display:flex; gap:8px;">
-                <div style="height:38px; flex:1; background:#ffffff; border:1px solid #f87171; border-radius:9px; display:flex; align-items:center; padding:0 13px; font-size:11px; color:#991b1b;">
-                  <span>Custom Input (38px · 13px Pad)</span>
-                </div>
-                <div style="height:38px; width:70px; background:#dc2626; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:11px; color:#ffffff; font-weight:600;">
-                  Submit
-                </div>
-              </div>
-              <!-- Measurement Guides -->
-              <div style="margin-top:8px; display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:9px; color:#b91c1c;">
-                <span>|← 13px arbitrary padding →|</span>
-                <span>Radius: 9px (Un-tokenized)</span>
+
+              <!-- Agency Button (38px height, 9px radius, #7B3FE4) -->
+              <div style="height:38px; padding:0 16px; background:#7B3FE4; border-radius:9px; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:#ffffff; font-weight:600; box-shadow:0 4px 12px rgba(123,63,228,0.25); position:relative;">
+                Sorgula
+                <span class="spec-callout callout-agency" style="top:-18px; right:0;" data-callout="04">#7B3FE4</span>
+                <span class="spec-callout callout-agency" style="bottom:-18px; right:0;" data-callout="03">RADIUS: 9PX</span>
               </div>
             </div>
 
-            <div style="margin-top:0.85rem; font-family:ui-monospace,monospace; font-size:10px; color:#b91c1c; border-left:2px solid #f87171; padding-left:0.5rem; line-height:1.4;">
-              Failure mode: Single happy-path vector. No responsive behavior for 1920x1080 enterprise workstations; breaks on 18-col actuarial tables.
+            <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #fecaca; display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:10.5px; color:#b91c1c;">
+              <span>Geliştirme Maliyeti: 14h / Ekran</span>
+              <span>WCAG Kontrast Hatası</span>
             </div>
-          </div>
-
-          <div style="margin-top:0.75rem; font-family:ui-monospace,monospace; font-size:11px; color:#71717a; display:flex; justify-content:space-between;">
-            <span>Viewport: 1440px Fixed</span>
-            <span>Est. Dev Drag: 14h / view</span>
           </div>
         </div>
 
-        <!-- SPECIMEN 01-B: AGITO PRODUCTION CONTRACT -->
-        <div class="specimen-column">
-          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-            <span style="font-family:ui-monospace,monospace; font-size:11px; font-weight:600; color:#18181b;">
-              SPECIMEN 01-B · 100VH ENTERPRISE RUNTIME
-            </span>
-            <span class="specimen-pill specimen-pill-violet">TOKEN CONTRACT · 100VH</span>
+        <!-- COLUMN 2: AGITO CONTRACT (ANT DESIGN V5 + DTCG RUNTIME) -->
+        <div class="specimen-column" id="col-agito">
+          <div class="column-header">
+            <span class="column-tag tag-agito">AGİTO SÖZLEŞMESİ · 100% TOKEN PARİTESİ</span>
+            <span style="font-family:ui-monospace,monospace; font-size:10.5px; color:#047857; font-weight:600;">0 CSS Override</span>
           </div>
 
-          <!-- FIGMA ASSET DROP-IN: Replace inner SVG or insert <img src="..." alt="Agito Production Specimen" style="width:100%; height:auto;" /> -->
-          <div style="border:1px solid #e4e4e7; border-radius:4px; background:#fafafa; padding:1rem; position:relative; overflow:hidden;">
-            <!-- Corner CAD crop marks -->
-            <span class="cad-dim" style="position:absolute; top:4px; left:6px;">+ 0,0</span>
-            <span class="cad-dim" style="position:absolute; top:4px; right:6px;">1920x1080 FHD +</span>
+          <div class="component-specimen-card" id="card-agito">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+              <span style="font-size:12.5px; font-weight:600; color:#18181b;">Poliçe Sorgulama ve Filtreleme</span>
+              <span style="font-family:ui-monospace,monospace; font-size:10.5px; color:#047857; font-weight:600;">8px Grid Base</span>
+            </div>
 
-            <!-- Mockup UI: Dense Enterprise Production Ledger -->
-            <div style="margin-top:0.75rem; border:1px solid #e4e4e7; border-radius:4px; background:#ffffff; overflow:hidden;">
-              <!-- 40px Filter Bar -->
-              <div style="height:40px; border-bottom:1px solid #e4e4e7; background:#fafafa; display:flex; align-items:center; justify-content:space-between; padding:0 0.75rem;">
-                <div style="display:flex; align-items:center; gap:6px;">
-                  <span style="font-family:ui-monospace,monospace; font-size:10px; color:#5D2BC7; font-weight:600;">FILTER (40px)</span>
-                  <span style="font-size:11px; color:#71717a;">Policy Number / TC Kimlik No...</span>
-                </div>
-                <div style="height:32px; padding:0 10px; background:#ffffff; border:1px solid #d9d9d9; border-radius:4px; display:flex; align-items:center; font-size:11px; color:#18181b;">
-                  Export Excel (32px)
-                </div>
+            <div style="display:flex; gap:8px; position:relative;">
+              <!-- Agito Input (40px height, 11px padding, 4px radius) -->
+              <div style="flex:1; height:40px; background:#ffffff; border:1px solid #d4d4d8; border-radius:4px; display:flex; align-items:center; padding:0 11px; font-size:12.5px; color:#18181b; position:relative;">
+                <span style="color:#71717a;">POL-2026-88912 | Anadolu Lojistik</span>
+                <span class="spec-callout callout-agito" style="top:-18px; left:12px;" data-callout="02">PAD: 8PX BASE</span>
+                <span class="spec-callout callout-agito" style="bottom:-18px; left:12px;" data-callout="01">controlHeight: 40</span>
               </div>
-              <!-- Dense 8px Table Row -->
-              <div style="padding:8px 0.75rem; border-bottom:1px solid #f4f4f6; display:flex; justify-content:space-between; align-items:center; font-size:11px;">
-                <span style="font-family:ui-monospace,monospace; color:#18181b; font-weight:600;">POL-2024-88912</span>
-                <span style="color:#52525b;">Anadolu Hayat BES</span>
-                <span style="color:#18181b; font-weight:600;">₺24,500.00</span>
-                <span style="font-family:ui-monospace,monospace; font-size:9.5px; background:#ecfdf5; color:#047857; padding:1px 5px; border-radius:2px;">ACTIVE</span>
-                <span style="font-family:ui-monospace,monospace; font-size:10px; color:#5D2BC7; font-weight:600;">ACTIONS ↗</span>
-              </div>
-              <!-- Measurement Guides -->
-              <div style="padding:4px 0.75rem; background:#f5f3ff; display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:9px; color:#5D2BC7;">
-                <span>|← 40px Input · 32px Button · 8px Grid Base →|</span>
-                <span>cellPaddingBlock: 8px · 100vh Locked</span>
+
+              <!-- Agito Button (40px height, 4px radius, #5D2BC7) -->
+              <div style="height:40px; padding:0 16px; background:#5D2BC7; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:12.5px; color:#ffffff; font-weight:600; position:relative;">
+                Sorgula
+                <span class="spec-callout callout-agito" style="top:-18px; right:0;" data-callout="04">colorPrimary: #5D2BC7</span>
+                <span class="spec-callout callout-agito" style="bottom:-18px; right:0;" data-callout="03">RADIUS: 4PX</span>
               </div>
             </div>
 
-            <div style="margin-top:0.85rem; font-family:ui-monospace,monospace; font-size:10px; color:#5D2BC7; border-left:2px solid #5D2BC7; padding-left:0.5rem; line-height:1.4;">
-              System leverage: 100% token parity with core.json and agitoTheme. 0 custom CSS rules, zero page-level scroll, 18-col data grid stability.
+            <div style="margin-top:14px; padding-top:10px; border-top:1px dashed #e4e4e7; display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:10.5px; color:#18181b;">
+              <span>Geliştirme Maliyeti: 2.5h / Ekran</span>
+              <span style="color:#047857; font-weight:600;">WCAG 4.5:1 Uyumluluk</span>
             </div>
-          </div>
-
-          <div style="margin-top:0.75rem; font-family:ui-monospace,monospace; font-size:11px; color:#71717a; display:flex; justify-content:space-between;">
-            <span>Viewport: 100vh Locked (FHD)</span>
-            <span>Production Velocity: 2.5h / view (-82%)</span>
           </div>
         </div>
       </div>
 
-      <div class="specimen-footer">
-        <span>Divergence analysis: Unconstrained vector drawings imposed 3x engineering drag; closed token contracts reduce marginal build cost to zero.</span>
-        <span style="color:#18181b; font-weight:600;">Mathematical Debt Proof</span>
+      <!-- CONTRACT SPECIFICATION TABLE (ATOMIC TOKEN DRIFT TELEMETRY) -->
+      <div class="spec-table-wrap">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th style="width: 44px; text-align: center;">Ref</th>
+              <th style="width: 170px;">Mimari Boyut</th>
+              <th style="width: 200px;">Ajans Teslimatı (Figma)</th>
+              <th style="width: 220px;">Agito Sistem Sözleşmesi (Kod)</th>
+              <th style="width: 160px;">Sapma &amp; Risk</th>
+              <th>Masadan Kaldırılan Karar (Eliminated Decision)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="01">
+              <td style="text-align: center;"><span class="node-ref-pill">1</span></td>
+              <td><strong>Input Yüksekliği</strong></td>
+              <td><span class="token-bad">38px (Göz Kararı)</span></td>
+              <td><span class="token-good">40px (controlHeight: 40)</span></td>
+              <td><span class="risk-badge">▲ +2px CLS Kayması</span></td>
+              <td>Keyfi form yüksekliği tartışmaları bitirildi; platformdaki tüm arama girdileri 40px standart kilitlendi.</td>
+            </tr>
+            <tr data-row="02">
+              <td style="text-align: center;"><span class="node-ref-pill">2</span></td>
+              <td><strong>İç Boşluk (Padding)</strong></td>
+              <td><span class="token-bad">13px (Bağlantısız Değer)</span></td>
+              <td><span class="token-good">8px (--space-2 · 8px Grid)</span></td>
+              <td><span class="risk-badge">▲ 5px Hizalama Sapması</span></td>
+              <td>Yazılımcıların CSS ile buton ve input içine rastgele piksel yazması yasaklandı; katı 8px ızgara bağlandı.</td>
+            </tr>
+            <tr data-row="03">
+              <td style="text-align: center;"><span class="node-ref-pill">3</span></td>
+              <td><strong>Köşe Yarıçapı</strong></td>
+              <td><span class="token-bad">9px (Token Dışı)</span></td>
+              <td><span class="token-good">4px (borderRadius: 4)</span></td>
+              <td><span class="risk-badge">▲ Tutarsız Geometri</span></td>
+              <td>Her ekran için ayrı köşe yuvarlama pazarlığı kaldırıldı; Ant Design v5 köşe tokenı 4px'e sabitlendi.</td>
+            </tr>
+            <tr data-row="04">
+              <td style="text-align: center;"><span class="node-ref-pill">4</span></td>
+              <td><strong>Marka Rengi</strong></td>
+              <td><span class="token-bad">#7B3FE4 (Hardcoded Hex)</span></td>
+              <td><span class="token-good">colorPrimary: #5D2BC7</span></td>
+              <td><span class="risk-badge">▲ WCAG AA Başarısız</span></td>
+              <td>Renk kodlarının CSS dosyalarına elle yazılması durduruldu; DTCG Style Dictionary derleyicisine bağlandı.</td>
+            </tr>
+            <tr data-row="05">
+              <td style="text-align: center;"><span class="node-ref-pill">5</span></td>
+              <td><strong>Mühendislik Hızı</strong></td>
+              <td><span class="token-bad">14h / Ekran (Spaghetti CSS)</span></td>
+              <td><span class="token-good">2.5h / Ekran (0 Override)</span></td>
+              <td><span class="risk-badge" style="color:#047857;">✓ 5.6× Hızlanma</span></td>
+              <td>İlk 40 ekranda 460 saatlik frontend CSS boğuşması kurtarıldı; ekran başı teslimat 2.5 saatin altına indi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PLATE FOOTER -->
+      <div class="plate-footer">
+        <div>Parity: <strong>100% Code-to-Design Aligned</strong></div>
+        <div>Eliminated: <strong>460+ Frontend Hours in Wave 1</strong></div>
+        <div>Source of Truth: <strong>core.json (DTCG Standard)</strong></div>
+        <div>Production Target: <strong>Ant Design v5 ConfigProvider</strong></div>
       </div>
     </div>
 
-    <!-- MASTER ARCHITECTURAL DECISION CANVAS (CAD SPECIMEN) -->
-    <div class="specimen-frame" style="margin-top: 2.5rem; margin-bottom: 3rem;">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Master Architectural Canvas · JIRA Wireframe to Production Runtime Pipeline
-        </span>
-        <span class="specimen-pill specimen-pill-violet">
-          3840 × 1200 CAD TUVAL · DUAL-TIER ENGINE
-        </span>
+    <!-- MASTER ARCHITECTURAL DECISION CANVAS (EIGHTSHAPES CAD SPECIMEN PLATE) -->
+    <div class="specimen-plate-container" style="margin-top: 2.5rem; margin-bottom: 3rem;" id="master-specimen-plate">
+      <!-- PLATE HEADER -->
+      <div class="plate-header">
+        <div class="plate-title-group">
+          <span class="plate-badge">CAD PIPELINE · 03</span>
+          <span class="plate-title">Master Architectural Canvas · JIRA Wireframe to Production Runtime Pipeline</span>
+        </div>
+        <div class="plate-meta-telemetry">
+          <span>Canvas: <strong>3840×1200 CAD</strong></span>
+          <span>·</span>
+          <span>Pipeline: <strong>3-Tier Flow</strong></span>
+          <span>·</span>
+          <span style="color:#000000; font-weight:600;">6 Invariant Contracts</span>
+        </div>
       </div>
-      <div style="background:#09090b; padding:0; overflow:hidden; display:flex; justify-content:center; align-items:center;">
-        <img src="assets/agito-master-canvas.png?v=1" alt="Agito Master Architectural Canvas - 3-Tier Pipeline" style="width:100%; height:auto; display:block;" />
+
+      <!-- ANATOMY / DIRECTOR TOOLBAR -->
+      <div class="anatomy-toolbar">
+        <div class="anatomy-nav" role="tablist">
+          <button type="button" class="anatomy-btn active" data-preset="fit">
+            <span>Tüm Tuval (Fit 3840px)</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-preset="jira">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">1</span>
+            <span>Panel 1: JIRA &amp; 5 Hata</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-preset="matrix">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">2</span>
+            <span>Panel 2: 6 Karar Matrisi</span>
+          </button>
+          <button type="button" class="anatomy-btn" data-preset="prod">
+            <span class="node-ref-pill" style="width:16px; height:16px; font-size:9px;">3</span>
+            <span>Panel 3: 1920×1080 Üretim Ekranı</span>
+          </button>
+        </div>
+
+        <div class="cad-hud-controls">
+          <span class="hud-coords" id="master-hud-coords">X: 1920 · Y: 0600</span>
+          <div class="hud-zoom-group">
+            <button type="button" class="hud-btn" id="master-btn-zoom-out" title="Uzaklaştır">−</button>
+            <span class="hud-zoom-label" id="master-zoom-label">100%</span>
+            <button type="button" class="hud-btn" id="master-btn-zoom-in" title="Yakınlaştır">+</button>
+          </div>
+          <button type="button" class="hud-btn-action" id="master-btn-fullscreen" title="Tam Ekran Modu">
+            <span>Tam Ekran</span>
+          </button>
+        </div>
       </div>
-      <div class="specimen-footer">
-        <span>Architectural Pipeline: Tier 1 Enterprise Skeleton (AntD v5 zero-override) + Tier 2 SaaS Muscle (40px/32px floating labels)</span>
-        <span style="color:#18181b; font-weight:600;">3840px Engineering Decision Matrix</span>
+
+      <!-- CAD DARKROOM VIEWPORT -->
+      <div class="cad-viewport" id="master-viewport">
+        <div class="cad-stage" id="master-stage">
+          <img src="assets/agito-master-canvas.png?v=1" alt="Agito Master Architectural Canvas - 3-Tier Pipeline" class="cad-canvas-img" width="3840" height="1200" draggable="false" />
+
+          <!-- 6 ARCHITECTURAL PIN MARKERS ON PANEL 2 (KARAR MATRİSİ) -->
+          <div class="cad-pin" style="left: 900px; top: 195px;">
+            <button type="button" class="cad-pin-pill" data-pin="01" title="Karar 01 · 100vh Viewport Fitting">01</button>
+          </div>
+          <div class="cad-pin" style="left: 900px; top: 335px;">
+            <button type="button" class="cad-pin-pill" data-pin="02" title="Karar 02 · 38px Hücre Standardı">02</button>
+          </div>
+          <div class="cad-pin" style="left: 900px; top: 465px;">
+            <button type="button" class="cad-pin-pill" data-pin="03" title="Karar 03 · Cross-Page Batch Selection">03</button>
+          </div>
+          <div class="cad-pin" style="left: 900px; top: 595px;">
+            <button type="button" class="cad-pin-pill" data-pin="04" title="Karar 04 · Tabular-Nums Para Birimi">04</button>
+          </div>
+          <div class="cad-pin" style="left: 900px; top: 730px;">
+            <button type="button" class="cad-pin-pill" data-pin="05" title="Karar 05 · 592px Drawer Mutasyon İzolasyonu">05</button>
+          </div>
+          <div class="cad-pin" style="left: 900px; top: 860px;">
+            <button type="button" class="cad-pin-pill" data-pin="06" title="Karar 06 · Ant Design Zero-Override Disiplini">06</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CONTRACT SPECIFICATION TABLE (ARCHITECTURAL DECISION MATRIX) -->
+      <div class="spec-table-wrap">
+        <table class="spec-table" id="master-spec-table">
+          <thead>
+            <tr>
+              <th style="width: 44px; text-align: center;">Ref</th>
+              <th style="width: 190px;">Mimari Karar (Node)</th>
+              <th style="width: 170px;">Öncesi / Fatal Flaw</th>
+              <th style="width: 210px;">Ant Design v5 Sözleşmesi</th>
+              <th style="width: 150px;">Geometrik Invariant</th>
+              <th>Masadan Kaldırılan Karar (Eliminated Decision)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-row="01">
+              <td style="text-align: center;"><span class="node-ref-pill">01</span></td>
+              <td><strong>100vh Viewport Fitting</strong></td>
+              <td><span class="risk-pill">5. 100vh İflası</span></td>
+              <td><span class="token-pill">overflow-y: auto</span></td>
+              <td><span class="token-rule">height: 100vh strict</span></td>
+              <td>1920×1080 ekranda sayfa düzeyinde scroll tamamen yasaklandı; filtre barı ve pagination her an ekranda sabitlendi.</td>
+            </tr>
+            <tr data-row="02">
+              <td style="text-align: center;"><span class="node-ref-pill">02</span></td>
+              <td><strong>38px Hücre Standardı</strong></td>
+              <td><span class="risk-pill">55px Hantal Padding</span></td>
+              <td><span class="token-pill">cellPaddingBlock: 8</span></td>
+              <td><span class="token-rule">th: 600 · td: 400</span></td>
+              <td>Her ekran için ayrı satır dolgusu tartışması elendi; 14/22px tipografi + 8px dolgu ile tam 38px hücre yüksekliğine kilitlendi.</td>
+            </tr>
+            <tr data-row="03">
+              <td style="text-align: center;"><span class="node-ref-pill">03</span></td>
+              <td><strong>Cross-Page Batch Selection</strong></td>
+              <td><span class="risk-pill">1. Sayfalama Kaybı</span></td>
+              <td><span class="token-pill">preserveSelectedRowKeys</span></td>
+              <td><span class="token-rule">32px Floating Batch Bar</span></td>
+              <td>Sayfa değişiminde seçimlerin silinmesi durduruldu; alt 32px Toplu İşlem Barı ile çoklu sayfa kümülatif onay güvenceye alındı.</td>
+            </tr>
+            <tr data-row="04">
+              <td style="text-align: center;"><span class="node-ref-pill">04</span></td>
+              <td><strong>Tabular-Nums Para Birimi</strong></td>
+              <td><span class="risk-pill">2. Ham Float Tutar</span></td>
+              <td><span class="token-pill">font-variant-numeric</span></td>
+              <td><span class="token-rule">Zero ₺ Symbol · Sağa Hizalı</span></td>
+              <td>Tablo sütunlarında dikey basamak zikzakları ve ₺ ikonunun yarattığı görsel gürültü kaldırıldı; tüm tutarlar sağa hizalandı.</td>
+            </tr>
+            <tr data-row="05">
+              <td style="text-align: center;"><span class="node-ref-pill">05</span></td>
+              <td><strong>592px Drawer İzolasyonu</strong></td>
+              <td><span class="risk-pill">4. Inline Edit İsteği</span></td>
+              <td><span class="token-pill">&lt;Drawer width={592} /&gt;</span></td>
+              <td><span class="token-rule">Template 02 Mutation</span></td>
+              <td>Tablo satırlarında doğrudan hücre içi düzenleme yasaklandı; tüm veri güncellemeleri MASAK denetim izi için sağ Drawer'a bağlandı.</td>
+            </tr>
+            <tr data-row="06">
+              <td style="text-align: center;"><span class="node-ref-pill">06</span></td>
+              <td><strong>Zero-Override Disiplini</strong></td>
+              <td><span class="risk-pill">14h Spaghetti CSS</span></td>
+              <td><span class="token-pill">&lt;ConfigProvider /&gt;</span></td>
+              <td><span class="token-rule">0 Custom CSS Overrides</span></td>
+              <td>Yazılımcıların CSS dosyalarına rastgele stil veya !important yamaları yazması durduruldu; DTCG tokenları doğrudan AntD v5'e derlendi.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- PLATE FOOTER -->
+      <div class="plate-footer">
+        <div>Native Pipeline: <strong>JIRA AGT-2104 ➔ 6 Karar Matrisi ➔ FHD Production Runtime</strong></div>
+        <div>Source Resolution: <strong>3840 × 1200 Pixel-Accurate Master CAD</strong></div>
+        <div>Interaction Engine: <strong>Cursor-Centric RAF Pan &amp; Zoom</strong></div>
+        <div>Platform Governance: <strong>Zero-Override Ant Design v5 Engine</strong></div>
       </div>
     </div>
 
@@ -1599,109 +3159,127 @@
       </table>
     </div>
 
-    <!-- ARCHITECTURAL SPECIMEN: DELIVERY CONTRAST & INVARIANT ANALYSIS -->
-    <div class="bleed-canvas">
-      <div class="bleed-header">
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <span style="font-family:ui-monospace,monospace; font-size:10px; color:#5D2BC7; background:#f5f3ff; border:1px solid #ddd6fe; padding:2px 6px; border-radius:3px; font-weight:600;">SYSTEM INVARIANT</span>
-          <span style="color:#18181b; font-weight:600; margin-left:0.25rem;">Architectural Specimen · Delivery Contrast &amp; Invariant Analysis</span>
+    <!-- ARCHITECTURAL SPECIMEN: DELIVERY CONTRAST & 6-STATE MACHINE MATRIX -->
+    <div class="specimen-frame" id="state-machine-specimen-frame">
+      <div class="specimen-frame-header">
+        <span class="specimen-badge-label">
+          Architectural Specimen · Delivery Contrast &amp; Invariant Analysis
+        </span>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span class="specimen-pill specimen-pill-violet">
+            ZERO OVERRIDE BENCHMARK
+          </span>
         </div>
-        <span style="font-family:ui-monospace,monospace; font-size:10.5px; color:#71717a;">Contract Governance</span>
       </div>
 
-      <div class="bleed-card">
-        <div style="display:grid; grid-template-columns:1fr 1fr; border-bottom:1px solid #e4e4e7;">
-          <!-- LEFT: AGENCY AD-HOC PRIMITIVE -->
-          <div style="padding:1.25rem; border-right:1px solid #e4e4e7; background:#fafafa;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-              <span style="font-family:ui-monospace,monospace; font-size:11.5px; font-weight:600; color:#dc2626;">01 · Agency Ad-Hoc Vector</span>
-              <span style="font-size:10px; background:#fee2e2; color:#991b1b; padding:2px 6px; border-radius:3px; font-family:ui-monospace,monospace; font-weight:600;">DETACHED</span>
-            </div>
-            
-            <div style="background:#ffffff; border:1px solid #fecaca; border-radius:4px; padding:1rem; margin-bottom:0.85rem;">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-                <span class="cad-dim">Ad-Hoc Button (38px · Pad: 13x21)</span>
-                <span class="cad-dim">Hex: #7B3FE4</span>
-              </div>
-              <div style="height:38px; background:#7B3FE4; border-radius:9px; box-shadow:0 4px 14px rgba(123,63,228,.3); display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:12px; font-weight:600; margin-bottom:0.75rem;">
-                Submit Policy Application
-              </div>
-              <div style="display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:9.5px; color:#b91c1c;">
-                <span>|← 13px top/bottom · 21px left/right →|</span>
-                <span>Radius: 9px · Eyeballed</span>
-              </div>
+      <!-- STATE SELECTOR TOOLBAR -->
+      <div class="state-toolbar">
+        <span class="state-label">TEST STATE:</span>
+        <div class="state-pills">
+          <button type="button" class="state-btn active" data-state="default">01 · Default</button>
+          <button type="button" class="state-btn" data-state="hover">02 · Hover</button>
+          <button type="button" class="state-btn" data-state="active">03 · Active</button>
+          <button type="button" class="state-btn" data-state="focus">04 · Focus-Visible</button>
+          <button type="button" class="state-btn" data-state="disabled">05 · Disabled</button>
+          <button type="button" class="state-btn" data-state="loading">06 · Loading</button>
+        </div>
+      </div>
+
+      <!-- 2-COLUMN SANDBOX STAGE -->
+      <div class="stage-grid">
+        <!-- LEFT: AGENCY AD-HOC PRIMITIVE -->
+        <div class="stage-col">
+          <div>
+            <div class="stage-col-header">
+              <span class="col-title" style="color: #dc2626;">01 · Agency Ad-Hoc Vector</span>
+              <span class="col-badge col-badge-danger" id="sec02-agency-badge">1 STATE (HAPPY-PATH)</span>
             </div>
 
-            <!-- INVARIANT BREAKDOWN TABLE -->
-            <div style="font-size:11.5px; line-height:1.6; color:#52525b;">
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #fecaca;">
-                <span style="color:#71717a;">Token Contract:</span>
-                <strong style="color:#dc2626;">None (Detached Hex #7B3FE4)</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #fecaca;">
-                <span style="color:#71717a;">Grid Geometry:</span>
-                <strong style="color:#dc2626;">Arbitrary (38px breaks 8px base grid)</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #fecaca;">
-                <span style="color:#71717a;">State Machine:</span>
-                <strong style="color:#dc2626;">1 State (Happy-path only; 0 edge states)</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0;">
-                <span style="color:#71717a;">Engineering Cost:</span>
-                <strong style="color:#dc2626;">Forces bespoke CSS overrides per screen</strong>
-              </div>
+            <div class="button-sandbox">
+              <button type="button" class="btn-agency" id="sec02-btn-agency">
+                <span id="sec02-agency-spinner" style="display: none;">
+                  <svg class="spinner-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <circle cx="12" cy="12" r="10" stroke-opacity="0.3"></circle>
+                    <path d="M12 2a10 10 0 0 1 10 10"></path>
+                  </svg>
+                </span>
+                <span>Submit Policy Application</span>
+              </button>
             </div>
           </div>
 
-          <!-- RIGHT: AGITO TOKENIZED PRIMITIVE -->
-          <div style="padding:1.25rem; background:#ffffff;">
-            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-              <span style="font-family:ui-monospace,monospace; font-size:11.5px; font-weight:600; color:#18181b;">02 · Agito Deterministic Contract</span>
-              <span style="font-size:10px; background:#f4f4f6; color:#047857; padding:2px 6px; border-radius:3px; font-family:ui-monospace,monospace; font-weight:600;">ZERO OVERRIDE</span>
-            </div>
-            
-            <div style="background:#fafafa; border:1px solid #e4e4e7; border-radius:4px; padding:1rem; margin-bottom:0.85rem;">
-              <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem;">
-                <span class="cad-dim">AntD Primary (32px · Pad: 8x15)</span>
-                <span class="cad-dim">--token-primary: #5D2BC7</span>
-              </div>
-              <div style="height:32px; background:#5D2BC7; border-radius:4px; display:flex; align-items:center; justify-content:center; color:#ffffff; font-size:12px; font-weight:600; margin-bottom:0.75rem;">
-                Submit Policy Application
-              </div>
-              <div style="display:flex; justify-content:space-between; font-family:ui-monospace,monospace; font-size:9.5px; color:#5D2BC7;">
-                <span>|← 32px height · 8px base grid →|</span>
-                <span>Radius: 4px · 6 Lifecycle States</span>
-              </div>
-            </div>
-
-            <!-- INVARIANT BREAKDOWN TABLE -->
-            <div style="font-size:11.5px; line-height:1.6; color:#52525b;">
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #e4e4e7;">
-                <span style="color:#71717a;">Token Contract:</span>
-                <strong style="color:#047857;">100% DTCG Token Inheritance</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #e4e4e7;">
-                <span style="color:#71717a;">Grid Geometry:</span>
-                <strong style="color:#047857;">Deterministic (32px / 8px grid locked)</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:0.5px solid #e4e4e7;">
-                <span style="color:#71717a;">State Machine:</span>
-                <strong style="color:#047857;">6 States (Hover, Active, Focus, Disabled, Loading)</strong>
-              </div>
-              <div style="display:flex; justify-content:space-between; padding:4px 0;">
-                <span style="color:#71717a;">Engineering Cost:</span>
-                <strong style="color:#047857;">Zero CSS overrides; native Ant Design v5 runtime</strong>
-              </div>
-            </div>
+          <div class="state-verdict verdict-danger" id="sec02-agency-verdict">
+            Normal happy-path görünümü. 38px keyfi yükseklik, 13x21 padding, izole #7B3FE4 hex rengi.
           </div>
         </div>
 
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); padding:0.85rem 1.25rem; background:#ffffff; font-family:ui-monospace,monospace; font-size:11px; gap:0.5rem;">
-          <div><span style="color:#a1a1aa;">CSS Overrides:</span> <strong style="color:#18181b;">Bespoke Debt ➔ Zero Overrides</strong></div>
-          <div><span style="color:#a1a1aa;">Dev Time / View:</span> <strong style="color:#18181b;">14h ➔ 2.5h (-82%)</strong></div>
-          <div><span style="color:#a1a1aa;">Agency Retainer:</span> <strong style="color:#18181b;">~$180k/yr ➔ $0</strong></div>
-          <div><span style="color:#a1a1aa;">System Drift:</span> <strong style="color:#18181b;">Zero</strong></div>
+        <!-- RIGHT: AGITO DETERMINISTIC CONTRACT -->
+        <div class="stage-col">
+          <div>
+            <div class="stage-col-header">
+              <span class="col-title" style="color: #18181b;">02 · Agito Deterministic Contract</span>
+              <span class="col-badge col-badge-success" id="sec02-agito-badge">6 LIFECYCLE STATES</span>
+            </div>
+
+            <div class="button-sandbox">
+              <button type="button" class="btn-agito" id="sec02-btn-agito">
+                <span id="sec02-agito-spinner" style="display: none; position: absolute; left: 10px;">
+                  <svg class="spinner-svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                    <circle cx="12" cy="12" r="10" stroke-opacity="0.3"></circle>
+                    <path d="M12 2a10 10 0 0 1 10 10"></path>
+                  </svg>
+                </span>
+                <span>Submit Policy Application</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="state-verdict verdict-success" id="sec02-agito-verdict">
+            Ant Design v5 deterministic state contract. 32px height, 8px grid token tabanı, sıfır CSS override.
+          </div>
         </div>
+      </div>
+
+      <!-- CODE SPECIFICITY DIFF STRIP -->
+      <div class="code-diff-wrap">
+        <div style="font-family: ui-monospace, monospace; font-size: 11px; font-weight: 600; color: #18181b; margin-bottom: 8px;">
+          FRONTEND RUNTIME &amp; SPECIFICITY CONTRAST
+        </div>
+        <div class="code-diff-grid">
+          <!-- LEFT CODE -->
+          <div class="code-block" style="border-left: 3px solid #dc2626;">
+            <div class="code-header">
+              <span style="color: #dc2626;">AGENCY BESPOKE CSS DEBT</span>
+              <span style="color: #71717a;">18 RULES PER SCREEN</span>
+            </div>
+            <pre style="margin: 0; line-height: 1.5; color: #7f1d1d;" id="sec02-agency-code">.custom-btn {
+  height: 38px !important;
+  padding: 13px 21px !important;
+  background: #7B3FE4 !important;
+  border-radius: 9px !important;
+}</pre>
+          </div>
+
+          <!-- RIGHT CODE -->
+          <div class="code-block" style="border-left: 3px solid #047857;">
+            <div class="code-header">
+              <span style="color: #047857;">AGITO CONFIGPROVIDER RUNTIME</span>
+              <span style="color: #71717a;">0 CUSTOM CSS RULES</span>
+            </div>
+            <pre style="margin: 0; line-height: 1.5; color: #064e3b;" id="sec02-agito-code">&lt;Button type="primary"&gt;
+  Submit Policy Application
+&lt;/Button&gt;
+// Handled by ConfigProvider theme={agitoTheme}</pre>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUMMARY METRICS FOOTER -->
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); padding:0.85rem 1.25rem; background:#ffffff; font-family:ui-monospace,monospace; font-size:11px; gap:0.5rem; border-top:1px solid #f4f4f6;">
+        <div><span style="color:#a1a1aa;">CSS Overrides:</span> <strong style="color:#18181b;">18 Rules ➔ Zero Overrides</strong></div>
+        <div><span style="color:#a1a1aa;">Dev Time / View:</span> <strong style="color:#18181b;">14h ➔ 2.5h (-82%)</strong></div>
+        <div><span style="color:#a1a1aa;">Agency Retainer:</span> <strong style="color:#18181b;">~$180k/yr ➔ $0</strong></div>
+        <div><span style="color:#a1a1aa;">State Machine:</span> <strong style="color:#047857;" id="sec02-active-state">ACTIVE: DEFAULT</strong></div>
       </div>
     </div>
 
@@ -2241,383 +3819,553 @@
         <span style="color:#71717a;">100vh Enterprise Workstation Runtime (1920x1080)</span>
       </div>
 
-      <!-- TOKEN SIMULATOR & BLUEPRINT INSPECTOR TOOLBAR -->
-      <div class="token-sim-toolbar">
-        <div class="token-sim-group">
-          <span class="token-sim-label">TOKEN: colorPrimary</span>
-          <div class="token-color-picker" role="radiogroup" aria-label="colorPrimary selector">
-            <button type="button" class="token-color-btn active" data-color="#5D2BC7" style="background:#5D2BC7;" title="Agito Violet (#5D2BC7) - System Invariant">
-              <span class="sr-only" style="display:none;">Agito Violet</span>
-            </button>
-            <button type="button" class="token-color-btn" data-color="#0F172A" style="background:#0F172A;" title="Slate (#0F172A)">
-              <span class="sr-only" style="display:none;">Slate</span>
-            </button>
-            <button type="button" class="token-color-btn" data-color="#1D4ED8" style="background:#1D4ED8;" title="Cobalt (#1D4ED8)">
-              <span class="sr-only" style="display:none;">Cobalt</span>
-            </button>
-            <button type="button" class="token-color-btn" data-color="#047857" style="background:#047857;" title="Emerald (#047857)">
-              <span class="sr-only" style="display:none;">Emerald</span>
-            </button>
+      <!-- WORKBENCH DIRECTOR TOOLBAR -->
+      <div class="engine-toolbar">
+        <div class="toolbar-left">
+          <span class="control-label">Floorplan:</span>
+          <div class="segmented-control" id="floorplan-selector" role="tablist">
+            <button type="button" class="seg-btn" data-view="matrix">2×2 Matrix</button>
+            <button type="button" class="seg-btn active" data-view="01">01 · Overview (60/40)</button>
+            <button type="button" class="seg-btn" data-view="02">02 · Standard List</button>
+            <button type="button" class="seg-btn" data-view="03">03 · Object Detail</button>
+            <button type="button" class="seg-btn" data-view="04">04 · Analytical Split</button>
           </div>
         </div>
 
-        <div class="token-sim-divider"></div>
-
-        <div class="token-sim-group">
-          <span class="token-sim-label">TOKEN: borderRadius</span>
-          <div class="token-radius-picker" role="radiogroup" aria-label="borderRadius selector">
-            <button type="button" class="token-pill-btn" data-radius="2">2px (Sharp)</button>
-            <button type="button" class="token-pill-btn active" data-radius="4">4px (Locked)</button>
-            <button type="button" class="token-pill-btn" data-radius="8">8px (Soft)</button>
+        <div class="toolbar-right">
+          <span class="control-label">Data Density:</span>
+          <div class="segmented-control" id="density-selector" role="radiogroup">
+            <button type="button" class="seg-btn active" data-density="compact" title="32px row height, high-frequency underwriting">Compact · 32px</button>
+            <button type="button" class="seg-btn" data-density="default" title="40px row height, operational standard">Default · 40px</button>
           </div>
-        </div>
 
-        <div class="token-sim-divider"></div>
-
-        <div class="token-sim-group blueprint-group">
-          <button type="button" class="blueprint-toggle-btn" id="blueprint-toggle-btn" aria-pressed="false">
-            <span class="blueprint-indicator">○</span>
-            <span>Blueprint Mode (X-Ray)</span>
+          <button type="button" class="caliper-btn" id="caliper-toggle" aria-pressed="false">
+            <span style="font-size:11px;">📐</span>
+            <span>CAD Caliper &amp; Budget</span>
           </button>
         </div>
       </div>
 
-      <!-- FLOORPLAN VIEW SELECTOR TABS -->
-      <div class="floorplan-nav-strip">
-        <span class="floorplan-nav-label">FLOORPLAN FILTER:</span>
-        <div class="floorplan-nav-tabs" role="tablist" aria-label="Floorplan filter selector">
-          <button type="button" class="floorplan-nav-btn active" data-floorplan="all">All 4 Floorplans (2×2 Matrix)</button>
-          <button type="button" class="floorplan-nav-btn" data-floorplan="01">01 · Overview (60/40 Split)</button>
-          <button type="button" class="floorplan-nav-btn" data-floorplan="02">02 · Standard List (100vh Ledger)</button>
-          <button type="button" class="floorplan-nav-btn" data-floorplan="03">03 · Object Detail (3-Col Form)</button>
-          <button type="button" class="floorplan-nav-btn" data-floorplan="04">04 · Analytical Split (Reconciliation)</button>
-        </div>
-      </div>
+      <!-- MAIN WORKBENCH STAGE -->
+      <div class="workbench-stage" id="stage" data-density="compact">
+        <!-- WORKSTATION FRAME -->
+        <div class="workstation-frame" id="ws-frame">
+          <!-- 100VH VIEWPORT BUDGET CALIPER MARKERS -->
+          <div class="caliper-marker" style="top: 8px; right: 12px;">TOPBAR: 44PX (FIXED)</div>
+          <div class="caliper-marker" style="bottom: 8px; right: 12px;">FOOTER: 36PX (LOCKED)</div>
 
-      <div class="floorplan-gallery">
-        <!-- SPECIMEN 01: OVERVIEW -->
-        <div class="floorplan-specimen" data-floorplan-id="01">
-          <div>
-            <div class="floorplan-specimen-header">
-              <div>
-                <div class="floorplan-title">01. Overview Floorplan</div>
-                <div style="font-size:11px; color:#71717a;">Adapted from SAP Fiori Overview Page (OVP) · Operational Dispatch &amp; Shift Management</div>
+          <!-- WORKSTATION TOPBAR -->
+          <div class="ws-topbar cad-caliper-box">
+            <div class="ws-brand">
+              <span class="ws-brand-dot"></span>
+              <span class="ws-brand-title">AGITO WORKSTATION</span>
+              <div class="ws-nav-crumbs">
+                <span>/ Underwriting</span>
+                <span>/ Portfolio 2026</span>
+                <span class="active" id="active-crumb">/ Overview Dispatch</span>
               </div>
-              <span class="floorplan-tag">60/40 SPLIT · 100VH</span>
             </div>
-            <div class="floorplan-diagram">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
-                <defs>
-                  <pattern id="blueprint-grid-1" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="0" x2="16" y2="0" stroke="#e4e4e7" stroke-width="0.5"/>
-                    <line x1="0" y1="0" x2="0" y2="16" stroke="#e4e4e7" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#blueprint-grid-1)" class="blueprint-grid-bg"/>
-                <!-- Topbar -->
-                <rect x="0" y="0" width="320" height="16" rx="2" fill="#e4e4e7" class="token-radius-target cad-inspectable" data-cad-comp="TopBar (metrics.ts)" data-cad-geo="Height: 48px · Fixed Header" data-cad-token="TOPBAR_HEIGHT = 48" data-cad-dec="Single commanding header across all 14 apps"/>
-                <circle cx="8" cy="8" r="3" fill="#5D2BC7" class="token-primary-fill"/>
-                <rect x="18" y="5" width="80" height="6" rx="1" fill="#a1a1aa"/>
-                <rect x="260" y="5" width="50" height="6" rx="1" fill="#d4d4d8"/>
-                <!-- 4 KPI Cards -->
-                <rect x="0" y="22" width="75" height="24" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="6" y="27" width="30" height="4" rx="1" fill="#a1a1aa"/>
-                <text x="6" y="41" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="#18181b">99.4% SLA</text>
-
-                <rect x="81" y="22" width="75" height="24" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="87" y="27" width="35" height="4" rx="1" fill="#a1a1aa"/>
-                <text x="87" y="41" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="#18181b">142,850 POL</text>
-
-                <rect x="162" y="22" width="75" height="24" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="168" y="27" width="32" height="4" rx="1" fill="#a1a1aa"/>
-                <text x="168" y="41" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="#18181b">₺ 4.2M RUN</text>
-
-                <rect x="243" y="22" width="77" height="24" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="249" y="27" width="30" height="4" rx="1" fill="#a1a1aa"/>
-                <text x="249" y="41" font-family="ui-monospace, monospace" font-size="8" font-weight="600" fill="#5D2BC7" class="token-primary-text">18 QUEUE</text>
-
-                <!-- 60/40 Split Content -->
-                <rect x="0" y="52" width="190" height="88" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target cad-inspectable" data-cad-comp="60% Workpool Queue Table" data-cad-geo="Width: 60% · Independent Scroll" data-cad-token="overflow-y: auto · 100vh locked" data-cad-dec="Zero whole-page scrolling"/>
-                <rect x="0" y="52" width="190" height="14" fill="#f4f4f5"/>
-                <text x="6" y="62" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">WORKPOOL QUEUE (INDEPENDENT SCROLL)</text>
-                <line x1="0" y1="80" x2="190" y2="80" stroke="#f4f4f6" stroke-width="0.8"/>
-                <line x1="0" y1="96" x2="190" y2="96" stroke="#f4f4f6" stroke-width="0.8"/>
-                <line x1="0" y1="112" x2="190" y2="112" stroke="#f4f4f6" stroke-width="0.8"/>
-                <rect x="6" y="70" width="100" height="4" rx="1" fill="#18181b"/>
-                <rect x="155" y="69" width="28" height="6" rx="1" fill="#ecfdf5"/>
-                <rect x="6" y="86" width="90" height="4" rx="1" fill="#71717a"/>
-                <rect x="155" y="85" width="28" height="6" rx="1" fill="#fffbeb"/>
-                <rect x="6" y="102" width="110" height="4" rx="1" fill="#71717a"/>
-                <rect x="155" y="101" width="28" height="6" rx="1" fill="#ecfdf5"/>
-
-                <rect x="196" y="52" width="124" height="88" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target cad-inspectable" data-cad-comp="40% Pinned Audit Ledger" data-cad-geo="Width: 40% · KVKK/MASAK Pinned" data-cad-token="border-left: 1px solid #e4e4e7" data-cad-dec="Compliance ledger pinned to right viewport"/>
-                <rect x="196" y="52" width="124" height="14" fill="#f4f4f5"/>
-                <text x="202" y="62" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">KVKK / AUDIT LEDGER (40%)</text>
-                <circle cx="204" cy="74" r="2" fill="#5D2BC7" class="token-primary-fill"/>
-                <rect x="210" y="72" width="95" height="4" rx="1" fill="#71717a"/>
-                <circle cx="204" cy="88" r="2" fill="#18181b"/>
-                <rect x="210" y="86" width="85" height="4" rx="1" fill="#a1a1aa"/>
-                <circle cx="204" cy="102" r="2" fill="#18181b"/>
-                <rect x="210" y="100" width="90" height="4" rx="1" fill="#a1a1aa"/>
-
-                <!-- Blueprint Overlay -->
-                <g class="blueprint-overlay">
-                  <rect x="0" y="52" width="190" height="88" fill="none" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="3 2" class="token-primary-stroke"/>
-                  <rect x="196" y="52" width="124" height="88" fill="none" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="3 2" class="token-primary-stroke"/>
-                  <rect x="2" y="54" width="76" height="10" rx="1" fill="#18181b"/>
-                  <text x="5" y="61.5" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">60% DYNAMIC QUEUE</text>
-                  <rect x="198" y="54" width="70" height="10" rx="1" fill="#18181b"/>
-                  <text x="201" y="61.5" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">40% PINNED AUDIT</text>
-                  <rect x="228" y="2" width="90" height="11" rx="1" fill="#5D2BC7" class="token-primary-fill"/>
-                  <text x="232" y="9.5" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">100VH LOCKED VIEWPORT</text>
-                </g>
-              </svg>
+            <div class="ws-top-actions">
+              <span class="ws-badge">FHD 1920×1080</span>
+              <span class="ws-badge" style="background:#ecfdf5; color:#047857; font-weight:600;">PROD RUNTIME</span>
             </div>
           </div>
-          <div class="floorplan-meta">
-            <strong>Architecture:</strong> Zero page scroll. Viewport locked to 100vh height. Workpool table scrolls independently via internal container overflow.
-          </div>
-        </div>
 
-        <!-- SPECIMEN 02: STANDARD LIST -->
-        <div class="floorplan-specimen" data-floorplan-id="02">
-          <div>
-            <div class="floorplan-specimen-header">
-              <div>
-                <div class="floorplan-title">02. Standard List Floorplan</div>
-                <div style="font-size:11px; color:#71717a;">Adapted from SAP Fiori List Report · High-Density Financial Ledgers &amp; Parameter Lists</div>
+          <!-- ============================================== -->
+          <!-- VIEW 01: OVERVIEW FLOORPLAN (60/40 SPLIT) -->
+          <!-- ============================================== -->
+          <div class="floorplan-view active" id="view-01">
+            <!-- 4 KPI CARDS -->
+            <div class="ov-kpi-bar cad-caliper-box">
+              <div class="ov-kpi-card">
+                <span class="ov-kpi-label">Actuarial SLA</span>
+                <span class="ov-kpi-val" style="color:#047857;">99.4%</span>
               </div>
-              <span class="floorplan-tag">FROZEN ACTION COL</span>
-            </div>
-            <div class="floorplan-diagram">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
-                <defs>
-                  <pattern id="blueprint-grid-2" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="0" x2="16" y2="0" stroke="#e4e4e7" stroke-width="0.5"/>
-                    <line x1="0" y1="0" x2="0" y2="16" stroke="#e4e4e7" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#blueprint-grid-2)" class="blueprint-grid-bg"/>
-                <!-- Filter Bar -->
-                <rect x="0" y="0" width="100" height="16" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target cad-inspectable" data-cad-comp="Filter Bar Composite (addonBefore)" data-cad-geo="Height: 40px · 8px grid base" data-cad-token="agitoTheme.components.Input.controlHeight = 40" data-cad-dec="Strict 40px floating labels; eliminated arbitrary padding"/>
-                <rect x="6" y="6" width="50" height="4" rx="1" fill="#a1a1aa"/>
-                <rect x="106" y="0" width="60" height="16" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="112" y="6" width="35" height="4" rx="1" fill="#71717a"/>
-                <rect x="172" y="0" width="65" height="16" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="178" y="6" width="40" height="4" rx="1" fill="#71717a"/>
-                <rect x="260" y="0" width="60" height="16" rx="2" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-                <rect x="270" y="6" width="40" height="4" rx="1" fill="#ffffff"/>
-
-                <!-- Table Header -->
-                <rect x="0" y="24" width="320" height="16" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="0.8" class="cad-inspectable" data-cad-comp="High-Density Master Table Header" data-cad-geo="Height: 38px · 8px cell padding" data-cad-token="th font-weight: 600 · cellPaddingBlock: 8" data-cad-dec="Zero bespoke CSS table overrides; strictly semi-bold 600 header"/>
-                <text x="6" y="35" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">CODE</text>
-                <text x="45" y="35" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">CURRENCY ENTITY</text>
-                <text x="135" y="35" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">MODULE SCOPE</text>
-                <text x="205" y="35" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">STATUS</text>
-                <!-- Frozen Column Divider -->
-                <line x1="250" y1="24" x2="250" y2="124" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="2 2" class="token-primary-stroke cad-inspectable" data-cad-comp="Pinned Table Action Column" data-cad-geo="Fixed right anchor · 0.5px hairline" data-cad-token="AntD Table fixed: 'right'" data-cad-dec="18-col actuarial tables scroll horizontally without breaking actions"/>
-                <text x="256" y="35" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#5D2BC7" class="token-primary-text">ACTION (FROZEN)</text>
-
-                <!-- Rows -->
-                <rect x="0" y="40" width="320" height="20" fill="#ffffff" class="cad-inspectable" data-cad-comp="Master Table Row (38px High-Density)" data-cad-geo="Height: 38px (14/22px text + 8px pad)" data-cad-token="agitoTheme.components.Table.cellPaddingBlock = 8" data-cad-dec="Zero bespoke CSS table overrides; strictly regular 400 in table body"/>
-                <text x="6" y="53" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#18181b">TRY</text>
-                <text x="45" y="53" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#18181b">Turkish Lira (Base)</text>
-                <text x="135" y="53" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#71717a">Collections</text>
-                <rect x="205" y="46" width="32" height="8" rx="1.5" fill="#ecfdf5"/>
-                <rect x="256" y="46" width="45" height="8" rx="1.5" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-
-                <line x1="0" y1="60" x2="320" y2="60" stroke="#f4f4f6" stroke-width="0.8"/>
-                <rect x="0" y="60" width="320" height="20" fill="#fafafa"/>
-                <text x="6" y="73" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#18181b">USD</text>
-                <text x="45" y="73" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#18181b">US Dollar (Foreign)</text>
-                <text x="135" y="73" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#71717a">Reinsurance</text>
-                <rect x="205" y="66" width="32" height="8" rx="1.5" fill="#ecfdf5"/>
-                <rect x="256" y="66" width="45" height="8" rx="1.5" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-
-                <line x1="0" y1="80" x2="320" y2="80" stroke="#f4f4f6" stroke-width="0.8"/>
-                <rect x="0" y="80" width="320" height="20" fill="#ffffff"/>
-                <text x="6" y="93" font-family="ui-monospace, monospace" font-size="7.5" font-weight="600" fill="#18181b">EUR</text>
-                <text x="45" y="93" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#18181b">Euro (Cross Rate)</text>
-                <text x="135" y="93" font-family="ui-sans-serif, sans-serif" font-size="7.5" fill="#71717a">Commercial</text>
-                <rect x="205" y="86" width="32" height="8" rx="1.5" fill="#ecfdf5"/>
-                <rect x="256" y="86" width="45" height="8" rx="1.5" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-
-                <!-- Sticky Footer -->
-                <rect x="0" y="124" width="320" height="16" fill="#f4f4f5" stroke="#d4d4d8" stroke-width="0.8"/>
-                <text x="6" y="135" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#71717a">Showing 1 to 3 of 40 records</text>
-                <text x="255" y="135" font-family="ui-monospace, monospace" font-size="7" fill="#18181b">⟨ 1 [2] 3 4 ⟩</text>
-
-                <!-- Blueprint Overlay -->
-                <g class="blueprint-overlay">
-                  <rect x="0" y="0" width="240" height="16" fill="none" stroke="#5D2BC7" stroke-width="0.8" stroke-dasharray="2 2" class="token-primary-stroke"/>
-                  <rect x="2" y="2" width="76" height="9" rx="1" fill="#18181b"/>
-                  <text x="5" y="8.5" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">40PX FILTER BAR</text>
-                  
-                  <rect x="250" y="24" width="70" height="100" fill="none" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="3 2" class="token-primary-stroke"/>
-                  <rect x="252" y="112" width="66" height="10" rx="1" fill="#5D2BC7" class="token-primary-fill"/>
-                  <text x="255" y="119" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">FROZEN PINNED (RIGHT)</text>
-                  
-                  <rect x="2" y="125" width="82" height="10" rx="1" fill="#18181b"/>
-                  <text x="5" y="132" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">OVERFLOW-X: AUTO</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-          <div class="floorplan-meta">
-            <strong>Architecture:</strong> Dynamic horizontal scroll container with frozen right action anchor. Strict 40px filter inputs and 32px actions.
-          </div>
-        </div>
-
-        <!-- SPECIMEN 03: OBJECT -->
-        <div class="floorplan-specimen" data-floorplan-id="03">
-          <div>
-            <div class="floorplan-specimen-header">
-              <div>
-                <div class="floorplan-title">03. Object Floorplan</div>
-                <div style="font-size:11px; color:#71717a;">Adapted from SAP Fiori Object Page · Single-Record Underwriting &amp; Dossier Inspection</div>
+              <div class="ov-kpi-card">
+                <span class="ov-kpi-label">Active Policies</span>
+                <span class="ov-kpi-val">142,850</span>
               </div>
-              <span class="floorplan-tag">3-COL FORM GRID</span>
-            </div>
-            <div class="floorplan-diagram">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
-                <defs>
-                  <pattern id="blueprint-grid-3" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="0" x2="16" y2="0" stroke="#e4e4e7" stroke-width="0.5"/>
-                    <line x1="0" y1="0" x2="0" y2="16" stroke="#e4e4e7" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#blueprint-grid-3)" class="blueprint-grid-bg"/>
-                <!-- Hero Banner -->
-                <rect x="0" y="0" width="320" height="28" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target cad-inspectable" data-cad-comp="Level 2 Entity Header" data-cad-geo="Title: 24px/32px semi-bold 600" data-cad-token=".view-title-main · DM Sans 600" data-cad-dec="Standardized Level 2 detail hierarchy; breadcrumbs eliminated"/>
-                <text x="8" y="12" font-family="ui-monospace, monospace" font-size="6.5" fill="#71717a">POLICY RECORD</text>
-                <text x="8" y="22" font-family="ui-sans-serif, sans-serif" font-size="8.5" font-weight="600" fill="#18181b">POL-2026-89410 · Commercial Property All-Risk</text>
-                <rect x="235" y="6" width="35" height="16" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <rect x="275" y="6" width="38" height="16" rx="2" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-
-                <!-- Anchor Sub-tabs -->
-                <rect x="0" y="32" width="320" height="14" fill="#f4f4f5"/>
-                <text x="8" y="42" font-family="ui-sans-serif, sans-serif" font-size="7" font-weight="600" fill="#18181b">General Info</text>
-                <line x1="8" y1="45" x2="48" y2="45" stroke="#5D2BC7" stroke-width="1.5" class="token-primary-stroke"/>
-                <text x="60" y="42" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#71717a">Coverage</text>
-                <text x="105" y="42" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#71717a">Actuarial Share</text>
-                <text x="165" y="42" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#71717a">Reinsurance</text>
-                <text x="220" y="42" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#71717a">Audit Trail</text>
-
-                <!-- 3-Col Form Grid -->
-                <rect x="0" y="52" width="102" height="88" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target cad-inspectable" data-cad-comp="3-Column Actuarial Form Grid (Col 1)" data-cad-geo="3 Columns · 16px Gutters" data-cad-token="Form.itemMarginBottom = 16" data-cad-dec="Strict 3-column mathematical constraint; eliminated misaligned inputs"/>
-                <text x="6" y="65" font-family="ui-sans-serif, sans-serif" font-size="7.5" font-weight="600" fill="#18181b">Insured Entity</text>
-                <rect x="6" y="72" width="90" height="22" rx="2" fill="#fafafa" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="10" y="80" font-family="ui-monospace, monospace" font-size="5.5" fill="#a1a1aa">CORPORATE NAME</text>
-                <text x="10" y="89" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#18181b">Anadolu Lojistik A.Ş.</text>
-
-                <rect x="108" y="52" width="102" height="88" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="114" y="65" font-family="ui-sans-serif, sans-serif" font-size="7.5" font-weight="600" fill="#18181b">Risk Assessment</text>
-                <rect x="114" y="72" width="90" height="22" rx="2" fill="#fafafa" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="118" y="80" font-family="ui-monospace, monospace" font-size="5.5" fill="#a1a1aa">ZONE ASSIGNMENT</text>
-                <text x="118" y="89" font-family="ui-sans-serif, sans-serif" font-size="7" fill="#18181b">Earthquake Zone 1</text>
-
-                <rect x="216" y="52" width="104" height="88" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="222" y="65" font-family="ui-sans-serif, sans-serif" font-size="7.5" font-weight="600" fill="#18181b">Liability Limits</text>
-                <rect x="222" y="72" width="92" height="22" rx="2" fill="#fafafa" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="226" y="80" font-family="ui-monospace, monospace" font-size="5.5" fill="#a1a1aa">MAX RETENTION</text>
-                <text x="226" y="89" font-family="ui-monospace, monospace" font-size="7" font-weight="600" fill="#18181b">₺ 250,000,000</text>
-
-                <!-- Blueprint Overlay -->
-                <g class="blueprint-overlay">
-                  <rect x="0" y="0" width="320" height="28" fill="none" stroke="#5D2BC7" stroke-width="0.8" stroke-dasharray="2 2" class="token-primary-stroke"/>
-                  <rect x="150" y="2" width="80" height="9" rx="1" fill="#18181b"/>
-                  <text x="153" y="8.5" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">STICKY HERO BANNER</text>
-                  
-                  <rect x="0" y="52" width="102" height="88" fill="none" stroke="#5D2BC7" stroke-width="0.8" stroke-dasharray="2 2" class="token-primary-stroke"/>
-                  <rect x="108" y="52" width="102" height="88" fill="none" stroke="#5D2BC7" stroke-width="0.8" stroke-dasharray="2 2" class="token-primary-stroke"/>
-                  <rect x="216" y="52" width="104" height="88" fill="none" stroke="#5D2BC7" stroke-width="0.8" stroke-dasharray="2 2" class="token-primary-stroke"/>
-                  <rect x="2" y="128" width="96" height="10" rx="1" fill="#5D2BC7" class="token-primary-fill"/>
-                  <text x="5" y="135" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">3-COL 8PX FORM GRID</text>
-                  <rect x="110" y="128" width="96" height="10" rx="1" fill="#18181b"/>
-                  <text x="113" y="135" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">40PX CONTROL HEIGHT</text>
-                </g>
-              </svg>
-            </div>
-          </div>
-          <div class="floorplan-meta">
-            <strong>Architecture:</strong> Strict 3-column 8px grid alignment. All inputs enforce 40px controlHeight via `agitoTheme`. Zero layout shifts.
-          </div>
-        </div>
-
-        <!-- SPECIMEN 04: ANALYTICAL SPLIT -->
-        <div class="floorplan-specimen" data-floorplan-id="04">
-          <div>
-            <div class="floorplan-specimen-header">
-              <div>
-                <div class="floorplan-title">04. Analytical Split Floorplan</div>
-                <div style="font-size:11px; color:#71717a;">Adapted from SAP Fiori Analytical Split · Actuarial Reconciliation &amp; Treaty Variance Audit</div>
+              <div class="ov-kpi-card">
+                <span class="ov-kpi-label">Gross Premium Run</span>
+                <span class="ov-kpi-val">₺ 4.2M</span>
               </div>
-              <span class="floorplan-tag">35/65 SPLIT RATIO</span>
+              <div class="ov-kpi-card">
+                <span class="ov-kpi-label">Dossiers in Queue</span>
+                <span class="ov-kpi-val" style="color:#5D2BC7;">18 PENDING</span>
+              </div>
             </div>
-            <div class="floorplan-diagram">
-              <svg viewBox="0 0 320 140" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
-                <defs>
-                  <pattern id="blueprint-grid-4" width="16" height="16" patternUnits="userSpaceOnUse">
-                    <line x1="0" y1="0" x2="16" y2="0" stroke="#e4e4e7" stroke-width="0.5"/>
-                    <line x1="0" y1="0" x2="0" y2="16" stroke="#e4e4e7" stroke-width="0.5"/>
-                  </pattern>
-                </defs>
-                <rect width="100%" height="100%" fill="url(#blueprint-grid-4)" class="blueprint-grid-bg"/>
-                <!-- Left 35% Master Queue -->
-                <rect x="0" y="0" width="112" height="140" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="cad-inspectable" data-cad-comp="35% Reconciliation Queue" data-cad-geo="Width: 35% · Internal vertical scroll" data-cad-token="overflow-y: auto" data-cad-dec="Master queue selection drives right canvas without page reload"/>
-                <rect x="0" y="0" width="112" height="16" fill="#f4f4f5"/>
-                <text x="6" y="11" font-family="ui-monospace, monospace" font-size="6.5" font-weight="600" fill="#71717a">INSPECTION QUEUE (35%)</text>
 
-                <rect x="4" y="22" width="104" height="28" rx="2" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-                <text x="8" y="34" font-family="ui-monospace, monospace" font-size="7" font-weight="600" fill="#ffffff">#CLM-8910 Marine</text>
-                <text x="8" y="44" font-family="ui-sans-serif, sans-serif" font-size="6" fill="#f5f3ff">Variance: +₺18,400.00</text>
+            <!-- 60/40 SPLIT CONTAINER -->
+            <div class="ov-split-body">
+              <!-- 60% WORKPOOL QUEUE -->
+              <div class="ov-left-queue cad-caliper-box">
+                <div class="caliper-marker" style="top: 36px; left: 8px;">60% WORKPOOL (INDEPENDENT V-SCROLL)</div>
+                <div class="panel-subhead">
+                  <span class="panel-title">WORKPOOL DISPATCH QUEUE (60%)</span>
+                  <span class="col-mono" style="font-size:10px; color:#71717a;">Auto-refresh 5s</span>
+                </div>
+                <div class="dense-table-container">
+                  <table class="ws-table">
+                    <thead>
+                      <tr>
+                        <th>DOSSIER NO</th>
+                        <th>INSURED ENTITY</th>
+                        <th>POLICY TYPE</th>
+                        <th>PREMIUM</th>
+                        <th>STATUS</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td class="col-mono">#CLM-8910</td>
+                        <td>Anadolu Lojistik A.Ş.</td>
+                        <td>Marine Cargo All-Risk</td>
+                        <td class="col-mono">₺ 142,500.00</td>
+                        <td><span class="badge-status review">INSPECTION</span></td>
+                      </tr>
+                      <tr>
+                        <td class="col-mono">#CLM-8911</td>
+                        <td>Borusan Lojistik</td>
+                        <td>Commercial Fleet Excess</td>
+                        <td class="col-mono">₺ 89,200.00</td>
+                        <td><span class="badge-status active">APPROVED</span></td>
+                      </tr>
+                      <tr>
+                        <td class="col-mono">#CLM-8912</td>
+                        <td>Eczacıbaşı Holding</td>
+                        <td>Property Catastrophe</td>
+                        <td class="col-mono">₺ 320,000.00</td>
+                        <td><span class="badge-status pending">PENDING</span></td>
+                      </tr>
+                      <tr>
+                        <td class="col-mono">#CLM-8913</td>
+                        <td>Kordsa Teknik Tekstil</td>
+                        <td>Industrial Fire &amp; Loss</td>
+                        <td class="col-mono">₺ 215,400.00</td>
+                        <td><span class="badge-status active">APPROVED</span></td>
+                      </tr>
+                      <tr>
+                        <td class="col-mono">#CLM-8914</td>
+                        <td>Koç Sistem A.Ş.</td>
+                        <td>Cyber Risk Retention</td>
+                        <td class="col-mono">₺ 94,000.00</td>
+                        <td><span class="badge-status review">INSPECTION</span></td>
+                      </tr>
+                      <tr>
+                        <td class="col-mono">#CLM-8915</td>
+                        <td>Migros Ticaret A.Ş.</td>
+                        <td>Warehouse Stock Floater</td>
+                        <td class="col-mono">₺ 410,000.00</td>
+                        <td><span class="badge-status pending">PENDING</span></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
 
-                <rect x="4" y="54" width="104" height="28" rx="2" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8" class="token-radius-target"/>
-                <text x="8" y="66" font-family="ui-monospace, monospace" font-size="7" font-weight="600" fill="#18181b">#CLM-8911 Fire</text>
-                <text x="8" y="76" font-family="ui-sans-serif, sans-serif" font-size="6" fill="#71717a">Treaty Share 40%</text>
-
-                <rect x="4" y="86" width="104" height="28" rx="2" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8" class="token-radius-target"/>
-                <text x="8" y="98" font-family="ui-monospace, monospace" font-size="7" font-weight="600" fill="#18181b">#CLM-8912 Theft</text>
-                <text x="8" y="108" font-family="ui-sans-serif, sans-serif" font-size="6" fill="#71717a">Deductible: ₺12k</text>
-
-                <!-- Right 65% Calculation Canvas -->
-                <rect x="118" y="0" width="202" height="140" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="cad-inspectable" data-cad-comp="65% Mathematical Variance Canvas" data-cad-geo="Width: 65% · Real-time formula ledger" data-cad-token="Zustand reactive patch state" data-cad-dec="Immediate actuarial feedback without roundtrip delay"/>
-                <rect x="118" y="0" width="202" height="16" fill="#f4f4f5"/>
-                <text x="124" y="11" font-family="ui-sans-serif, sans-serif" font-size="7" font-weight="600" fill="#18181b">Variance Calculation Canvas (65%)</text>
-                <rect x="260" y="3" width="54" height="10" rx="1.5" fill="#5D2BC7" class="token-primary-fill"/>
-                <text x="265" y="10.5" font-family="ui-monospace, monospace" font-size="5.5" fill="#ffffff">100VH LOCKED</text>
-
-                <rect x="124" y="24" width="190" height="20" rx="2" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8" class="token-radius-target"/>
-                <text x="130" y="36" font-family="ui-monospace, monospace" font-size="6.5" fill="#71717a">Formula: (Allocated Claim × Excess Rate) − Deductible</text>
-
-                <rect x="124" y="50" width="90" height="32" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="130" y="61" font-family="ui-monospace, monospace" font-size="6" fill="#a1a1aa">ADJUSTED RESERVE</text>
-                <text x="130" y="74" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="#18181b">₺ 142,500.00</text>
-
-                <rect x="220" y="50" width="94" height="32" rx="2" fill="#ffffff" stroke="#d4d4d8" stroke-width="0.8" class="token-radius-target"/>
-                <text x="226" y="61" font-family="ui-monospace, monospace" font-size="6" fill="#a1a1aa">DEDUCTIBLE RETENTION</text>
-                <text x="226" y="74" font-family="ui-monospace, monospace" font-size="9" font-weight="600" fill="#18181b">₺ 15,000.00</text>
-
-                <rect x="124" y="90" width="190" height="22" rx="2" fill="#fafafa" stroke="#e4e4e7" stroke-width="0.8" class="token-radius-target"/>
-                <text x="130" y="103" font-family="ui-sans-serif, sans-serif" font-size="6.5" fill="#71717a">Treaty: Quota Share 60/40 SwissRe · Direct Settlement</text>
-
-                <rect x="210" y="118" width="104" height="16" rx="2" fill="#5D2BC7" class="token-primary-fill token-radius-target"/>
-                <text x="218" y="129" font-family="ui-sans-serif, sans-serif" font-size="6.5" font-weight="500" fill="#ffffff">Approve &amp; Dispatch to ERP</text>
-
-                <!-- Blueprint Overlay -->
-                <g class="blueprint-overlay">
-                  <rect x="0" y="0" width="112" height="140" fill="none" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="3 2" class="token-primary-stroke"/>
-                  <rect x="118" y="0" width="202" height="140" fill="none" stroke="#5D2BC7" stroke-width="1" stroke-dasharray="3 2" class="token-primary-stroke"/>
-                  <rect x="3" y="127" width="106" height="10" rx="1" fill="#18181b"/>
-                  <text x="6" y="134" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">35% MASTER QUEUE (V-SCROLL)</text>
-                  <rect x="120" y="127" width="86" height="10" rx="1" fill="#5D2BC7" class="token-primary-fill"/>
-                  <text x="123" y="134" font-family="ui-monospace, monospace" font-size="5.5" font-weight="600" fill="#ffffff">65% DETAIL CANVAS</text>
-                </g>
-              </svg>
+              <!-- 40% PINNED AUDIT LEDGER -->
+              <div class="ov-right-audit cad-caliper-box">
+                <div class="caliper-marker" style="top: 36px; right: 8px;">40% PINNED KVKK/MASAK LEDGER</div>
+                <div class="panel-subhead">
+                  <span class="panel-title">KVKK / AUDIT LEDGER (40%)</span>
+                  <span class="badge-status active" style="font-size:8px;">PINNED</span>
+                </div>
+                <div class="audit-feed">
+                  <div class="audit-item">
+                    <div class="audit-item-top">
+                      <span class="audit-actor">murat.cetin</span>
+                      <span>14:02:19</span>
+                    </div>
+                    <div>Adjusted risk parameter on #CLM-8910 (Quota Share 60/40)</div>
+                  </div>
+                  <div class="audit-item">
+                    <div class="audit-item-top">
+                      <span class="audit-actor">system.actuarial</span>
+                      <span>13:58:04</span>
+                    </div>
+                    <div>SLA target verified: Underwriting threshold intact (&lt;48h)</div>
+                  </div>
+                  <div class="audit-item">
+                    <div class="audit-item-top">
+                      <span class="audit-actor">compliance.masak</span>
+                      <span>13:45:11</span>
+                    </div>
+                    <div>Entity AML check passed: Anadolu Lojistik A.Ş. (Clean)</div>
+                  </div>
+                  <div class="audit-item">
+                    <div class="audit-item-top">
+                      <span class="audit-actor">underwriter.04</span>
+                      <span>13:22:50</span>
+                    </div>
+                    <div>Policy renewal queued for Borusan Lojistik fleet extension</div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="floorplan-meta">
-            <strong>Architecture:</strong> Master-detail split layout. Selecting items on the left triggers real-time mathematical recalculation on the right canvas.
+
+          <!-- ============================================== -->
+          <!-- VIEW 02: STANDARD LIST FLOORPLAN (100VH LEDGER) -->
+          <!-- ============================================== -->
+          <div class="floorplan-view" id="view-02">
+            <!-- 40PX FILTER BAR -->
+            <div class="fl-filter-bar cad-caliper-box">
+              <div class="caliper-marker" style="top: 8px; left: 16px;">FILTER BAR: 40PX STRICT (NO JUMP)</div>
+              <input type="text" class="ws-input" placeholder="Search Policy No, TC Kimlik, Tax ID..." style="width:280px;" value="POL-2026-89">
+              <select class="ws-input" style="width:140px;">
+                <option>All Modules</option>
+                <option selected>Commercial</option>
+                <option>Reinsurance</option>
+              </select>
+              <select class="ws-input" style="width:120px;">
+                <option>Status: All</option>
+                <option selected>Status: Active</option>
+              </select>
+              <button type="button" class="ws-btn-primary">Apply Filters</button>
+              <button type="button" class="ws-btn-secondary">Reset</button>
+            </div>
+
+            <!-- HIGH-DENSITY LEDGER TABLE WITH FROZEN RIGHT COL -->
+            <div class="dense-table-container cad-caliper-box" style="position:relative;">
+              <div class="caliper-marker" style="top: 10px; right: 80px;">FIXED RIGHT ACTION ANCHOR</div>
+              <table class="ws-table">
+                <thead>
+                  <tr>
+                    <th>CURRENCY</th>
+                    <th>ENTITY IDENTIFIER</th>
+                    <th>ACTUARIAL SHARE</th>
+                    <th>REINSURANCE TREATY</th>
+                    <th>LIMIT (MAX)</th>
+                    <th>EFFECTIVE DATE</th>
+                    <th>STATUS</th>
+                    <th class="frozen-col" style="text-align:center; width:90px;">ACTIONS</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="col-mono">TRY</td>
+                    <td><strong>Turkish Lira (Base Portfolio)</strong></td>
+                    <td class="col-mono">100.00%</td>
+                    <td>Consortium Net Retention</td>
+                    <td class="col-mono">₺ 500,000,000</td>
+                    <td class="col-mono">2026-01-01</td>
+                    <td><span class="badge-status active">LOCKED</span></td>
+                    <td class="frozen-col" style="text-align:center;">
+                      <button class="ws-btn-secondary" style="height:24px; padding:0 6px; font-size:11px;">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-mono">USD</td>
+                    <td><strong>US Dollar (Treaty Cross Rate)</strong></td>
+                    <td class="col-mono">40.00%</td>
+                    <td>SwissRe Quota Share 2026</td>
+                    <td class="col-mono">$ 85,000,000</td>
+                    <td class="col-mono">2026-01-15</td>
+                    <td><span class="badge-status active">LOCKED</span></td>
+                    <td class="frozen-col" style="text-align:center;">
+                      <button class="ws-btn-secondary" style="height:24px; padding:0 6px; font-size:11px;">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-mono">EUR</td>
+                    <td><strong>Euro (Continental Commercial)</strong></td>
+                    <td class="col-mono">25.00%</td>
+                    <td>MunichRe Excess of Loss</td>
+                    <td class="col-mono">€ 40,000,000</td>
+                    <td class="col-mono">2026-02-01</td>
+                    <td><span class="badge-status active">LOCKED</span></td>
+                    <td class="frozen-col" style="text-align:center;">
+                      <button class="ws-btn-secondary" style="height:24px; padding:0 6px; font-size:11px;">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-mono">GBP</td>
+                    <td><strong>British Pound (Lloyd's Syndicate)</strong></td>
+                    <td class="col-mono">15.00%</td>
+                    <td>Catastrophe Fac Obligatory</td>
+                    <td class="col-mono">£ 15,000,000</td>
+                    <td class="col-mono">2026-03-01</td>
+                    <td><span class="badge-status pending">AUDIT</span></td>
+                    <td class="frozen-col" style="text-align:center;">
+                      <button class="ws-btn-secondary" style="height:24px; padding:0 6px; font-size:11px;">Edit</button>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="col-mono">CHF</td>
+                    <td><strong>Swiss Franc (Zurich Hedging)</strong></td>
+                    <td class="col-mono">10.00%</td>
+                    <td>Direct Settlement Slip</td>
+                    <td class="col-mono">CHF 12,000,000</td>
+                    <td class="col-mono">2026-03-15</td>
+                    <td><span class="badge-status review">INSPECTION</span></td>
+                    <td class="frozen-col" style="text-align:center;">
+                      <button class="ws-btn-secondary" style="height:24px; padding:0 6px; font-size:11px;">Edit</button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- VIEW 03: OBJECT DETAIL FLOORPLAN (3-COL FORM) -->
+          <!-- ============================================== -->
+          <div class="floorplan-view" id="view-03">
+            <!-- STICKY LEVEL 2 HEADER -->
+            <div class="fl-object-header cad-caliper-box">
+              <div class="entity-title-block">
+                <span class="entity-tag">COMMERCIAL ALL-RISK RECORD</span>
+                <div class="entity-name">POL-2026-89410 · Anadolu Lojistik A.Ş.</div>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="ws-btn-secondary">Export Audit Pack</button>
+                <button class="ws-btn-primary">Approve Underwriting</button>
+              </div>
+            </div>
+
+            <!-- ANCHOR SUB-TABS -->
+            <div class="sub-tabs-strip">
+              <div class="sub-tab active">General Parameters</div>
+              <div class="sub-tab">Coverage Schedule</div>
+              <div class="sub-tab">Actuarial Retention</div>
+              <div class="sub-tab">Reinsurance Allocation</div>
+              <div class="sub-tab">Audit Trail</div>
+            </div>
+
+            <!-- 3-COL FORM GRID (CONTROLHEIGHT = 30/36PX DYNAMIC) -->
+            <div class="form-3col-body cad-caliper-box" style="position:relative;">
+              <div class="caliper-marker" style="top: 8px; left: 16px;">3-COL FORM GRID · 16PX GUTTERS</div>
+              
+              <!-- COL 1: INSURED ENTITY -->
+              <div class="form-card-col">
+                <div class="form-col-title">01 · Insured Entity</div>
+                <div class="form-field">
+                  <span class="form-label">Corporate Title</span>
+                  <div class="form-val-box">Anadolu Lojistik Depoculuk A.Ş.</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Tax ID / Vergi No</span>
+                  <div class="form-val-box col-mono">24891024912 (Kadıköy V.D.)</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">NACE Classification</span>
+                  <div class="form-val-box">H.52.10 - Warehousing &amp; Storage</div>
+                </div>
+              </div>
+
+              <!-- COL 2: RISK ASSESSMENT -->
+              <div class="form-card-col">
+                <div class="form-col-title">02 · Risk Parameters</div>
+                <div class="form-field">
+                  <span class="form-label">Earthquake Hazard Zone</span>
+                  <div class="form-val-box">Zone 1 (Marmara Fault Line)</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Sprinkler &amp; Suppression</span>
+                  <div class="form-val-box">NFPA-13 Automatic Foam</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Security Protocol</span>
+                  <div class="form-val-box">CCTV 24/7 + Biometric Gate</div>
+                </div>
+              </div>
+
+              <!-- COL 3: LIABILITY LIMITS -->
+              <div class="form-card-col">
+                <div class="form-col-title">03 · Liability &amp; Retention</div>
+                <div class="form-field">
+                  <span class="form-label">Maximum Total Insured Value</span>
+                  <div class="form-val-box col-mono">₺ 250,000,000.00</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Self-Insured Retention (SIR)</span>
+                  <div class="form-val-box col-mono">₺ 2,500,000.00 (1%)</div>
+                </div>
+                <div class="form-field">
+                  <span class="form-label">Treaty Share Allocation</span>
+                  <div class="form-val-box col-mono">SwissRe (60%) · MunichRe (40%)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- VIEW 04: ANALYTICAL SPLIT (RECONCILIATION) -->
+          <!-- ============================================== -->
+          <div class="floorplan-view" id="view-04">
+            <div class="fl-analytical-split">
+              <!-- LEFT 35% QUEUE -->
+              <div class="an-left-dossiers cad-caliper-box" style="position:relative;">
+                <div class="caliper-marker" style="top: 36px; left: 8px;">35% MASTER QUEUE (DRIVES DETAIL)</div>
+                <div class="panel-subhead">
+                  <span class="panel-title">INSPECTION DOSSIERS (35%)</span>
+                  <span class="col-mono" style="font-size:10px; color:#5D2BC7; font-weight:600;">3 PENDING</span>
+                </div>
+                <div style="flex:1; overflow-y:auto;">
+                  <div class="dossier-card selected">
+                    <div class="dossier-top">
+                      <span>#CLM-8910 Marine</span>
+                      <span class="dossier-delta">+₺ 18,400.00</span>
+                    </div>
+                    <div style="font-size:11px; color:#71717a;">Quota Share 60/40 · Direct Settlement</div>
+                  </div>
+                  <div class="dossier-card">
+                    <div class="dossier-top">
+                      <span>#CLM-8911 Commercial</span>
+                      <span class="dossier-delta" style="color:#71717a;">₺ 0.00</span>
+                    </div>
+                    <div style="font-size:11px; color:#71717a;">Fleet Excess Layer · Borusan</div>
+                  </div>
+                  <div class="dossier-card">
+                    <div class="dossier-top">
+                      <span>#CLM-8912 Fire</span>
+                      <span class="dossier-delta" style="color:#b45309;">-₺ 5,200.00</span>
+                    </div>
+                    <div style="font-size:11px; color:#71717a;">Industrial Loss Reserve · Kordsa</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- RIGHT 65% CALCULATION CANVAS -->
+              <div class="an-right-calc cad-caliper-box" style="position:relative;">
+                <div class="caliper-marker" style="top: 12px; right: 12px;">65% MATHEMATICAL VARIANCE CANVAS</div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                  <strong style="font-size:13px; color:#18181b;">Actuarial Reconciliation Engine</strong>
+                  <span class="badge-status active" style="font-size:8px;">ZUSTAND REACTIVE PATCH</span>
+                </div>
+
+                <!-- FORMULA CALLOUT -->
+                <div style="padding:10px 12px; background:#fafafa; border:1px solid #e4e4e7; border-radius:4px; font-family:ui-monospace,monospace; font-size:11px; color:#52525b; margin-bottom:14px;">
+                  Formula: <code>(Allocated Claim × Excess Rate) − Policy Deductible</code>
+                </div>
+
+                <!-- DUAL METRIC DISPLAY -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+                  <div style="padding:12px; background:#ffffff; border:1px solid #e4e4e7; border-radius:4px;">
+                    <span class="ov-kpi-label">ADJUSTED RESERVE CLAIM</span>
+                    <div class="col-mono" style="font-size:18px; font-weight:700; color:#18181b; margin-top:4px;">₺ 142,500.00</div>
+                  </div>
+                  <div style="padding:12px; background:#ffffff; border:1px solid #e4e4e7; border-radius:4px;">
+                    <span class="ov-kpi-label">DEDUCTIBLE RETENTION</span>
+                    <div class="col-mono" style="font-size:18px; font-weight:700; color:#18181b; margin-top:4px;">₺ 15,000.00</div>
+                  </div>
+                </div>
+
+                <div style="padding:12px; background:#fafafa; border:1px solid #e4e4e7; border-radius:4px; font-size:12px; color:#52525b; line-height:1.5; margin-bottom:14px;">
+                  Treaty validation passed against SwissRe Quota Share agreement #QS-2026-TR. Automatic dispatch to SAP ERP general ledger scheduled upon confirmation.
+                </div>
+
+                <div style="margin-top:auto; display:flex; justify-content:flex-end; gap:8px;">
+                  <button class="ws-btn-secondary">Request Actuarial Review</button>
+                  <button class="ws-btn-primary">Approve &amp; Dispatch to ERP</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ============================================== -->
+          <!-- VIEW: 2×2 MATRIX GRID -->
+          <!-- ============================================== -->
+          <div class="matrix-grid-view" id="view-matrix">
+            <!-- 01 THUMB -->
+            <div class="matrix-thumb-card" data-jump="01">
+              <div class="matrix-thumb-top">
+                <span class="matrix-thumb-title">01 · Overview Floorplan</span>
+                <span class="matrix-thumb-badge">60/40 SPLIT</span>
+              </div>
+              <div style="font-size:11px; color:#71717a;">SAP Fiori OVP adapted · Operational dispatch &amp; shift management.</div>
+              <div class="matrix-diagram-box" style="padding:8px; display:flex; flex-direction:column; gap:4px;">
+                <div style="height:12px; background:#e4e4e7; border-radius:2px;"></div>
+                <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:4px; height:18px;">
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px;"></div>
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px;"></div>
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px;"></div>
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px;"></div>
+                </div>
+                <div style="display:flex; flex:1; gap:4px;">
+                  <div style="width:60%; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,monospace; font-size:9px; color:#71717a;">60% Queue</div>
+                  <div style="width:40%; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,monospace; font-size:9px; color:#71717a;">40% Audit</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 02 THUMB -->
+            <div class="matrix-thumb-card" data-jump="02">
+              <div class="matrix-thumb-top">
+                <span class="matrix-thumb-title">02 · Standard List Floorplan</span>
+                <span class="matrix-thumb-badge">FROZEN ACTION COL</span>
+              </div>
+              <div style="font-size:11px; color:#71717a;">SAP Fiori List Report adapted · High-density financial ledgers.</div>
+              <div class="matrix-diagram-box" style="padding:8px; display:flex; flex-direction:column; gap:4px;">
+                <div style="height:14px; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; align-items:center; padding:0 4px; font-family:ui-monospace,monospace; font-size:8px; color:#71717a;">40px Filter Bar</div>
+                <div style="flex:1; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; position:relative;">
+                  <div style="flex:1; display:flex; flex-direction:column; justify-content:space-around; padding:4px;">
+                    <div style="height:4px; background:#f4f4f5; width:80%;"></div>
+                    <div style="height:4px; background:#f4f4f5; width:90%;"></div>
+                    <div style="height:4px; background:#f4f4f5; width:70%;"></div>
+                  </div>
+                  <div style="width:30px; border-left:1px dashed #5D2BC7; background:#fafafa; display:flex; align-items:center; justify-content:center; font-family:ui-monospace,monospace; font-size:8px; color:#5D2BC7;">PIN</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 03 THUMB -->
+            <div class="matrix-thumb-card" data-jump="03">
+              <div class="matrix-thumb-top">
+                <span class="matrix-thumb-title">03 · Object Detail Floorplan</span>
+                <span class="matrix-thumb-badge">3-COL FORM GRID</span>
+              </div>
+              <div style="font-size:11px; color:#71717a;">SAP Fiori Object Page adapted · Dossier underwriting &amp; inspection.</div>
+              <div class="matrix-diagram-box" style="padding:8px; display:flex; flex-direction:column; gap:4px;">
+                <div style="height:16px; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; align-items:center; padding:0 4px; font-family:ui-monospace,monospace; font-size:8px; color:#18181b;">Sticky Hero Banner</div>
+                <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:4px; flex:1;">
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; padding:3px; display:flex; flex-direction:column; gap:3px;">
+                    <div style="height:3px; background:#e4e4e7;"></div>
+                    <div style="height:8px; background:#fafafa; border:1px solid #e4e4e7;"></div>
+                  </div>
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; padding:3px; display:flex; flex-direction:column; gap:3px;">
+                    <div style="height:3px; background:#e4e4e7;"></div>
+                    <div style="height:8px; background:#fafafa; border:1px solid #e4e4e7;"></div>
+                  </div>
+                  <div style="background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; padding:3px; display:flex; flex-direction:column; gap:3px;">
+                    <div style="height:3px; background:#e4e4e7;"></div>
+                    <div style="height:8px; background:#fafafa; border:1px solid #e4e4e7;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 04 THUMB -->
+            <div class="matrix-thumb-card" data-jump="04">
+              <div class="matrix-thumb-top">
+                <span class="matrix-thumb-title">04 · Analytical Split Floorplan</span>
+                <span class="matrix-thumb-badge">35/65 RATIO</span>
+              </div>
+              <div style="font-size:11px; color:#71717a;">SAP Fiori Analytical Split adapted · Actuarial treaty variance audit.</div>
+              <div class="matrix-diagram-box" style="padding:8px; display:flex; gap:4px;">
+                <div style="width:35%; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; display:flex; flex-direction:column; gap:3px; padding:3px;">
+                  <div style="height:10px; background:#f5f3ff; border:1px solid #ddd6fe; border-radius:2px;"></div>
+                  <div style="height:10px; background:#fafafa; border:1px solid #e4e4e7; border-radius:2px;"></div>
+                </div>
+                <div style="width:65%; background:#ffffff; border:1px solid #e4e4e7; border-radius:2px; padding:4px; display:flex; flex-direction:column; gap:4px;">
+                  <div style="height:8px; background:#e4e4e7; width:60%;"></div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:3px; flex:1;">
+                    <div style="background:#fafafa; border:1px solid #e4e4e7;"></div>
+                    <div style="background:#fafafa; border:1px solid #e4e4e7;"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- STICKY FOOTER STATUS LEDGER -->
+          <div class="ws-footer-ledger cad-caliper-box">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <span>Viewport Budget: <strong style="color:#047857;">100vh Locked (Zero Scroll)</strong></span>
+              <span>·</span>
+              <span>Active Density: <strong id="hud-density-label" style="color:#18181b;">Compact (32px Actuarial)</strong></span>
+            </div>
+            <div class="col-mono">agitoTheme ➔ Ant Design v5.x</div>
           </div>
         </div>
       </div>
@@ -2629,7 +4377,7 @@
             <span class="cad-radar-beacon"></span>
             <span class="cad-hud-tag">ARCHITECTURAL CONTROL CONTRACT PROBE</span>
           </div>
-          <span class="cad-hud-hint" id="cad-hud-hint">HOVER OVER DIAGRAM BLUEPRINTS TO PROBE ACTIVE SYSTEM CONSTRAINTS</span>
+          <span class="cad-hud-hint" id="cad-hud-hint">INTERACT WITH CONTROLS TO PROBE ACTIVE SYSTEM CONSTRAINTS</span>
         </div>
         <div class="cad-hud-grid">
           <div class="cad-hud-box">
@@ -3068,125 +4816,638 @@
         }
       });
 
-      // Interactive Token Simulator & Blueprint Inspector
-      var canvas = document.getElementById('floorplan-inspector-canvas');
-      if (canvas) {
-        // Color Tokens
-        var colorButtons = canvas.querySelectorAll('.token-color-btn');
-        var colorThemes = {
-          '#5D2BC7': { subtle: '#f5f3ff', border: '#ddd6fe' },
-          '#0F172A': { subtle: '#f1f5f9', border: '#cbd5e1' },
-          '#1D4ED8': { subtle: '#eff6ff', border: '#bfdbfe' },
-          '#047857': { subtle: '#ecfdf5', border: '#a7f3d0' }
-        };
+      // SECTION 05: 100VH WORKSTATION LAYOUT & DENSITY ENGINE
+      (function() {
+        var canvas = document.getElementById('floorplan-inspector-canvas');
+        if (!canvas) return;
 
-        colorButtons.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var color = btn.getAttribute('data-color');
-            colorButtons.forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
+        var stage = document.getElementById('stage');
+        var caliperToggle = document.getElementById('caliper-toggle');
+        var floorplanSelector = document.getElementById('floorplan-selector');
+        var densitySelector = document.getElementById('density-selector');
+        var activeCrumb = document.getElementById('active-crumb');
+        var hudDensityLabel = document.getElementById('hud-density-label');
 
-            canvas.style.setProperty('--token-primary', color);
-            if (colorThemes[color]) {
-              canvas.style.setProperty('--token-primary-subtle', colorThemes[color].subtle);
-              canvas.style.setProperty('--token-primary-border', colorThemes[color].border);
-            }
-            if (progressBar) progressBar.style.background = color;
-          });
-        });
-
-        // Radius Tokens
-        var radiusButtons = canvas.querySelectorAll('.token-pill-btn');
-        radiusButtons.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var radius = btn.getAttribute('data-radius');
-            radiusButtons.forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-
-            canvas.style.setProperty('--token-radius', radius + 'px');
-            canvas.querySelectorAll('.token-radius-target').forEach(function(el) {
-              el.setAttribute('rx', radius);
-            });
-          });
-        });
-
-        // Blueprint Mode Toggle
-        var blueprintBtn = document.getElementById('blueprint-toggle-btn');
-        if (blueprintBtn) {
-          blueprintBtn.addEventListener('click', function() {
-            var isActive = canvas.classList.toggle('blueprint-active');
-            blueprintBtn.classList.toggle('active', isActive);
-            var indicator = blueprintBtn.querySelector('.blueprint-indicator');
-            if (indicator) indicator.textContent = isActive ? '◉' : '○';
-            blueprintBtn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          });
-        }
-
-        // Floorplan Filter Switcher
-        var floorplanBtns = canvas.querySelectorAll('.floorplan-nav-btn');
-        floorplanBtns.forEach(function(btn) {
-          btn.addEventListener('click', function() {
-            var fp = btn.getAttribute('data-floorplan');
-            floorplanBtns.forEach(function(b) { b.classList.remove('active'); });
-            btn.classList.add('active');
-            canvas.setAttribute('data-active-floorplan', fp);
-          });
-        });
-
-        // Architectural Invariant CAD Probe
         var hudComp = document.getElementById('cad-hud-comp');
         var hudGeo = document.getElementById('cad-hud-geo');
         var hudToken = document.getElementById('cad-hud-token');
         var hudDec = document.getElementById('cad-hud-dec');
         var hudHint = document.getElementById('cad-hud-hint');
 
-        var defaultHud = {
-          comp: 'AntD ConfigProvider / Global Viewport',
-          geo: '1920×1080 FHD · 100vh Locked · Zero Page Scroll',
-          token: 'agitoTheme ➔ 0 CSS Overrides · DTCG core.json',
-          dec: 'Eliminated whole-page jump and unmaintainable layout drift across 14 products'
+        // Caliper Toggle
+        if (caliperToggle && stage) {
+          caliperToggle.addEventListener('click', function() {
+            var active = stage.classList.toggle('caliper-active');
+            caliperToggle.classList.toggle('active', active);
+            caliperToggle.setAttribute('aria-pressed', active ? 'true' : 'false');
+            if (hudHint) {
+              hudHint.textContent = active ? 'CALIPER ACTIVE: 100VH BUDGET & BOUNDING CALIPERS MARKED' : 'INTERACT WITH CONTROLS TO PROBE ACTIVE SYSTEM CONSTRAINTS';
+            }
+          });
+        }
+
+        // Density Switcher
+        if (densitySelector && stage) {
+          var densityBtns = densitySelector.querySelectorAll('.seg-btn');
+          densityBtns.forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var density = btn.getAttribute('data-density');
+              densityBtns.forEach(function(b) { b.classList.remove('active'); });
+              btn.classList.add('active');
+
+              stage.setAttribute('data-density', density);
+              if (density === 'compact') {
+                if (hudDensityLabel) hudDensityLabel.textContent = 'Compact (32px Actuarial)';
+                if (hudGeo) hudGeo.textContent = 'cellPaddingBlock: 4px · controlHeight: 30px · 22 Rows in Viewport';
+                if (hudToken) hudToken.textContent = 'agitoTheme.components.Table.cellPaddingBlock = 4';
+                if (hudHint) hudHint.textContent = 'DENSITY MULTIPLIER: COMPACT ACTUARIAL (32PX / 22 ROWS)';
+              } else {
+                if (hudDensityLabel) hudDensityLabel.textContent = 'Default (40px Operational)';
+                if (hudGeo) hudGeo.textContent = 'cellPaddingBlock: 8px · controlHeight: 36px · 14 Rows in Viewport';
+                if (hudToken) hudToken.textContent = 'agitoTheme.components.Table.cellPaddingBlock = 8';
+                if (hudHint) hudHint.textContent = 'DENSITY MULTIPLIER: DEFAULT OPERATIONAL (40PX / 14 ROWS)';
+              }
+            });
+          });
+        }
+
+        // Floorplan Navigation Switcher
+        var views = {
+          '01': { crumb: '/ Overview Dispatch', name: '01 · Overview (60/40)' },
+          '02': { crumb: '/ Standard Ledger', name: '02 · Standard List' },
+          '03': { crumb: '/ Policy Record POL-89410', name: '03 · Object Detail' },
+          '04': { crumb: '/ Treaty Variance Audit', name: '04 · Analytical Split' },
+          'matrix': { crumb: '/ 2×2 Architectural Matrix', name: 'All 4 Floorplans' }
         };
 
-        function updateHud(comp, geo, token, dec) {
-          if (hudComp) hudComp.textContent = comp;
-          if (hudGeo) hudGeo.textContent = geo;
-          if (hudToken) hudToken.textContent = token;
-          if (hudDec) hudDec.textContent = dec;
-          if (hudHint) hudHint.textContent = 'PROBE ACTIVE: ' + comp.toUpperCase();
-        }
-
-        function resetHud() {
-          if (hudComp) hudComp.textContent = defaultHud.comp;
-          if (hudGeo) hudGeo.textContent = defaultHud.geo;
-          if (hudToken) hudToken.textContent = defaultHud.token;
-          if (hudDec) hudDec.textContent = defaultHud.dec;
-          if (hudHint) hudHint.textContent = 'HOVER OVER DIAGRAM BLUEPRINTS TO PROBE ACTIVE SYSTEM CONSTRAINTS';
-        }
-
-        var inspectables = canvas.querySelectorAll('.cad-inspectable');
-        inspectables.forEach(function(el) {
-          el.addEventListener('mouseenter', function() {
-            var comp = el.getAttribute('data-cad-comp') || defaultHud.comp;
-            var geo = el.getAttribute('data-cad-geo') || defaultHud.geo;
-            var token = el.getAttribute('data-cad-token') || defaultHud.token;
-            var dec = el.getAttribute('data-cad-dec') || defaultHud.dec;
-            updateHud(comp, geo, token, dec);
+        function switchFloorplan(viewId) {
+          if (!floorplanSelector) return;
+          var floorplanBtns = floorplanSelector.querySelectorAll('.seg-btn');
+          floorplanBtns.forEach(function(b) {
+            b.classList.toggle('active', b.getAttribute('data-view') === viewId);
           });
-          el.addEventListener('mouseleave', resetHud);
-        });
-      }
 
-      // Specimen View Switcher (Section 01)
-      var specimenGrid = document.getElementById('specimen-divergence-grid');
-      var specimenBtns = document.querySelectorAll('.specimen-view-btn');
-      specimenBtns.forEach(function(btn) {
-        btn.addEventListener('click', function() {
-          var view = btn.getAttribute('data-specimen-view');
-          specimenBtns.forEach(function(b) { b.classList.remove('active'); });
-          btn.classList.add('active');
-          if (specimenGrid) specimenGrid.setAttribute('data-view', view);
+          var allViews = canvas.querySelectorAll('.floorplan-view');
+          allViews.forEach(function(v) { v.classList.remove('active'); });
+          var matrixView = document.getElementById('view-matrix');
+          if (matrixView) matrixView.classList.remove('active');
+
+          if (viewId === 'matrix') {
+            if (matrixView) matrixView.classList.add('active');
+            if (hudComp) hudComp.textContent = 'SAP Fiori Adapted · 4 Universal Floorplans';
+            if (hudGeo) hudGeo.textContent = 'Taxonomy Matrix · 100vh Locked Viewport Discipline';
+            if (hudToken) hudToken.textContent = 'core.json ➔ agitoTheme ConfigProvider';
+            if (hudDec) hudDec.textContent = 'Zero subjective layout debates; eliminated bespoke page geometry across 14 products';
+            if (hudHint) hudHint.textContent = 'VIEW: 2×2 TAXONOMY MATRIX (CLICK CARDS TO JUMP)';
+          } else {
+            var targetView = document.getElementById('view-' + viewId);
+            if (targetView) targetView.classList.add('active');
+
+            if (viewId === '01') {
+              if (hudComp) hudComp.textContent = 'Floorplan 01 · Overview (60/40 Split)';
+              if (hudGeo) hudGeo.textContent = '60% Workpool Queue + 40% Pinned KVKK/MASAK Ledger · 100vh';
+              if (hudToken) hudToken.textContent = 'Table overflow-y: auto · Pinned right container';
+              if (hudDec) hudDec.textContent = 'Separated operational dispatch from compliance audit; zero whole-page scroll';
+              if (hudHint) hudHint.textContent = 'PROBE: 01 · OVERVIEW (60/40 INDEPENDENT SCROLL)';
+            } else if (viewId === '02') {
+              if (hudComp) hudComp.textContent = 'Floorplan 02 · Standard List (100vh Ledger)';
+              if (hudGeo) hudGeo.textContent = '40px Filter Bar + Horizontal Scroll + Frozen Right Action Column';
+              if (hudToken) hudToken.textContent = 'AntD Table fixed: "right" · Input controlHeight: 40';
+              if (hudDec) hudDec.textContent = 'High-density 18-col actuarial tables scroll without losing row action buttons';
+              if (hudHint) hudHint.textContent = 'PROBE: 02 · STANDARD LIST (FROZEN RIGHT ACTIONS)';
+            } else if (viewId === '03') {
+              if (hudComp) hudComp.textContent = 'Floorplan 03 · Object Detail (3-Col Grid)';
+              if (hudGeo) hudGeo.textContent = 'Sticky Hero Level 2 Banner + 3-Column Actuarial Form Grid';
+              if (hudToken) hudToken.textContent = 'Form.itemMarginBottom = 16 · 16px Gutters';
+              if (hudDec) hudDec.textContent = 'Standardized underwriting forms; eliminated misaligned ad-hoc inputs';
+              if (hudHint) hudHint.textContent = 'PROBE: 03 · OBJECT DETAIL (3-COL FORM GRID)';
+            } else if (viewId === '04') {
+              if (hudComp) hudComp.textContent = 'Floorplan 04 · Analytical Split (Reconciliation)';
+              if (hudGeo) hudGeo.textContent = '35% Dossier Master Queue + 65% Mathematical Variance Canvas';
+              if (hudToken) hudToken.textContent = 'Zustand reactive patch state ➔ zero roundtrip lag';
+              if (hudDec) hudDec.textContent = 'Master queue selection drives real-time recalculation without page reload';
+              if (hudHint) hudHint.textContent = 'PROBE: 04 · ANALYTICAL SPLIT (REAL-TIME RECONCILIATION)';
+            }
+          }
+
+          if (views[viewId] && activeCrumb) {
+            activeCrumb.textContent = views[viewId].crumb;
+          }
+        }
+
+        if (floorplanSelector) {
+          floorplanSelector.querySelectorAll('.seg-btn').forEach(function(btn) {
+            btn.addEventListener('click', function() {
+              var view = btn.getAttribute('data-view');
+              switchFloorplan(view);
+            });
+          });
+        }
+
+        // Matrix card click to jump to floorplan
+        canvas.querySelectorAll('.matrix-thumb-card').forEach(function(card) {
+          card.addEventListener('click', function() {
+            var jump = card.getAttribute('data-jump');
+            if (jump) switchFloorplan(jump);
+          });
         });
-      });
+      })();
+
+      // SECTION 01 DUAL ARCHITECTURAL SPECIMEN CONTROLLER
+      (function() {
+        var root = document.getElementById('divergence-specimen-plate');
+        if (!root) return;
+
+        var buttons = root.querySelectorAll('.anatomy-btn');
+        var rows = root.querySelectorAll('.spec-table tbody tr');
+        var callouts = root.querySelectorAll('.spec-callout');
+
+        function activate(ref) {
+          // Toggle buttons
+          buttons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-ref') === ref);
+          });
+
+          // Toggle table rows
+          rows.forEach(function(row) {
+            var match = (ref !== 'all' && row.getAttribute('data-row') === ref);
+            row.classList.toggle('active', match);
+          });
+
+          // Highlight callouts
+          callouts.forEach(function(co) {
+            if (ref === 'all') {
+              co.style.opacity = '1';
+              co.style.transform = 'scale(1)';
+            } else {
+              var match = (co.getAttribute('data-callout') === ref);
+              co.style.opacity = match ? '1' : '0.2';
+              co.style.transform = match ? 'scale(1.08)' : 'scale(0.95)';
+            }
+          });
+        }
+
+        // Button clicks
+        buttons.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            activate(btn.getAttribute('data-ref'));
+          });
+        });
+
+        // Row clicks
+        rows.forEach(function(row) {
+          row.addEventListener('click', function() {
+            var ref = row.getAttribute('data-row');
+            activate(ref);
+          });
+        });
+      })();
+
+      // SECTION 02 6-STATE MACHINE SIMULATOR & SPECIFICITY ENGINE
+      (function() {
+        var stateButtons = document.querySelectorAll('#state-machine-specimen-frame [data-state]');
+        var btnAgency = document.getElementById('sec02-btn-agency');
+        var btnAgito = document.getElementById('sec02-btn-agito');
+        var agencySpinner = document.getElementById('sec02-agency-spinner');
+        var agitoSpinner = document.getElementById('sec02-agito-spinner');
+        var agencyVerdict = document.getElementById('sec02-agency-verdict');
+        var agitoVerdict = document.getElementById('sec02-agito-verdict');
+        var agencyBadge = document.getElementById('sec02-agency-badge');
+        var agitoBadge = document.getElementById('sec02-agito-badge');
+        var agencyCode = document.getElementById('sec02-agency-code');
+        var agitoCode = document.getElementById('sec02-agito-code');
+        var indicator = document.getElementById('sec02-active-state');
+
+        if (!stateButtons.length || !btnAgency || !btnAgito) return;
+
+        var stateDefinitions = {
+          default: {
+            agencyClass: '',
+            agitoClass: '',
+            agencySpinner: false,
+            agitoSpinner: false,
+            agencyBadge: '1 STATE (HAPPY-PATH)',
+            agitoBadge: '6 LIFECYCLE STATES',
+            agencyVerdict: 'Normal happy-path görünümü. 38px keyfi yükseklik, 13x21 padding, izole #7B3FE4 hex rengi.',
+            agitoVerdict: 'Ant Design v5 deterministic state contract. 32px height, 8px grid token tabanı, sıfır CSS override.',
+            agencyCode: '.custom-btn {\n  height: 38px !important;\n  padding: 13px 21px !important;\n  background: #7B3FE4 !important;\n  border-radius: 9px !important;\n}',
+            agitoCode: '<Button type="primary">\n  Submit Policy Application\n</Button>\n// Handled by ConfigProvider theme={agitoTheme}'
+          },
+          hover: {
+            agencyClass: 'state-hover',
+            agitoClass: 'state-hover',
+            agencySpinner: false,
+            agitoSpinner: false,
+            agencyBadge: 'EYEBALLED HOVER',
+            agitoBadge: 'colorBgHover DERIVED',
+            agencyVerdict: 'Tasarımcının el yordamıyla kararttığı rastgele hex (#6a32cb). Token sistemine bağlı değil.',
+            agitoVerdict: 'AntD algoritması tarafından ana renkten matematiksel türetilen %10 aydınlık hover rengi.',
+            agencyCode: '.custom-btn:hover {\n  background: #6a32cb !important; /* Eyeballed */\n}',
+            agitoCode: '// Automatically generated:\ntoken.colorPrimaryHover = "#7339e8";'
+          },
+          active: {
+            agencyClass: 'state-active',
+            agitoClass: 'state-active',
+            agencySpinner: false,
+            agitoSpinner: false,
+            agencyBadge: 'UNRESPONSIVE ACTIVE',
+            agitoBadge: 'SPRING FEEDBACK',
+            agencyVerdict: 'Basıldığında geri bildirim yok. Operatör tıkladığını hissedemez, çift tıklama riski doğar.',
+            agitoVerdict: 'AntD 0.98x micro-scale basma geri bildirimi ve colorBgActive token kilitlenmesi.',
+            agencyCode: '.custom-btn:active {\n  background: #5a27b0 !important;\n}',
+            agitoCode: '// Native physics & active token:\ntransform: scale(0.98);'
+          },
+          focus: {
+            agencyClass: 'state-focus',
+            agitoClass: 'state-focus',
+            agencySpinner: false,
+            agitoSpinner: false,
+            agencyBadge: '✕ WCAG ACCESS FAIL',
+            agitoBadge: '✓ WCAG 2.1 AA RING',
+            agencyVerdict: '✕ Odak halkası yok! Klavye kullanan operatör veya denetçi hangi butonda olduğunu göremez.',
+            agitoVerdict: '✓ 2px dış focus ring token\'ı. Klavye erişilebilirliği ve kurumsal denetim standartlarına %100 uyumlu.',
+            agencyCode: '.custom-btn:focus {\n  outline: none; /* Broken accessibility */\n}',
+            agitoCode: '// Native token ring:\nbox-shadow: 0 0 0 2px #fff, 0 0 0 4px rgba(93,43,199,.4);'
+          },
+          disabled: {
+            agencyClass: 'state-disabled',
+            agitoClass: 'state-disabled',
+            agencySpinner: false,
+            agitoSpinner: false,
+            agencyBadge: '✕ SUBMIT RISK',
+            agitoBadge: '✓ IMMUTABLE LOCK',
+            agencyVerdict: '✕ Sadece opaklık 0.45 yapılmış! pointer-events kapatılmamış, çift tıklamayla form gönderilebilir.',
+            agitoVerdict: '✓ AntD native disabled. cursor: not-allowed, pointer-events: none; form validasyonu kilitli.',
+            agencyCode: '.custom-btn.disabled {\n  opacity: 0.45; /* Click event still fires! */\n}',
+            agitoCode: '<Button type="primary" disabled={!isValid}>\n  Submit Policy Application\n</Button>'
+          },
+          loading: {
+            agencyClass: 'state-loading',
+            agitoClass: 'state-loading',
+            agencySpinner: true,
+            agitoSpinner: true,
+            agencyBadge: '✕ +4PX LAYOUT SHIFT',
+            agitoBadge: '✓ 0PX CLS LOCKED',
+            agencyVerdict: '✕ Buton içine spinner sıkıştırılınca buton yüksekliği 38px\'ten 42px\'e fırlar; tüm arayüz zıplar (CLS).',
+            agitoVerdict: '✓ Entegre AntD spinner. Buton boyutu ve hizası 1 piksel dahi oynamadan asenkron bekleme kilitlenir.',
+            agencyCode: '.custom-btn.loading {\n  height: 42px !important; /* +4px Layout Shift */\n  /* Custom spinner inserted into DOM */\n}',
+            agitoCode: '<Button type="primary" loading={isSubmitting}>\n  Submit Policy Application\n</Button>'
+          }
+        };
+
+        stateButtons.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var stateKey = btn.getAttribute('data-state');
+            var def = stateDefinitions[stateKey];
+            if (!def) return;
+
+            stateButtons.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+
+            btnAgency.className = 'btn-agency ' + def.agencyClass;
+            btnAgito.className = 'btn-agito ' + def.agitoClass;
+
+            if (agencySpinner) agencySpinner.style.display = def.agencySpinner ? 'inline-block' : 'none';
+            if (agitoSpinner) agitoSpinner.style.display = def.agitoSpinner ? 'inline-block' : 'none';
+
+            if (agencyBadge) agencyBadge.textContent = def.agencyBadge;
+            if (agitoBadge) agitoBadge.textContent = def.agitoBadge;
+            if (agencyVerdict) agencyVerdict.textContent = def.agencyVerdict;
+            if (agitoVerdict) agitoVerdict.textContent = def.agitoVerdict;
+            if (agencyCode) agencyCode.textContent = def.agencyCode;
+            if (agitoCode) agitoCode.textContent = def.agitoCode;
+
+            if (indicator) indicator.textContent = 'ACTIVE: ' + stateKey.toUpperCase();
+          });
+        });
+      })();
+
+      // HERO ARCHITECTURAL SPECIMEN PLATE ENGINE (EIGHTSHAPES STYLE)
+      (function() {
+        var plate = document.getElementById('hero-specimen-plate');
+        if (!plate) return;
+
+        var pins = plate.querySelectorAll('.anatomy-pin');
+        var redlines = plate.querySelectorAll('.redline-box');
+        var rows = plate.querySelectorAll('.spec-table tbody tr');
+        var buttons = plate.querySelectorAll('.anatomy-btn');
+
+        function activateRef(ref) {
+          // Toggle navigation buttons
+          buttons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-ref') === ref);
+          });
+
+          // Toggle pins
+          pins.forEach(function(pin) {
+            if (ref === 'all') {
+              pin.style.display = 'flex';
+              pin.classList.remove('active');
+            } else {
+              var match = pin.getAttribute('data-pin') === ref;
+              pin.style.display = match ? 'flex' : 'none';
+              pin.classList.toggle('active', match);
+            }
+          });
+
+          // Toggle redline boxes
+          redlines.forEach(function(rl) {
+            if (ref === 'all') {
+              rl.classList.remove('active');
+            } else {
+              rl.classList.toggle('active', rl.id === 'redline-' + ref);
+            }
+          });
+
+          // Toggle specification table rows
+          rows.forEach(function(row) {
+            var match = (ref !== 'all' && row.getAttribute('data-row') === ref);
+            row.classList.toggle('active', match);
+          });
+        }
+
+        // Button clicks
+        buttons.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            activateRef(btn.getAttribute('data-ref'));
+          });
+        });
+
+        // Pin clicks
+        pins.forEach(function(pin) {
+          pin.addEventListener('click', function() {
+            var ref = pin.getAttribute('data-pin');
+            activateRef(ref);
+          });
+        });
+
+        // Table row clicks
+        rows.forEach(function(row) {
+          row.addEventListener('click', function() {
+            var ref = row.getAttribute('data-row');
+            activateRef(ref);
+          });
+        });
+      })();
+
+      // MASTER ARCHITECTURAL CANVAS CAD VIEWPORT ENGINE (EIGHTSHAPES CONTROLLER)
+      (function() {
+        var root = document.getElementById('master-specimen-plate');
+        if (!root) return;
+
+        var viewport = document.getElementById('master-viewport');
+        var stage = document.getElementById('master-stage');
+        var hudCoords = document.getElementById('master-hud-coords');
+        var hudZoomLabel = document.getElementById('master-zoom-label');
+        var btnZoomIn = document.getElementById('master-btn-zoom-in');
+        var btnZoomOut = document.getElementById('master-btn-zoom-out');
+        var btnFullscreen = document.getElementById('master-btn-fullscreen');
+        var presetButtons = root.querySelectorAll('.anatomy-toolbar [data-preset]');
+        var pinButtons = root.querySelectorAll('.cad-pin-pill');
+        var rows = root.querySelectorAll('#master-spec-table tbody tr');
+
+        if (!viewport || !stage) return;
+
+        var x = 0;
+        var y = 0;
+        var scale = 1;
+        var minScale = 0.15;
+        var maxScale = 2.5;
+        var isDragging = false;
+        var startX = 0;
+        var startY = 0;
+        var activePointers = new Map();
+        var prevPinchDist = null;
+        var dirty = false;
+
+        function requestRender() {
+          if (!dirty) {
+            dirty = true;
+            requestAnimationFrame(render);
+          }
+        }
+
+        function render() {
+          stage.style.transform = 'translate3d(' + x.toFixed(2) + 'px, ' + y.toFixed(2) + 'px, 0) scale(' + scale.toFixed(4) + ')';
+          if (hudZoomLabel) hudZoomLabel.textContent = Math.round(scale * 100) + '%';
+          dirty = false;
+        }
+
+        function clampBounds() {
+          var rect = viewport.getBoundingClientRect();
+          var effectiveW = 3840 * scale;
+          var effectiveH = 1200 * scale;
+
+          if (effectiveW >= rect.width) {
+            x = Math.max(rect.width - effectiveW, Math.min(0, x));
+          } else {
+            x = (rect.width - effectiveW) / 2;
+          }
+
+          if (effectiveH >= rect.height) {
+            y = Math.max(rect.height - effectiveH, Math.min(0, y));
+          } else {
+            y = (rect.height - effectiveH) / 2;
+          }
+        }
+
+        function applyPreset(name) {
+          var rect = viewport.getBoundingClientRect();
+          stage.classList.add('is-animating');
+
+          if (name === 'fit') {
+            scale = Math.min(rect.width / 3840, rect.height / 1200);
+            x = (rect.width - 3840 * scale) / 2;
+            y = (rect.height - 1200 * scale) / 2;
+          } else if (name === 'jira') {
+            scale = Math.min(rect.height / 1150, 0.95);
+            x = 20;
+            y = (rect.height - 1200 * scale) / 2;
+          } else if (name === 'matrix') {
+            scale = Math.min(rect.height / 1150, 0.95);
+            x = -889 * scale + (rect.width - 850 * scale) / 2;
+            y = (rect.height - 1200 * scale) / 2;
+          } else if (name === 'prod') {
+            scale = Math.min(rect.width / 1980, 0.82);
+            x = -1753 * scale;
+            y = (rect.height - 1200 * scale) / 2;
+          }
+
+          clampBounds();
+          requestRender();
+
+          setTimeout(function() {
+            stage.classList.remove('is-animating');
+          }, 420);
+
+          presetButtons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-preset') === name);
+          });
+        }
+
+        function focusPin(pinId) {
+          var rect = viewport.getBoundingClientRect();
+          stage.classList.add('is-animating');
+
+          scale = Math.min(rect.height / 1150, 0.95);
+          x = -889 * scale + (rect.width - 850 * scale) / 2;
+          var pinY = (pinId === '01') ? 195 : (pinId === '02') ? 335 : (pinId === '03') ? 465 : (pinId === '04') ? 595 : (pinId === '05') ? 730 : 860;
+          y = (rect.height / 2) - (pinY * scale);
+
+          clampBounds();
+          requestRender();
+
+          setTimeout(function() {
+            stage.classList.remove('is-animating');
+          }, 420);
+
+          pinButtons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-pin') === pinId);
+          });
+
+          rows.forEach(function(row) {
+            row.classList.toggle('active', row.getAttribute('data-row') === pinId);
+          });
+
+          presetButtons.forEach(function(btn) {
+            btn.classList.toggle('active', btn.getAttribute('data-preset') === 'matrix');
+          });
+        }
+
+        viewport.addEventListener('pointerdown', function(e) {
+          viewport.setPointerCapture(e.pointerId);
+          activePointers.set(e.pointerId, e);
+          if (activePointers.size === 1) {
+            isDragging = true;
+            startX = e.clientX - x;
+            startY = e.clientY - y;
+            viewport.classList.add('is-dragging');
+          }
+        });
+
+        viewport.addEventListener('pointermove', function(e) {
+          var rect = viewport.getBoundingClientRect();
+          var mouseX = e.clientX - rect.left;
+          var mouseY = e.clientY - rect.top;
+          var worldX = Math.round((mouseX - x) / scale);
+          var worldY = Math.round((mouseY - y) / scale);
+
+          if (worldX >= 0 && worldX <= 3840 && worldY >= 0 && worldY <= 1200 && hudCoords) {
+            hudCoords.textContent = 'X: ' + String(worldX).padStart(4, '0') + ' · Y: ' + String(worldY).padStart(4, '0');
+          }
+
+          if (activePointers.has(e.pointerId)) {
+            activePointers.set(e.pointerId, e);
+          }
+
+          if (activePointers.size === 1 && isDragging) {
+            x = e.clientX - startX;
+            y = e.clientY - startY;
+            clampBounds();
+            requestRender();
+          } else if (activePointers.size === 2) {
+            var pts = Array.from(activePointers.values());
+            var dist = Math.hypot(pts[0].clientX - pts[1].clientX, pts[0].clientY - pts[1].clientY);
+            if (prevPinchDist) {
+              var factor = dist / prevPinchDist;
+              var midX = (pts[0].clientX + pts[1].clientX) / 2 - rect.left;
+              var midY = (pts[0].clientY + pts[1].clientY) / 2 - rect.top;
+              zoomAt(midX, midY, factor);
+            }
+            prevPinchDist = dist;
+          }
+        });
+
+        function onPointerEnd(e) {
+          if (activePointers.has(e.pointerId)) {
+            viewport.releasePointerCapture(e.pointerId);
+            activePointers.delete(e.pointerId);
+          }
+          if (activePointers.size < 2) prevPinchDist = null;
+          if (activePointers.size === 0) {
+            isDragging = false;
+            viewport.classList.remove('is-dragging');
+          }
+        }
+
+        viewport.addEventListener('pointerup', onPointerEnd);
+        viewport.addEventListener('pointercancel', onPointerEnd);
+
+        function zoomAt(clientX, clientY, factor) {
+          var newScale = Math.max(minScale, Math.min(maxScale, scale * factor));
+          if (newScale === scale) return;
+
+          x = clientX - (clientX - x) * (newScale / scale);
+          y = clientY - (clientY - y) * (newScale / scale);
+          scale = newScale;
+
+          clampBounds();
+          requestRender();
+        }
+
+        viewport.addEventListener('wheel', function(e) {
+          e.preventDefault();
+          var rect = viewport.getBoundingClientRect();
+          var mouseX = e.clientX - rect.left;
+          var mouseY = e.clientY - rect.top;
+          var factor = Math.exp(-e.deltaY * 0.0015);
+          zoomAt(mouseX, mouseY, factor);
+        }, { passive: false });
+
+        if (btnZoomIn) {
+          btnZoomIn.addEventListener('click', function() {
+            var rect = viewport.getBoundingClientRect();
+            zoomAt(rect.width / 2, rect.height / 2, 1.25);
+          });
+        }
+
+        if (btnZoomOut) {
+          btnZoomOut.addEventListener('click', function() {
+            var rect = viewport.getBoundingClientRect();
+            zoomAt(rect.width / 2, rect.height / 2, 0.8);
+          });
+        }
+
+        presetButtons.forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            applyPreset(btn.getAttribute('data-preset'));
+          });
+        });
+
+        pinButtons.forEach(function(btn) {
+          btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            focusPin(btn.getAttribute('data-pin'));
+          });
+        });
+
+        rows.forEach(function(row) {
+          row.addEventListener('click', function() {
+            focusPin(row.getAttribute('data-row'));
+          });
+        });
+
+        if (btnFullscreen) {
+          btnFullscreen.addEventListener('click', function() {
+            if (!document.fullscreenElement) {
+              viewport.requestFullscreen().catch(function() {});
+            } else {
+              document.exitFullscreen().catch(function() {});
+            }
+          });
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+          setTimeout(function() { applyPreset('fit'); }, 120);
+        });
+
+        window.addEventListener('load', function() { applyPreset('fit'); });
+        setTimeout(function() { applyPreset('fit'); }, 80);
+        window.addEventListener('resize', function() {
+          clampBounds();
+          requestRender();
+        });
+      })();
     })();
   </script>
 
