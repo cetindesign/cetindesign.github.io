@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Designing for the 8-Hour Operator: Tables, Density, and Zero-Scroll Layouts — Murat Çetin</title>
   <meta name="description" content="Why consumer whitespace breaks enterprise operator velocity, and the mathematical box-model architecture behind zero-scroll high-density back-office software."/>
+  <link rel="canonical" href="https://cetin.design/explorations/designing-for-8-hour-operator">
+  <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   
   <!-- FAVICON (SVG MONOGRAM) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
@@ -193,7 +195,7 @@
 <body>
   <div class="wrap">
     <div class="top-nav">
-      <a href="../index.html?section=explorations" class="nav-back">← Murat Çetin</a>
+      <a href="/?section=explorations" class="nav-back">← Murat Çetin</a>
       <span class="meta-tag">Essay 03 · Feb 2026 · 4 min read</span>
     </div>
 
@@ -307,8 +309,8 @@
     </p>
 
     <div class="footer-nav">
-      <a href="why-enterprise-figma-kits-fail.html" class="footer-prev">← Why Enterprise Figma Kits Fail</a>
-      <a href="design-systems-not-ui-kits.html" class="footer-next">A Design System is Not a UI Kit →</a>
+      <a href="/explorations/why-enterprise-figma-kits-fail" class="footer-prev">← Why Enterprise Figma Kits Fail</a>
+      <a href="/explorations/design-systems-not-ui-kits" class="footer-next">A Design System is Not a UI Kit →</a>
     </div>
   </div>
 
@@ -316,14 +318,14 @@
   <script>
     (function() {
       var from = new URLSearchParams(window.location.search).get('from') || 'explorations';
-      var backLinks = document.querySelectorAll('.nav-back, a[href*="index.html"]');
+      var backLinks = document.querySelectorAll('.nav-back, a[href^="/?section="]');
       backLinks.forEach(function(l) {
-        l.setAttribute('href', '../index.html?section=' + from);
+        l.setAttribute('href', '/?section=' + from);
       });
       var nextPrev = document.querySelectorAll('.footer-prev, .footer-next');
       nextPrev.forEach(function(l) {
         var href = l.getAttribute('href');
-        if (href && !href.includes('?from=')) {
+        if (href && !href.includes('?')) {
           l.setAttribute('href', href + '?from=' + from);
         }
       });
