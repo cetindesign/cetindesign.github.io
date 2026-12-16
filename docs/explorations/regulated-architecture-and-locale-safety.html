@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Regulated Architecture: Designing for MASAK, KVKK, and Multi-Locale Runtimes — Murat Çetin</title>
   <meta name="description" content="How strict design token contracts and component specifications enforce compliance masking, internationalization traps, and regulatory invariants."/>
+  <link rel="canonical" href="https://cetin.design/explorations/regulated-architecture-and-locale-safety">
+  <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   
   <!-- FAVICON (SVG MONOGRAM) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
@@ -193,7 +195,7 @@
 <body>
   <div class="wrap">
     <div class="top-nav">
-      <a href="../index.html?section=explorations" class="nav-back">← Murat Çetin</a>
+      <a href="/?section=explorations" class="nav-back">← Murat Çetin</a>
       <span class="meta-tag">Essay 07 · Apr 2026 · 4 min read</span>
     </div>
 
@@ -258,8 +260,8 @@
     </p>
 
     <div class="footer-nav">
-      <a href="myth-of-b2c-ification.html" class="footer-prev">← Cognitive Ergonomics &amp; Irreversible Trust</a>
-      <a href="sole-designer-at-scale.html" class="footer-next">Scaling Across 14 Products →</a>
+      <a href="/explorations/myth-of-b2c-ification" class="footer-prev">← Cognitive Ergonomics &amp; Irreversible Trust</a>
+      <a href="/explorations/sole-designer-at-scale" class="footer-next">Scaling Across 14 Products →</a>
     </div>
   </div>
 
@@ -267,14 +269,14 @@
   <script>
     (function() {
       var from = new URLSearchParams(window.location.search).get('from') || 'explorations';
-      var backLinks = document.querySelectorAll('.nav-back, a[href*="index.html"]');
+      var backLinks = document.querySelectorAll('.nav-back, a[href^="/?section="]');
       backLinks.forEach(function(l) {
-        l.setAttribute('href', '../index.html?section=' + from);
+        l.setAttribute('href', '/?section=' + from);
       });
       var nextPrev = document.querySelectorAll('.footer-prev, .footer-next');
       nextPrev.forEach(function(l) {
         var href = l.getAttribute('href');
-        if (href && !href.includes('?from=')) {
+        if (href && !href.includes('?')) {
           l.setAttribute('href', href + '?from=' + from);
         }
       });
