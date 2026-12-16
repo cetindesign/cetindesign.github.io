@@ -3,872 +3,600 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Allianz Türkiye — High-Scale B2C Ecosystem — Murat Çetin</title>
-  <meta name="description" content="Case study on leading cross-squad product design strategy for Turkey’s largest private insurer: 1.5M MAU, 5 squads, 8,923 survey discovery engine, 5.4M health queries, and $24M+ written premium impact."/>
+  <title>Allianz Türkiye: Unifying a 1.5M MAU B2C Insurance Ecosystem · Murat Çetin</title>
+  <meta name="description" content="Co-leading cross-squad product design across 5 agile squads and 100+ releases for Allianz Türkiye: 1.5M MAU, 8,923-respondent discovery, 5.4M health queries, 515K+ pension actions, and $24M+ written premium impact.">
 
-  <!-- OPEN GRAPH & SOCIAL PREVIEW -->
-  <meta property="og:title" content="Allianz Türkiye — High-Scale B2C Ecosystem — Murat Çetin">
-  <meta property="og:description" content="How cross-squad product design strategy, an 8,923-respondent discovery engine, and omnichannel journey architecture drove $24M+ in written premium impact for Turkey’s largest private insurer.">
+  <meta property="og:title" content="Allianz Türkiye: Unifying a 1.5M MAU B2C Insurance Ecosystem · Murat Çetin">
+  <meta property="og:description" content="Cross-squad product governance, 8,923-respondent discovery, and omnichannel state synchronization across 1.5M MAU and $24M+ in digital written premium.">
+  <meta property="og:image" content="https://cetin.design/assets/allianz-hero.png">
   <link rel="canonical" href="https://cetin.design/allianz">
   <meta property="og:url" content="https://cetin.design/allianz">
   <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Allianz Türkiye — High-Scale B2C Ecosystem — Murat Çetin">
-  <meta name="twitter:description" content="How cross-squad product design strategy, an 8,923-respondent discovery engine, and omnichannel journey architecture drove $24M+ in written premium impact for Turkey’s largest private insurer.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Allianz Türkiye: Unifying a 1.5M MAU B2C Insurance Ecosystem · Murat Çetin">
+  <meta name="twitter:description" content="Cross-squad product governance, 8,923-respondent discovery, and omnichannel state synchronization across 1.5M MAU and $24M+ in digital written premium.">
+  <meta name="twitter:image" content="https://cetin.design/assets/allianz-hero.png">
 
-  <!-- FAVICON (SVG MONOGRAM) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171717'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
 
-    <!-- DM SANS: STRICTLY 400 AND 600 WEIGHTS ONLY -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
 
   <style>
-    *,:before,:after,::backdrop{box-sizing:border-box;border:0 solid #e4e4e7}
-    
-    html,:host{
-      -webkit-text-size-adjust:100%;
-      tab-size:4;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      line-height:1.57142857;
-      scrollbar-gutter:stable;
-      overflow-y:scroll;
-      background-color:#ffffff;
-      color:#18181b;
-    }
-    
-    body{
-      margin:0;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      font-size:14px;
-      line-height:22px;
-      color:#000;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    
-    a{
-      text-underline-offset:2px;
-      text-decoration-line:underline;
-      text-decoration-color:#e4e4e7;
-      text-decoration-thickness:1px;
-      color:inherit;
-      transition:text-decoration-color 0.2s ease, color 0.2s ease;
-    }
-    a:hover{
-      text-decoration-color:#18181b;
-      color:#000000;
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #171717;
+      --ink-body: #3f3f46;
+      --ink-muted: #71717a;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --measure: 640px;
     }
 
-    .wrap{
-      max-width:48rem;
-      margin-left:auto;
-      margin-right:auto;
-      padding-left:1.5rem;
-      padding-right:1.5rem;
-      padding-top:4rem;
-      padding-bottom:8rem;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    .top-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-bottom:1.5rem;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:3rem;
-      font-size:12px;
-      line-height:20px;
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+      overflow-y: scroll;
     }
 
-    .nav-back{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      color:#71717a;
-      text-decoration:none;
-      font-weight:400;
-    }
-    .nav-back span.arrow{
-      display:inline-block;
-      transition:transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .nav-back:hover{ color:#000000; }
-    .nav-back:hover span.arrow{
-      transform:translate3d(-3px, 0, 0);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    .meta-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:12px;
-      color:#71717a;
+    ::selection {
+      background: rgba(23, 23, 23, 0.1);
+      color: var(--ink);
     }
 
-    h1{
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      letter-spacing:-0.03em;
-      color:#000000;
-      margin-top:0;
-      margin-bottom:12px;
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.2);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.16s ease, color 0.16s ease;
     }
 
-    /* GAVIN NELSON PAGE ENTRANCE ANIMATION CASCADE */
-    @keyframes gavinBlurMount {
-      0% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: translate3d(0, 24px, 0);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+    a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .article {
+      max-width: calc(var(--measure) + 48px);
+      margin: 0 auto;
+      padding: 64px 24px 120px;
+    }
+
+    @media (max-width: 640px) {
+      .article {
+        padding: 40px 20px 96px;
       }
     }
 
-    .mount-case-nav {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
-    }
-    .mount-case-header {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
-    }
-    .mount-case-stats {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
-    }
-    .mount-case-abstract {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
-    }
-    .mount-case-specimen {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
+    .back-row {
+      margin-bottom: 52px;
     }
 
-    .deck{
-      font-size:14px;
-      line-height:22px;
-      color:#71717a;
-      margin-bottom:24px;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-decoration: none;
     }
 
-    .stat-row{
-      display:grid;
-      grid-template-columns:repeat(4, 1fr);
-      gap:16px;
-      padding-top:16px;
-      padding-bottom:16px;
-      border-top:1px solid #f4f4f6;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:32px;
-    }
-    @media (max-width:640px){
-      .stat-row{ grid-template-columns:repeat(2, 1fr); gap:16px; }
+    .back-link:hover {
+      color: var(--ink);
     }
 
-    .stat-item{ display:flex; flex-direction:column; gap:4px; }
-    .stat-val{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      color:#000000;
-    }
-    .stat-lbl{ font-size:12px; line-height:16px; color:#71717a; }
-
-    /* BOTTOM-LINE DECISION STRIPS */
-    .bottom-line-strip{
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
-      background:#fafafa;
-      border-left:2px solid #003781;
-      padding:8px 12px;
-      margin:16px 0 20px 0;
-      border-radius:0 4px 4px 0;
-    }
-    .bl-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      color:#003781;
-      white-space:nowrap;
-      background:#eff6ff;
-      border:1px solid #bfdbfe;
-      padding:2px 6px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .bl-text{
-      font-size:12px;
-      line-height:20px;
-      color:#18181b;
-      font-weight:400;
+    .back-link span {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    h2{
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      letter-spacing:-0.02em;
-      color:#000000;
-      margin-top:32px;
-      margin-bottom:12px;
+    .back-link:hover span {
+      transform: translateX(-2px);
     }
 
-    h3{
-      font-size:14px;
-      line-height:20px;
-      font-weight:600;
-      color:#000000;
-      margin-top:24px;
-      margin-bottom:8px;
+    header {
+      margin-bottom: 40px;
     }
 
-    p{
-      font-size:14px;
-      line-height:22px;
-      color:#52525b;
-      margin-top:0;
-      margin-bottom:16px;
-    }
-    p strong{ color:#000000; font-weight:600; }
-
-    blockquote{
-      margin:20px 0;
-      padding-left:16px;
-      border-left:2px solid #003781;
-      color:#18181b;
-      font-size:14px;
-      line-height:22px;
-      background:#fafafa;
-      padding-top:8px;
-      padding-bottom:8px;
-      border-radius:0 4px 4px 0;
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
-    ul, ol{
-      margin:0 0 16px 0;
-      padding-left:20px;
-      color:#52525b;
-      font-size:14px;
-      line-height:22px;
+    .meta-line {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    li{ margin-bottom:8px; }
-    li strong{ color:#18181b; font-weight:600; }
 
-    /* GAVIN NELSON SPECIMEN FRAME SYSTEM */
-    .specimen-frame{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#ffffff;
-      overflow:hidden;
-      margin:24px 0 32px 0;
-      position:relative;
+    h2 {
+      margin: 56px 0 16px 0;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: var(--ink);
     }
-    @media (min-width:860px){
-      .specimen-frame, .arch-table-wrap{
-        margin-left:0;
-        margin-right:0;
-        width:100%;
-        border-radius:8px;
+
+    p {
+      margin: 0 0 20px 0;
+      color: var(--ink-body);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    blockquote {
+      margin: 28px 0;
+      padding: 2px 0 2px 18px;
+      border-left: 2px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 26px;
+    }
+
+    /* UNCHROMED WIDE-BLEED ARTIFACT FIGURES */
+    figure.plate {
+      margin: 32px 0 40px;
+    }
+
+    @media (min-width: 820px) {
+      figure.plate.wide {
+        width: calc(100vw - 64px);
+        max-width: 980px;
+        margin-left: 50%;
+        transform: translateX(-50%);
       }
     }
-    .specimen-frame-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      background:#fafafa;
-      border-bottom:1px solid #e4e4e7;
-      padding:8px 12px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .specimen-badge-label{
-      font-weight:600;
-      color:#71717a;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      display:flex;
-      align-items:center;
-      gap:6px;
-    }
-    .specimen-pill{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      padding:2px 8px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .specimen-pill-blue{
-      background:#eff6ff;
-      border:1px solid #bfdbfe;
-      color:#003781;
-    }
-    .specimen-pill-neutral{
-      background:#f4f4f6;
-      border:1px solid #e4e4e7;
-      color:#18181b;
-    }
-    .specimen-pill-success{
-      background:#ecfdf5;
-      border:1px solid #a7f3d0;
-      color:#047857;
-    }
-    .specimen-media-wrap{
-      background:#09090b;
-      padding:0;
-      overflow:hidden;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-    .specimen-media-wrap img{
-      width:100%;
-      height:auto;
-      display:block;
-    }
-    .specimen-footer{
-      border-top:1px solid #e4e4e7;
-      padding:8px 12px;
-      background:#fafafa;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      color:#71717a;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:8px;
+
+    .plate-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: zoom-in;
+      transition: border-color 0.16s ease;
     }
 
-    /* KEYNOTE CARDS */
-    .keynote-card{
-      background:#fafafa;
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      padding:16px;
-      margin:24px 0;
-    }
-    .keynote-header{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      padding-bottom:12px;
-      border-bottom:1px solid #18181b;
-      margin-bottom:16px;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .keynote-title{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      color:#18181b;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-    }
-    .keynote-sub{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      color:#003781;
-      font-weight:600;
-    }
-    .keynote-ledger-row{
-      display:grid;
-      grid-template-columns:140px 1fr;
-      padding:8px 0;
-      border-bottom:1px solid #e4e4e7;
-      font-size:12px;
-      line-height:20px;
-    }
-    .keynote-ledger-row:last-child{ border-bottom:none; }
-    .keynote-ledger-key{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      color:#71717a;
-      font-weight:600;
-    }
-    .keynote-ledger-val{ color:#18181b; }
-    .keynote-ledger-val strong{ color:#000000; font-weight:600; }
-    @media (max-width:600px){
-      .keynote-ledger-row{ grid-template-columns:1fr; gap:4px; }
+    .plate-img-btn:hover {
+      border-color: var(--line-strong);
     }
 
-    .clean-table-wrap{
-      width:100%;
-      overflow-x:auto;
-      margin:20px 0;
-      border:1px solid #e4e4e7;
-      border-radius:6px;
+    .plate-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    table{
-      width:100%;
-      border-collapse:collapse;
-      font-size:12px;
-      line-height:20px;
-      text-align:left;
-    }
-    th{
-      padding:8px 12px;
-      border-bottom:1px solid #e4e4e7;
-      color:#71717a;
-      font-weight:600;
-      font-size:10px;
-      background:#fafafa;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-    }
-    td{
-      padding:8px 12px;
-      border-bottom:1px solid #f4f4f6;
-      color:#52525b;
-      vertical-align:top;
-    }
-    tr:last-child td{ border-bottom:none; }
-    td strong{ color:#18181b; font-weight:600; }
 
-    .footer-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      border-top:1px solid #f4f4f6;
-      padding-top:24px;
-      margin-top:48px;
-      font-size:12px;
-      line-height:20px;
+    figure.plate figcaption {
+      max-width: var(--measure);
+      margin: 12px auto 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    .footer-prev{ color:#71717a; text-decoration:none; }
-    .footer-prev:hover{ color:#000000; }
-    .footer-next{ color:#000000; text-decoration:none; font-weight:600; }
-    .footer-next:hover{ text-decoration-color:#000000; }
+
+    /* QUIET UNBOXED LEDGER TABLE */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 13.5px;
+      line-height: 22px;
+    }
+
+    .ledger th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 14px 10px 0;
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: top;
+    }
+
+    .ledger td {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    .ledger td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      width: 148px;
+    }
+
+    .ledger tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger.outcomes td:first-child {
+      width: 164px;
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    @media (max-width: 580px) {
+      .ledger td:first-child,
+      .ledger.outcomes td:first-child {
+        white-space: normal;
+        width: auto;
+      }
+    }
+
+    /* FOOTER NAV */
+    .footer-nav {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+
+    .footer-nav a:hover {
+      color: var(--ink);
+    }
+
+    .footer-nav a.next {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* MINIMAL LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .lightbox-cap {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-align: center;
+      max-width: 680px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="wrap">
+  <main class="article">
+    <nav class="back-row" aria-label="Breadcrumb">
+      <a class="back-link" href="/"><span>←</span> Index</a>
+    </nav>
 
-    <header class="top-nav mount-case-nav">
-      <a href="/" class="nav-back"><span class="arrow">←</span> Murat Çetin</a>
-      <span class="meta-tag">Flagship Case Study · 1.5M MAU Ecosystem</span>
+    <header>
+      <h1>Allianz Türkiye: Unifying a 1.5M MAU B2C Insurance Ecosystem</h1>
+      <p class="meta-line">Allianz Türkiye (embedded via ting) · Senior UX &amp; Service Designer · Aug 2023 to Dec 2025 · 100+ Production Releases</p>
     </header>
 
-    <div class="mount-case-header">
-      <h1 id="title">Allianz Türkiye: High-Scale B2C Ecosystem</h1>
-      <p class="deck">
-        Leading cross-squad product design strategy, an 8,923-respondent discovery engine, and omnichannel journey architecture to drive $24M+ in written premium impact and reduce call center load for Turkey’s largest private insurer.
-      </p>
-    </div>
-
-    <!-- STAT ROW -->
-    <div class="stat-row mount-case-stats">
-      <div class="stat-item">
-        <span class="stat-val">1.5M+</span>
-        <span class="stat-lbl">Monthly Active Users</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">5.4M</span>
-        <span class="stat-lbl">Health Limit Queries</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">515K+</span>
-        <span class="stat-lbl">Digital Fund Actions</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">$24M+</span>
-        <span class="stat-lbl">Written Premium (GWP+ANP)</span>
-      </div>
-    </div>
-
-    <!-- QUICK-SCAN EXECUTIVE ABSTRACT (RECRUITER CARD) -->
-    <div class="keynote-card mount-case-abstract" style="margin-bottom: 32px;">
-      <div class="keynote-header">
-        <span class="keynote-title">Executive Abstract · Quick-Scan</span>
-        <span class="keynote-sub">Ecosystem Orchestration Horizon</span>
-      </div>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:16px;">
-        <div>
-          <span style="color:#71717a; font-size:10px; display:block; font-family:inherit; font-variant-numeric:tabular-nums; font-weight:600;">ROLE &amp; GOVERNANCE</span>
-          <strong style="color:#000000; font-weight:600; font-size:12px;">Lead Product Designer &amp; Ecosystem Orchestrator (ting agency embed)</strong>
-        </div>
-        <div>
-          <span style="color:#71717a; font-size:10px; display:block; font-family:inherit; font-variant-numeric:tabular-nums; font-weight:600;">SQUAD TOPOLOGY</span>
-          <strong style="color:#000000; font-weight:600; font-size:12px;">5 Cross-Functional Squads · 10+ Product Owners · 100+ Initiatives</strong>
-        </div>
-        <div>
-          <span style="color:#71717a; font-size:10px; display:block; font-family:inherit; font-variant-numeric:tabular-nums; font-weight:600;">PORTFOLIO IMPACT</span>
-          <strong style="color:#000000; font-weight:600; font-size:12px;">$24M+ GWP+ANP Production · 2.5M Unique User Engagements · 4.8★ App Store</strong>
-        </div>
-        <div>
-          <span style="color:#71717a; font-size:10px; display:block; font-family:inherit; font-variant-numeric:tabular-nums; font-weight:600;">OPERATIONAL LEVERAGE</span>
-          <strong style="color:#000000; font-weight:600; font-size:12px;">-20% Inbound Call Center Load · 515K+ Digital Fund Rebalancing</strong>
-        </div>
-      </div>
-    </div>
-
-    <!-- HERO PRODUCTION SPECIMEN -->
-    <div class="specimen-frame mount-case-specimen">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Ecosystem Architecture · Allianz'ım Primary Consumer Touchpoint
-        </span>
-        <span class="specimen-pill specimen-pill-blue">
-          1.5M MAU · RETINA PRODUCTION RUNTIME
-        </span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/allianz-hero.png?v=7" alt="Allianz'ım Ecosystem Architecture Overview">
-      </div>
-      <div class="specimen-footer">
-        <span>Integrated mobile platform unifying Health, Private Pension (BES), Motor, Property, and Lifestyle verticals.</span>
-        <span style="color:#18181b; font-weight:600;">Allianz Türkiye Primary Touchpoint</span>
-      </div>
-    </div>
-
-    <!-- 01. 5 CROSS-FUNCTIONAL SQUADS ORCHESTRATION -->
-    <h2>01. 5 Cross-Functional Squads Orchestration</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">01 · GOVERNANCE</span>
-      <span class="bl-text">Eliminated cross-squad UX fragmentation across 5 verticals; unified 10+ PO backlogs into a coherent journey.</span>
-    </div>
     <p>
-      Allianz Türkiye is the leading private insurance and pension provider in Turkey. Partnering through <strong>ting (Istanbul &amp; London)</strong>, I served as Lead Product Designer and Experience Architect embedded within Allianz’s in-house product organization. Rather than operating as an isolated visual agency, our 4-person design unit integrated directly across <strong>5 simultaneous agile squads</strong> to govern end-to-end B2C experience logic.
-    </p>
-    <p>
-      The operational challenge was structural: each product vertical was run by separate department heads and product owners with competing backend and efficiency priorities. Without architectural governance, the mobile app risked fragmenting into 5 disconnected sub-applications. I established shared interaction primitives, synchronized customer journeys, and cross-vertical design standards that scaled across <strong>100+ production releases</strong>.
+      Between August 2023 and December 2025, I co-led product design across five agile squads and more than ten Product Owners for <strong>Allianz'ım</strong>, the flagship consumer application of Turkey's largest private insurer. Embedded inside Allianz Türkiye's product organization as part of a four-person design unit via ting (Istanbul and London), our mandate was to unify fragmented mobile and web journeys across health, private pension, motor, property, and loyalty services.
     </p>
 
-    <!-- SQUAD GOVERNANCE MATRIX TABLE -->
-    <div class="clean-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Squad Vertical</th>
-            <th>Department Scope</th>
-            <th>Primary Customer Flow</th>
-            <th>Operational &amp; Business Metric</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Health Squad</strong></td>
-            <td>Outpatient, Inpatient, Pharmacy</td>
-            <td>Contracted hospital discovery, dynamic limits, claim reimbursement</td>
-            <td><strong>5.4M Limit Queries · -20% Call Inquiries</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Pension (BES) Squad</strong></td>
-            <td>Mutual Funds, Wealth Management</td>
-            <td>Fund rebalancing, risk profiling, 30% government match</td>
-            <td><strong>515K+ Digital Fund Transactions</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Motor &amp; Life Squad</strong></td>
-            <td>Auto, Casco, Personal Life</td>
-            <td>Policy renewals, fast roadside dispatch, digital claims status</td>
-            <td><strong>+34% In-App Policy Renewal Conversion</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Non-Life Squad</strong></td>
-            <td>Property, Home, Earthquake (DASK)</td>
-            <td>Self-service policy issuance, automated property renewal</td>
-            <td><strong>$24M+ Written Premium Production</strong></td>
-          </tr>
-          <tr>
-            <td><strong>Value-Added Services</strong></td>
-            <td>Allianz 365 Club, Wellness</td>
-            <td>Preventive health check-ups, lifestyle perks, telemedicine</td>
-            <td><strong>Daily Engagement &amp; Retention Hook</strong></td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 02. THE 8,923-RESPONDENT DISCOVERY ENGINE -->
-    <h2>02. The 8,923-Respondent Discovery Engine</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">02 · DISCOVERY ENGINE</span>
-      <span class="bl-text">Diagnosed 72% drop-off in fund rebalancing; replaced actuarial jargon with risk sliders and government match visualizers.</span>
-    </div>
     <p>
-      Private Pension (BES) represents a cornerstone of Allianz’s long-term asset accumulation. However, initial funnel analytics exposed a critical bottleneck: over <strong>72% of policyholders abandoned digital fund rebalancing</strong> within the first 60 seconds. To diagnose the behavioral breakdown, I directed a dual-track research methodology combining quantitative survey data from <strong>8,923 policyholders</strong> with qualitative cognitive walkthroughs.
+      Over more than 100 production releases, the platform scaled to <strong>1.5M+ monthly active users</strong> (2.5M annual unique users), handled <strong>5.4M annual health limit queries</strong> alongside a <strong>20% drop</strong> in inbound medical call-center inquiries, processed <strong>515K+ digital pension fund actions</strong>, and supported <strong>$24M+ in digital written premium</strong> (GWP and ANP).
     </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/allianz-hero.png?v=7" data-caption="Allianz'ım flagship mobile ecosystem unifying Health, Private Pension (BES), Motor, Property, and Allianz 365 Club under shared interaction standards.">
+        <img src="assets/allianz-hero.png?v=7" alt="Allianz'ım mobile application overview unifying health, pension, motor, property, and lifestyle verticals">
+      </button>
+      <figcaption>
+        Allianz'ım primary consumer touchpoint. Five autonomous product verticals brought under one navigation structure and shared interaction grammar.
+      </figcaption>
+    </figure>
+
+    <h2>Coordinating five squads without fragmenting the app</h2>
+
+    <p>
+      The core problem was organizational before it was visual. Each insurance vertical operated under its own department head, Product Owners, and backend roadmap. Without shared cross-squad governance, every release pushed Allianz'ım closer to five disconnected sub-applications stitched behind one home screen.
+    </p>
+
+    <p>
+      Instead of working as an external visual agency handing off isolated screens, our embedded unit operated inside all five agile squads simultaneously. I aligned shared interaction patterns, journey handoffs, and review checkpoints across backlogs so teams could ship independently without breaking coherence for policyholders holding multiple policies.
+    </p>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Squad</th>
+          <th>Primary customer flow</th>
+          <th>Measured production outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Health</td>
+          <td>Contracted hospital discovery, real-time outpatient limits, out-of-network claims</td>
+          <td><strong>5.4M annual limit queries</strong>; ~20% inbound call-center deflection</td>
+        </tr>
+        <tr>
+          <td>Private Pension</td>
+          <td>Fund rebalancing, risk profiling, 30% state contribution tracking</td>
+          <td><strong>515K+ completed digital fund actions</strong></td>
+        </tr>
+        <tr>
+          <td>Motor &amp; Life</td>
+          <td>In-app policy renewals, roadside dispatch, live claims tracking</td>
+          <td><strong>+34% in-app policy renewal conversion</strong></td>
+        </tr>
+        <tr>
+          <td>Non-Life</td>
+          <td>Self-service home, property, and mandatory earthquake policy issuance</td>
+          <td>Contributed to <strong>$24M+ digital written premium</strong></td>
+        </tr>
+        <tr>
+          <td>Allianz 365 Club</td>
+          <td>Tiered loyalty privileges, telemedicine, annual preventive check-ups</td>
+          <td>Recurring non-claim touchpoint driving sustained retention</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Why 72% abandoned pension fund rebalancing</h2>
+
+    <p>
+      Private pension accounts (BES) anchor long-term customer retention, yet funnel analytics exposed a sharp breakdown: more than <strong>72% of policyholders abandoned digital fund rebalancing</strong> within the first 60 seconds. To diagnose why, I ran a dual-track discovery program combining a quantitative survey of <strong>8,923 policyholders</strong> with qualitative cognitive walkthroughs.
+    </p>
+
     <blockquote>
-      “Users did not avoid fund distribution changes because of disinterest; they avoided it out of acute financial anxiety. Presenting raw mutual fund tables with actuarial jargon (volatility ratios, Sharpe indices, duration tables) paralyzed users into fearing an irreversible loss of their lifelong retirement savings.”
+      Users did not avoid fund allocation changes out of disinterest; they stopped out of acute financial anxiety. Raw mutual fund tables packed with volatility ratios, Sharpe indices, and duration metrics made policyholders afraid of triggering an irreversible loss in their retirement savings.
     </blockquote>
-    <p>
-      To resolve this anxiety, I restructured the wealth management interface from a financial spreadsheet into a decision-guided advisory engine:
-    </p>
-    <ul>
-      <li><strong>Cognitive Risk Sliders:</strong> Replaced complex percentage distribution inputs with intuitive risk-appetite sliders linked to automated robo-advisory portfolios.</li>
-      <li><strong>30% Government Match Visualizer:</strong> Clearly segregated personal deposits from the 30% state contribution (Devlet Katkısı), demonstrating guaranteed baseline yield.</li>
-      <li><strong>Comparative Return Benchmarks:</strong> Introduced visual return metrics comparing the user's current portfolio directly against inflation, USD, gold, and time-deposit benchmarks.</li>
-    </ul>
 
-    <!-- BES FUND DISTRIBUTION SPECIMEN -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Architectural Specimen · Private Pension (BES) Wealth Management &amp; Fund Allocation
-        </span>
-        <span class="specimen-pill specimen-pill-blue">
-          515K+ TRANSACTIONS COMPLETED
-        </span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/allianz-pension-funds.png" alt="Allianz Pension Fund Rebalancing and Wealth Advisory">
-      </div>
-      <div class="specimen-footer">
-        <span>Four-tier portfolio ledger: My Savings, Savings Trend, Asset Allocation, and Comparative Returns.</span>
-        <span style="color:#18181b; font-weight:600;">515,000+ Completed Digital Actions</span>
-      </div>
-    </div>
-
-    <!-- 03. HEALTH COVERAGE DIAGNOSTIC: 5.4M QUERIES -->
-    <h2>03. Health Coverage Diagnostic: 5.4M Queries</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">03 · OPERATIONAL DEFLECTION</span>
-      <span class="bl-text">Deflected 20% of inbound medical call center volume; engineered real-time outpatient visit tracking and hospital tier filtering.</span>
-    </div>
     <p>
-      In private health insurance, customer uncertainty directly drives operational expenditure. Inbound call center logs showed that the vast majority of calls occurred minutes before doctor visits: policyholders asking: <em>"Is this hospital included in my network? How many outpatient visits do I have left this year?"</em>
-    </p>
-    <p>
-      I architected the <strong>Health Limits &amp; Contracted Network Infrastructure</strong> to provide instant, self-service certainty:
-    </p>
-    <ul>
-      <li><strong>Real-Time Outpatient Limit Progress Bars:</strong> Replaced vague policy clauses with instant visual progress meters showing used vs. remaining doctor visits and prescription quotas.</li>
-      <li><strong>Geo-Located Network Directory:</strong> Single-tap location filtering for contracted hospitals, diagnostic clinics, and pharmacies, explicitly tagged with insurance tier compatibility (Supplementary Sağlık, Modular, Comprehensive).</li>
-      <li><strong>Asynchronous Reimbursement Claims:</strong> Built an in-app claims ledger for non-contracted medical expenditures, enabling receipt capture and real-time status tracking (Approved, Under Evaluation, Missing Documents).</li>
-    </ul>
-
-    <!-- HEALTH LIMITS & NETWORK SPECIMEN -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Architectural Specimen · Contracted Health Network &amp; In-App Expense Management
-        </span>
-        <span class="specimen-pill specimen-pill-blue">
-          5.4M ANNUAL LIMIT QUERIES
-        </span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/allianz-limits.png" alt="Allianz Health Outpatient Limits and Geo-located Network">
-      </div>
-      <div class="specimen-footer">
-        <span>Real-time healthcare logistics: Tiered network discovery, geo-location mapping, and asynchronous claim filing.</span>
-        <span style="color:#18181b; font-weight:600;">20% Deflection in Call Center Inquiries</span>
-      </div>
-    </div>
-
-    <!-- 04. OMNICHANNEL JOURNEY ARCHITECTURE -->
-    <h2>04. Omnichannel Journey Architecture: Mobile, Branch &amp; Telesales</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">04 · OMNICHANNEL BLUEPRINT</span>
-      <span class="bl-text">Bridged the 3-channel disconnect between bank branches, mobile app, and telesales; synchronized contract states in real time.</span>
-    </div>
-    <p>
-      Allianz insurance products are distributed through three traditionally siloed channels: bank branch advisors (Yapı Kredi, Garanti BBVA), telesales representatives, and the digital mobile application. In the legacy workflow, customer interactions were disconnected: branch contracts sat on static paper, while incomplete mobile quote requests resulted in dead leads.
-    </p>
-    <p>
-      I designed an integrated <strong>Omnichannel State Synchronization Model</strong>:
+      We restructured the pension workspace from an actuarial spreadsheet into a guided decision surface. Complex percentage-split forms gave way to risk-appetite sliders paired with robo-advisory portfolios. Personal contributions were separated cleanly from the <strong>30% state contribution</strong> so baseline guaranteed yield stayed unmistakable, and portfolio performance was benchmarked directly against inflation, USD, gold, and time deposits.
     </p>
 
-    <div class="clean-table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Touchpoint</th>
-            <th>Legacy Channel Disconnect</th>
-            <th>Unified Architectural Solution</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Bank Branch</strong></td>
-            <td>Advisor initiates contract; customer receives static paper terms with zero digital follow-up.</td>
-            <td><strong>Instant SMS Push Onboarding:</strong> Customer receives a real-time checklist inside the Allianz’ım mobile app upon branch sign-off.</td>
-          </tr>
-          <tr>
-            <td><strong>Mobile App</strong></td>
-            <td>Fund reallocations and policy changes made on mobile were invisible to the branch advisor CRM.</td>
-            <td><strong>Bidirectional State Sync:</strong> Advisor CRM updates in real time with mobile portfolio actions, unlocking proactive advisory touchpoints.</td>
-          </tr>
-          <tr>
-            <td><strong>Telesales</strong></td>
-            <td>Support agents had zero context on abandoned digital quote calculations.</td>
-            <td><strong>Contextual Drop-Off Handoff:</strong> Calculation state tags pass directly to telesales for targeted assisted completion without repeated questions.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/allianz-pension-funds.png" data-caption="Private Pension (BES) wealth workspace structured across four tabs: My Savings, Savings Trend, Asset Allocation, and Comparative Returns.">
+        <img src="assets/allianz-pension-funds.png" alt="Allianz Private Pension fund rebalancing and comparative return screens">
+      </button>
+      <figcaption>
+        Private Pension (BES) allocation architecture. Replacing raw actuarial tables with risk-aligned portfolios and benchmark comparisons supported 515K+ completed fund actions.
+      </figcaption>
+    </figure>
 
-    <!-- NON-POLICY & MOTOR QUOTE SPECIMEN -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Architectural Specimen · Non-Policy Acquisition &amp; Motor Quote Funnel
-        </span>
-        <span class="specimen-pill specimen-pill-blue">
-          +34% DIGITAL RENEWAL CONVERSION
-        </span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/allianz-quotes-motor.png" alt="Allianz Non-Policy Customer Acquisition and Motor Quote Funnel">
-      </div>
-      <div class="specimen-footer">
-        <span>Acquisition architecture: Non-policy quote calculators, cross-sell triggers, and automated renewal flows.</span>
-        <span style="color:#18181b; font-weight:600;">Omnichannel Lead Pipeline</span>
-      </div>
-    </div>
+    <h2>Cutting medical call-center load through self-service limits</h2>
 
-    <!-- 05. VALUE-ADDED SERVICES & PREVENTATIVE ENGAGEMENT -->
-    <h2>05. Value-Added Services &amp; Preventative Engagement</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">05 · ENGAGEMENT HOOK</span>
-      <span class="bl-text">Transformed insurance from emergency-only grudge purchase to daily wellness engagement; scaled loyalty club membership.</span>
-    </div>
     <p>
-      A systemic challenge in insurance is the "grudge purchase" mental model: users only open the application during an accident, illness, or claim. To drive organic engagement and elevate customer lifetime value (LTV), our squad architected the <strong>Allianz 365 Club Ecosystem</strong>.
-    </p>
-    <ul>
-      <li><strong>Tiered Privilege Architecture:</strong> Established tiered membership levels (Bronze, Silver, Gold, Platinum) automatically computed from policy tenure and total accumulated savings.</li>
-      <li><strong>Integrated Telemedicine (Dr. Allianz):</strong> Seamless 24/7 video and chat consultations with medical specialists directly within the mobile application.</li>
-      <li><strong>Preventative Health &amp; Lifestyle Integration:</strong> Automated scheduling for annual health check-ups, dental cleanings, pet care, and daily mobility partnerships (İspark, EspressoLab).</li>
-    </ul>
-
-    <!-- ALLIANZ 365 CLUB SPECIMEN -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <span class="specimen-badge-label">
-          Architectural Specimen · Allianz 365 Club &amp; Preventative Lifestyle Ecosystem
-        </span>
-        <span class="specimen-pill specimen-pill-blue">
-          DAILY ENGAGEMENT &amp; RETENTION HOOK
-        </span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/allianz-vas-club.png" alt="Allianz 365 Club Membership and Privileges Ecosystem">
-      </div>
-      <div class="specimen-footer">
-        <span>Tiered privilege tiers, telemedicine access, and lifestyle wellness integration.</span>
-        <span style="color:#18181b; font-weight:600;">Ecosystem Retention Engine</span>
-      </div>
-    </div>
-
-    <!-- 06. MEASURABLE BUSINESS OUTCOMES & SCALE -->
-    <h2>06. Measurable Business Outcomes &amp; Scale</h2>
-    <div class="bottom-line-strip">
-      <span class="bl-tag">06 · PROVABLE ROI</span>
-      <span class="bl-text">$24M+ written premium impact; MMA Smarties Global Gold &amp; EMEA Gold; 4.8★ rating across 1.5M active users.</span>
-    </div>
-    <p>
-      The transformation of Allianz’ım established a verified benchmark for high-scale European B2C insurtech, proving that rigorous product design architecture directly fuels core business economics:
+      In private health insurance, uncertainty converts directly into call-center cost. Inbound call logs showed a recurring spike minutes before clinic appointments, with policyholders calling to verify two basic facts: whether a hospital belonged to their tier network, and how many outpatient visits remained on their annual quota.
     </p>
 
-    <!-- EXECUTIVE LEDGER CARD -->
-    <div class="keynote-card" style="margin:24px 0 32px 0;">
-      <div class="keynote-header">
-        <span class="keynote-title">Executive Impact Ledger · Proven Scale</span>
-        <span class="keynote-sub">Audited Production Metrics</span>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">01 · REVENUE IMPACT</span>
-        <div class="keynote-ledger-val"><strong>$24 Million+ Written Premium (GWP + ANP):</strong> Driven through automated in-app renewals, cross-sell funnels, and streamlined pension contributions.</div>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">02 · ACTIVE SCALE</span>
-        <div class="keynote-ledger-val"><strong>1.5 Million Monthly Active Users:</strong> 2.5 Million unique user engagements per year across Turkey’s largest private insurance base.</div>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">03 · CALL DEFLECTION</span>
-        <div class="keynote-ledger-val"><strong>5.4 Million Annual Health Queries:</strong> Contributed to a direct <strong>~20% reduction</strong> in inbound call center medical coverage inquiries.</div>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">04 · FUND VELOCITY</span>
-        <div class="keynote-ledger-val"><strong>515,000+ Digital Fund Rebalancing Actions:</strong> Empowered by simplified risk profile matching and 30% state match visualization.</div>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">05 · SATISFACTION</span>
-        <div class="keynote-ledger-val"><strong>4.8★ App Store Rating:</strong> Sustained across hundreds of thousands of App Store and Google Play customer reviews.</div>
-      </div>
-      <div class="keynote-ledger-row">
-        <span class="keynote-ledger-key">06 · RECOGNITION</span>
-        <div class="keynote-ledger-val"><strong>MMA Smarties Global Gold &amp; EMEA Gold:</strong> Honored for measurable mobile business impact in enterprise financial services.</div>
-      </div>
-    </div>
+    <p>
+      I designed the <strong>Health Limits and Contracted Network</strong> architecture around immediate pre-visit certainty. Policy clauses were translated into live progress meters showing used versus remaining outpatient visits and pharmacy allowances. A geo-located directory surfaced contracted hospitals, clinics, and pharmacies filtered strictly by the user's policy tier (Supplementary, Modular, or Comprehensive), while an asynchronous reimbursement ledger let users upload out-of-network receipts and track approval status without calling support.
+    </p>
 
-    <!-- BOTTOM CROSS-NAV -->
-    <div class="footer-nav">
-      <a href="/agito" class="footer-prev">← Agito InsurTech Modernization</a>
-      <a href="/three" class="footer-next">Three Insurance (Berkshire Hathaway) →</a>
-    </div>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/allianz-limits.png" data-caption="Health coverage workspace combining real-time outpatient limit tracking, policy-tier hospital discovery, and asynchronous receipt claims.">
+        <img src="assets/allianz-limits.png" alt="Allianz health outpatient limit bars, geo-located contracted hospital network, and reimbursement claims ledger">
+      </button>
+      <figcaption>
+        Health limits and contracted network discovery. The workspace handled 5.4M annual coverage queries and contributed to an approximate 20% drop in inbound medical inquiries.
+      </figcaption>
+    </figure>
 
+    <h2>Synchronizing branch, mobile, and telesales states</h2>
+
+    <p>
+      Insurance policies sold across three disconnected channels: partner bank branches, telesales desks, and the mobile app. Branch sign-offs left customers holding paper terms with zero digital follow-up, mobile portfolio changes stayed invisible to branch advisors, and abandoned quote calculators became dead leads because telesales had no visibility into where the user stopped.
+    </p>
+
+    <p>
+      I mapped the end-to-end service blueprint across all three channels to synchronize contract state instead of treating mobile as an isolated storefront.
+    </p>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Channel</th>
+          <th>Legacy disconnect</th>
+          <th>Synchronized state model</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Bank branch</td>
+          <td>Advisor closed the policy on paper with no structured digital onboarding.</td>
+          <td>Branch sign-off triggers an immediate SMS handoff opening a live onboarding checklist inside Allianz'ım.</td>
+        </tr>
+        <tr>
+          <td>Mobile app</td>
+          <td>Fund reallocations and policy updates remained invisible in branch advisor CRMs.</td>
+          <td>Bidirectional state sync updates advisor records in real time for proactive portfolio reviews.</td>
+        </tr>
+        <tr>
+          <td>Telesales</td>
+          <td>Agents called abandoned quote leads without knowing what the customer entered.</td>
+          <td>Drop-off state tags pass calculation progress directly to telesales so agents resume without repeating questions.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/allianz-quotes-motor.png" data-caption="Non-policy acquisition and motor quote funnel linked into automated renewals and omnichannel telesales handoffs.">
+        <img src="assets/allianz-quotes-motor.png" alt="Allianz non-policy customer acquisition, motor quote calculator, and digital renewal flow">
+      </button>
+      <figcaption>
+        Non-policy acquisition and motor quote funnel. Streamlined quote calculators and renewal triggers drove a 34% increase in in-app renewal conversion.
+      </figcaption>
+    </figure>
+
+    <h2>Turning an emergency app into a recurring touchpoint</h2>
+
+    <p>
+      Most policyholders treat insurance as a grudge purchase, opening the app only during an accident, hospital visit, or claim dispute. To build recurring utility between claims, our squad structured the <strong>Allianz 365 Club</strong> ecosystem around three hooks: membership tiers (Bronze, Silver, Gold, Platinum) computed automatically from tenure and accumulated savings, integrated 24/7 telemedicine consultations (Dr. Allianz) inside the app, and scheduled preventive benefits covering annual health check-ups, dental care, pet services, and everyday mobility perks.
+    </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/allianz-vas-club.png" data-caption="Allianz 365 Club tiered membership architecture, in-app telemedicine access, and preventive wellness benefits.">
+        <img src="assets/allianz-vas-club.png" alt="Allianz 365 Club tiered privileges, telemedicine, and preventative lifestyle benefits">
+      </button>
+      <figcaption>
+        Allianz 365 Club. Tiered loyalty privileges and embedded telemedicine gave policyholders reasons to open the app outside emergency claim events.
+      </figcaption>
+    </figure>
+
+    <h2>Outcomes at scale</h2>
+
+    <p>
+      Unifying five product squads under shared journey contracts moved commercial and operational metrics across the full consumer base.
+    </p>
+
+    <table class="ledger outcomes">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Verified production result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Written premium</td>
+          <td><strong>$24M+ (GWP + ANP)</strong> generated through automated in-app renewals, cross-sell funnels, and streamlined pension contributions.</td>
+        </tr>
+        <tr>
+          <td>Active scale</td>
+          <td><strong>1.5M+ monthly active users</strong> and <strong>2.5M annual unique users</strong> across Turkey's largest private insurer.</td>
+        </tr>
+        <tr>
+          <td>Support deflection</td>
+          <td><strong>5.4M annual health limit queries</strong> contributing to an approximate <strong>20% reduction</strong> in inbound medical call-center inquiries.</td>
+        </tr>
+        <tr>
+          <td>Pension velocity</td>
+          <td><strong>515K+ digital fund rebalancing actions</strong> after replacing raw actuarial tables with risk-guided advisory flows.</td>
+        </tr>
+        <tr>
+          <td>Conversion &amp; rating</td>
+          <td><strong>+34% in-app policy renewal conversion</strong> and a sustained <strong>4.8★ rating</strong> across App Store and Google Play.</td>
+        </tr>
+        <tr>
+          <td>Industry recognition</td>
+          <td><strong>MMA Smarties Global Gold</strong> and <strong>EMEA Gold</strong> for measurable mobile business impact in financial services.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="footer-nav">
+      <a href="/agito">← Agito</a>
+      <a class="next" href="/three">Three Insurance →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screen preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
   </div>
 
-
-  <!-- GAVIN NELSON 1:1 PAGE TRANSITION ENGINE -->
   <script>
-    (function() {
-      function handleTransitionLink(e) {
-        var link = e.target.closest('a');
-        if (!link) return;
-        var href = link.getAttribute('href');
-        var target = link.getAttribute('target');
-        
-        // Skip anchors, mailto, tel, javascript:, external target=_blank or modifier clicks
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:') || href.startsWith('tel:') || target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-          return;
-        }
-        // Skip external domains
-        if (link.hostname && link.hostname !== window.location.hostname) {
-          return;
-        }
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-cap');
 
-        e.preventDefault();
-        var targetUrl = link.href;
+      document.querySelectorAll('[data-zoom]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          lightboxImg.src = trigger.getAttribute('data-zoom');
+          lightboxImg.alt = trigger.querySelector('img').alt || '';
+          lightboxCap.textContent = trigger.getAttribute('data-caption') || '';
+          lightbox.classList.add('open');
+        });
+      });
 
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.transition = 'opacity 0.22s cubic-bezier(0.4, 0, 1, 1), filter 0.22s cubic-bezier(0.4, 0, 1, 1), transform 0.22s cubic-bezier(0.4, 0, 1, 1)';
-          container.style.opacity = '0';
-          container.style.filter = 'blur(8px)';
-          container.style.transform = 'translate3d(0, -8px, 0)';
-        }
-
-        setTimeout(function() {
-          window.location.href = targetUrl;
-        }, 200);
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
       }
 
-      document.addEventListener('click', handleTransitionLink);
-
-      window.addEventListener('pageshow', function(event) {
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.opacity = '';
-          container.style.filter = '';
-          container.style.transform = '';
-          container.style.transition = '';
-          if (event.persisted) {
-            container.style.animation = 'none';
-            container.offsetHeight; /* trigger reflow */
-            container.style.animation = 'gavinBlurMount 0.6s cubic-bezier(0.16, 1, 0.3, 1) both';
-          }
+      lightbox.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
         }
       });
     })();
   </script>
-
 </body>
 </html>

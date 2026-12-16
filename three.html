@@ -3,874 +3,572 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Three Insurance — Berkshire Hathaway Underwriting — Murat Çetin</title>
-  <meta name="description" content="Case study on architecting a multi-tenant commercial underwriting and rating engine for Berkshire Hathaway: 80+ production screens, Material UI token pipeline, 15-module progressive intake tree, and 12-minute quote-to-bind turnaround."/>
+  <title>Three Insurance: Multi-Tenant Commercial Underwriting Engine · Murat Çetin</title>
+  <meta name="description" content="Architecting an 80+ screen US commercial underwriting and rating workspace for Berkshire Hathaway's Three Insurance on Material UI v5, scaling to 85% component reuse across Three, Ranger, and Moter.">
 
-  <!-- OPEN GRAPH & SOCIAL PREVIEW -->
-  <meta property="og:title" content="Three Insurance — Berkshire Hathaway Underwriting — Murat Çetin">
-  <meta property="og:description" content="How a unified Material UI token architecture, 15-module progressive underwriting tree, and multi-tenant carrier white-labeling streamlined commercial rating across 80+ production screens for Berkshire Hathaway at Radity Zurich.">
+  <meta property="og:title" content="Three Insurance: Multi-Tenant Commercial Underwriting Engine · Murat Çetin">
+  <meta property="og:description" content="Unified Material UI v5 token architecture, 15-module progressive underwriting tree, endorsement field locking, and 85% white-label reuse across three US insurance brands.">
+  <meta property="og:image" content="https://cetin.design/assets/three-hero.png">
   <link rel="canonical" href="https://cetin.design/three">
   <meta property="og:url" content="https://cetin.design/three">
   <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Three Insurance — Berkshire Hathaway Underwriting — Murat Çetin">
-  <meta name="twitter:description" content="How a unified Material UI token architecture, 15-module progressive underwriting tree, and multi-tenant carrier white-labeling streamlined commercial rating across 80+ production screens for Berkshire Hathaway at Radity Zurich.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Three Insurance: Multi-Tenant Commercial Underwriting Engine · Murat Çetin">
+  <meta name="twitter:description" content="Unified Material UI v5 token architecture, 15-module progressive underwriting tree, endorsement field locking, and 85% white-label reuse across three US insurance brands.">
+  <meta name="twitter:image" content="https://cetin.design/assets/three-hero.png">
 
-  <!-- FAVICON (SVG MONOGRAM) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171717'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
 
-  <!-- DM SANS: STRICTLY 400 AND 600 WEIGHTS ONLY -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
 
   <style>
-    *,:before,:after,::backdrop{box-sizing:border-box;border:0 solid #e4e4e7}
-    
-    html,:host{
-      -webkit-text-size-adjust:100%;
-      tab-size:4;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      line-height:1.57142857;
-      scrollbar-gutter:stable;
-      overflow-y:scroll;
-      background-color:#ffffff;
-      color:#18181b;
-    }
-    
-    body{
-      margin:0;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      font-size:14px;
-      line-height:22px;
-      color:#000;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    
-    a{
-      text-underline-offset:2px;
-      text-decoration-line:underline;
-      text-decoration-color:#e4e4e7;
-      text-decoration-thickness:1px;
-      color:inherit;
-      transition:text-decoration-color 0.2s ease, color 0.2s ease;
-    }
-    a:hover{
-      text-decoration-color:#18181b;
-      color:#000000;
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #171717;
+      --ink-body: #3f3f46;
+      --ink-muted: #71717a;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --measure: 640px;
     }
 
-    .wrap{
-      max-width:48rem;
-      margin-left:auto;
-      margin-right:auto;
-      padding-left:1.5rem;
-      padding-right:1.5rem;
-      padding-top:4rem;
-      padding-bottom:8rem;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    .top-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-bottom:1.5rem;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:3rem;
-      font-size:12px;
-      line-height:20px;
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+      overflow-y: scroll;
     }
 
-    .nav-back{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      color:#71717a;
-      text-decoration:none;
-      font-weight:400;
-    }
-    .nav-back span.arrow{
-      display:inline-block;
-      transition:transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .nav-back:hover{ color:#000000; }
-    .nav-back:hover span.arrow{
-      transform:translate3d(-3px, 0, 0);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    .meta-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:12px;
-      color:#71717a;
+    ::selection {
+      background: rgba(23, 23, 23, 0.1);
+      color: var(--ink);
     }
 
-    h1{
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      letter-spacing:-0.03em;
-      color:#000000;
-      margin-top:0;
-      margin-bottom:12px;
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.2);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.16s ease, color 0.16s ease;
     }
 
-    /* GAVIN NELSON PAGE ENTRANCE ANIMATION CASCADE */
-    @keyframes gavinBlurMount {
-      0% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: translate3d(0, 24px, 0);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+    a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .article {
+      max-width: calc(var(--measure) + 48px);
+      margin: 0 auto;
+      padding: 64px 24px 120px;
+    }
+
+    @media (max-width: 640px) {
+      .article {
+        padding: 40px 20px 96px;
       }
     }
 
-    .mount-case-nav {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
-    }
-    .mount-case-header {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
-    }
-    .mount-case-stats {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
-    }
-    .mount-case-abstract {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
-    }
-    .mount-case-specimen {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
+    .back-row {
+      margin-bottom: 52px;
     }
 
-    .deck{
-      font-size:14px;
-      line-height:22px;
-      color:#71717a;
-      margin-bottom:24px;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-decoration: none;
     }
 
-    .stat-row{
-      display:grid;
-      grid-template-columns:repeat(4, 1fr);
-      gap:16px;
-      padding-top:16px;
-      padding-bottom:16px;
-      border-top:1px solid #f4f4f6;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:32px;
-    }
-    @media (max-width:640px){
-      .stat-row{ grid-template-columns:repeat(2, 1fr); gap:16px; }
+    .back-link:hover {
+      color: var(--ink);
     }
 
-    .stat-item{ display:flex; flex-direction:column; gap:4px; }
-    .stat-val{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      color:#000000;
-    }
-    .stat-lbl{ font-size:12px; line-height:16px; color:#71717a; }
-
-    /* BOTTOM-LINE DECISION STRIPS */
-    .bottom-line-strip{
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
-      background:#fafafa;
-      border-left:2px solid #c2410c;
-      padding:8px 12px;
-      margin:16px 0 20px 0;
-      border-radius:0 4px 4px 0;
-    }
-    .bl-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      color:#c2410c;
-      white-space:nowrap;
-      background:#fff7ed;
-      border:1px solid #fed7aa;
-      padding:2px 6px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .bl-text{
-      font-size:12px;
-      line-height:20px;
-      color:#18181b;
-      font-weight:400;
+    .back-link span {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    h2{
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      letter-spacing:-0.02em;
-      color:#000000;
-      margin-top:32px;
-      margin-bottom:12px;
+    .back-link:hover span {
+      transform: translateX(-2px);
     }
 
-    h3{
-      font-size:14px;
-      line-height:20px;
-      font-weight:600;
-      color:#000000;
-      margin-top:24px;
-      margin-bottom:8px;
+    header {
+      margin-bottom: 40px;
     }
 
-    p{
-      font-size:14px;
-      line-height:22px;
-      color:#52525b;
-      margin-top:0;
-      margin-bottom:16px;
-    }
-    p strong{ color:#000000; font-weight:600; }
-
-    blockquote{
-      margin:20px 0;
-      padding-left:16px;
-      border-left:2px solid #c2410c;
-      color:#18181b;
-      font-size:14px;
-      line-height:22px;
-      background:#fafafa;
-      padding-top:8px;
-      padding-bottom:8px;
-      border-radius:0 4px 4px 0;
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
-    ul, ol{
-      margin:0 0 16px 0;
-      padding-left:20px;
-      color:#52525b;
-      font-size:14px;
-      line-height:22px;
+    .meta-line {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    li{ margin-bottom:8px; }
-    li strong{ color:#18181b; font-weight:600; }
 
-    /* GAVIN NELSON SPECIMEN FRAME SYSTEM */
-    .specimen-frame{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#ffffff;
-      overflow:hidden;
-      margin:24px 0 32px 0;
-      position:relative;
+    h2 {
+      margin: 56px 0 16px 0;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: var(--ink);
     }
-    @media (min-width:860px){
-      .specimen-frame, .arch-table-wrap{
-        margin-left:0;
-        margin-right:0;
-        width:100%;
-        border-radius:8px;
+
+    p {
+      margin: 0 0 20px 0;
+      color: var(--ink-body);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* UNCHROMED WIDE-BLEED ARTIFACT FIGURES */
+    figure.plate {
+      margin: 32px 0 40px;
+    }
+
+    @media (min-width: 820px) {
+      figure.plate.wide {
+        width: calc(100vw - 64px);
+        max-width: 980px;
+        margin-left: 50%;
+        transform: translateX(-50%);
       }
     }
-    .specimen-frame-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      background:#fafafa;
-      border-bottom:1px solid #e4e4e7;
-      padding:8px 12px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .specimen-badge-label{
-      font-weight:600;
-      color:#71717a;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      display:flex;
-      align-items:center;
-      gap:6px;
-    }
-    .specimen-pill{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      padding:2px 8px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .specimen-pill-orange{
-      background:#fff7ed;
-      border:1px solid #fed7aa;
-      color:#c2410c;
-    }
-    .specimen-pill-neutral{
-      background:#f4f4f6;
-      border:1px solid #e4e4e7;
-      color:#18181b;
-    }
-    .specimen-pill-success{
-      background:#ecfdf5;
-      border:1px solid #a7f3d0;
-      color:#047857;
-    }
-    .specimen-media-wrap{
-      background:#09090b;
-      padding:0;
-      overflow:hidden;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-    .specimen-media-wrap img{
-      width:100%;
-      height:auto;
-      display:block;
-    }
-    .specimen-footer{
-      border-top:1px solid #e4e4e7;
-      padding:8px 12px;
-      background:#fafafa;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      color:#71717a;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:8px;
+
+    .plate-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: zoom-in;
+      transition: border-color 0.16s ease;
     }
 
-    /* KEYNOTE CARDS */
-    .keynote-card{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#fafafa;
-      padding:16px;
-      margin:24px 0;
-    }
-    .keynote-card-title{
-      font-size:12px;
-      line-height:16px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-weight:600;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      color:#71717a;
-      margin-bottom:8px;
-    }
-    .keynote-card p{
-      margin-bottom:8px;
-      font-size:14px;
-      line-height:22px;
-    }
-    .keynote-card p:last-child{ margin-bottom:0; }
-
-    /* ARCHITECTURAL SPEC TABLES */
-    .arch-table-wrap{
-      overflow-x:auto;
-      margin:24px 0 32px 0;
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-    }
-    .arch-table{
-      width:100%;
-      border-collapse:separate;
-      border-spacing:0;
-      font-size:12px;
-      line-height:20px;
-      table-layout:fixed;
-    }
-    .arch-table th{
-      background:#fafafa;
-      color:#18181b;
-      font-weight:600;
-      text-align:left;
-      padding:8px 12px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      box-shadow:inset 0 -1px 0 #e4e4e7;
-      border:none;
-    }
-    .arch-table td{
-      padding:8px 12px;
-      color:#52525b;
-      box-shadow:inset 0 -1px 0 #f4f4f6;
-      border:none;
-      vertical-align:top;
-    }
-    .arch-table tr:last-child td{
-      box-shadow:none;
-    }
-    .arch-table td strong{
-      color:#18181b;
-      font-weight:600;
+    .plate-img-btn:hover {
+      border-color: var(--line-strong);
     }
 
-    /* ROI IMPACT LEDGER */
-    .ledger-grid{
-      display:grid;
-      grid-template-columns:repeat(2, 1fr);
-      gap:16px;
-      margin:24px 0 32px 0;
+    .plate-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    @media (max-width:640px){
-      .ledger-grid{ grid-template-columns:1fr; }
+
+    figure.plate figcaption {
+      max-width: var(--measure);
+      margin: 12px auto 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    .ledger-card{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#ffffff;
-      padding:16px;
+
+    /* QUIET UNBOXED LEDGER TABLE */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 13.5px;
+      line-height: 22px;
     }
-    .ledger-val{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      color:#000000;
-      margin-bottom:4px;
+
+    .ledger th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 14px 10px 0;
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: top;
     }
-    .ledger-label{
-      font-size:12px;
-      line-height:16px;
-      font-weight:600;
-      color:#18181b;
-      margin-bottom:6px;
+
+    .ledger td {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-body);
+      vertical-align: top;
     }
-    .ledger-desc{
-      font-size:12px;
-      line-height:18px;
-      color:#71717a;
-      margin:0;
+
+    .ledger td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      width: 148px;
+    }
+
+    .ledger tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger.outcomes td:first-child {
+      width: 172px;
+    }
+
+    @media (max-width: 580px) {
+      .ledger td:first-child,
+      .ledger.outcomes td:first-child {
+        white-space: normal;
+        width: auto;
+      }
     }
 
     /* FOOTER NAV */
-    .footer-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      border-top:1px solid #f4f4f6;
-      padding-top:24px;
-      margin-top:48px;
-      font-size:12px;
-      line-height:20px;
+    .footer-nav {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 22px;
     }
-    .footer-prev{ color:#71717a; text-decoration:none; }
-    .footer-prev:hover{ color:#000000; }
-    .footer-next{ color:#000000; text-decoration:none; font-weight:600; }
-    .footer-next:hover{ text-decoration-color:#000000; }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+
+    .footer-nav a:hover {
+      color: var(--ink);
+    }
+
+    .footer-nav a.next {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* MINIMAL LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .lightbox-cap {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-align: center;
+      max-width: 680px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="wrap">
+  <main class="article">
+    <nav class="back-row" aria-label="Breadcrumb">
+      <a class="back-link" href="/"><span>←</span> Index</a>
+    </nav>
 
-    <header class="top-nav mount-case-nav">
-      <a href="/" class="nav-back"><span class="arrow">←</span> Murat Çetin</a>
-      <span class="meta-tag">Case Study · US Commercial Underwriting Platform</span>
+    <header>
+      <h1>Three Insurance: Multi-Tenant Commercial Underwriting Engine</h1>
+      <p class="meta-line">Three Insurance · Berkshire Hathaway (via Radity Zurich) · UX/UI Designer · Feb 2022 to Feb 2023</p>
     </header>
 
-    <div class="mount-case-header">
-      <h1 id="title">Three Insurance: Multi-Tenant Underwriting &amp; Rating Engine</h1>
-      <p class="deck">
-        How a unified Material UI token architecture, a 15-module progressive intake tree, and multi-tenant carrier white-labeling streamlined commercial rating across 80+ production screens for Berkshire Hathaway at Radity Zurich &amp; New York.
-      </p>
-    </div>
-
-    <!-- METRICS STRIP -->
-    <div class="stat-row mount-case-stats">
-      <div class="stat-item">
-        <span class="stat-val">80+</span>
-        <span class="stat-lbl">Production Screens</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">12 Min</span>
-        <span class="stat-lbl">Quote-to-Bind (from 48h)</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">MUI v5</span>
-        <span class="stat-lbl">Tokenized Pipeline</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">3 Brands</span>
-        <span class="stat-lbl">White-Label Tenancy</span>
-      </div>
-    </div>
-
-    <!-- 30-SECOND EXECUTIVE ABSTRACT (RECRUITER CARD) -->
-    <div class="keynote-card mount-case-abstract">
-      <div class="keynote-card-title">30-Second Executive Abstract · Enterprise Architecture</div>
-      <p>
-        <strong>Role &amp; Mandate:</strong> Lead Product Designer &amp; Design Systems Architect (via Radity GmbH Zurich &amp; New York), operating directly with US and European engineering squads and Berkshire Hathaway executive stakeholders.
-      </p>
-      <p>
-        <strong>The Problem:</strong> Commercial insurance for American small businesses historically required four separate policies from distinct carriers (General Liability, Commercial Property, Business Auto, and Workers' Compensation). Three Insurance was founded to consolidate all four lines into a single master policy. However, this consolidated rating model multiplied intake complexity across disparate risk factors, state jurisdictions, and class codes.
-      </p>
-      <p>
-        <strong>The Solution:</strong> Architected an 80+ screen broker intake portal and carrier underwriting suite. Replaced sprawling multi-tab dashboards with a 15-module vertical progression tree, context-aware endorsement editing states, automated NHTSA VIN decoding, and an enterprise Material UI token pipeline enabling white-label deployment across Three, Ranger, and Mother portals.
-      </p>
-      <p>
-        <strong>Audited Business Impact:</strong> Slashed broker quote-to-bind latency from 48 hours to under 12 minutes (-95.8%), eliminated cross-squad layout drift, and achieved 85% component reuse across three international insurance brands.
-      </p>
-    </div>
-
-    <!-- SPECIMEN 01: HERO / MASTER DESKTOP VIEW -->
-    <div class="specimen-frame mount-case-specimen">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 01 · MASTER BROKER SUBMISSION QUEUE</span>
-        </div>
-        <span class="specimen-pill specimen-pill-orange">STATUS · LIVE IN PROD</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/three-hero.png" alt="Three Insurance Master Broker Submission Queue Production Desktop View" width="2005" height="2048" loading="eager">
-      </div>
-      <div class="specimen-footer">
-        <span>LAYOUT: 1440x900 DESKTOP · BROKER PIPELINE: HAVEN INSURANCE GROUP</span>
-        <span>ENGINEERING HANDOFF: RADITY ZURICH / THREE OMAHA</span>
-      </div>
-    </div>
-
-    <!-- SECTION 01: THE BERKSHIRE HATHAWAY CHALLENGE -->
-    <h2>01 · The Berkshire Hathaway Challenge: Multi-Line Commercial Consolidation</h2>
     <p>
-      In the United States commercial insurance market, small business owners (SMBs) operate under extreme operational fragmentation. Insuring a bakery, an electrical contractor, or a light-industrial fleet traditionally mandated purchasing, negotiating, and servicing four disconnected contracts:
-    </p>
-    <ul>
-      <li><strong>General Liability:</strong> Protecting against third-party bodily injury and property damage.</li>
-      <li><strong>Commercial Property:</strong> Covering buildings, equipment, inventory, and business interruption.</li>
-      <li><strong>Commercial Auto:</strong> Multi-vehicle liability and physical collision schedules across state lines.</li>
-      <li><strong>Workers' Compensation:</strong> State-mandated coverage governed by rigid NCCI class codes and payroll audits.</li>
-    </ul>
-    <p>
-      Berkshire Hathaway founded <strong>Three Insurance</strong> to eliminate this friction by packaging all commercial risks into a single comprehensive policy. While this simplified the purchasing model for business owners, it transferred monumental cognitive complexity directly onto the broker intake software.
+      Working remotely with <strong>Radity GmbH (Zurich)</strong> alongside US and European engineering squads, I designed the primary commercial broker intake and carrier underwriting workspace for Berkshire Hathaway's <strong>Three Insurance</strong>. The engagement covered 80+ production screens built on a tokenized Material UI (MUI v5) architecture engineered from day one for multi-tenant carrier white-labeling.
     </p>
 
-    <div class="bottom-line-strip">
-      <span class="bl-tag">01 · COMMERCIAL INTAKE</span>
-      <span class="bl-text"><strong>Invariant Locked:</strong> Replaced fragmented 4-carrier broker applications with a unified 15-module progressive underwriting tree, guaranteeing complete multi-line binding under 12 minutes.</span>
-    </div>
-
     <p>
-      Operating as Lead Product Designer at Radity (Zurich &amp; New York), I was commissioned to architect the primary agent and underwriter portal. The challenge was dual: the software had to accommodate immense data density (80+ input fields, multi-vehicle schedules, payroll classifications) while remaining intuitive enough for high-volume commercial brokers to submit and bind without formal training.
+      Consolidating four US small-business insurance lines into a single 15-module progression flow compressed commercial quote-to-bind turnaround from an average of 48 hours down to under 12 minutes, cut underwriting input errors by 42%, and enabled <strong>85% component reuse</strong> across rapid white-label launches for Three Insurance, Ranger Insurance, and Moter Inc.
     </p>
 
-    <!-- SECTION 02: THE 15-MODULE VERTICAL TREE -->
-    <h2>02 · Form Architecture &amp; Data Density: The 15-Module Progression Tree</h2>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/three-hero.png" data-caption="Master broker submission queue for Three Insurance, surfacing policy status, underwriting stage, and priority commercial submissions.">
+        <img src="assets/three-hero.png" alt="Three Insurance master broker submission queue desktop view">
+      </button>
+      <figcaption>
+        Master broker submission queue. Consolidating commercial submissions into one filterable ledger gave agents and underwriters shared status visibility from intake to bind.
+      </figcaption>
+    </figure>
+
+    <h2>Consolidating four commercial policies into one intake flow</h2>
+
     <p>
-      Traditional enterprise underwriting software relies on nested horizontal tabs. In usability audits conducted with commercial underwriters, horizontal tabs exhibited severe failure modes: horizontal scrolling concealed required fields, tab switching triggered accidental form resets, and underwriters lost geographic orientation when switching between location-based risks.
-    </p>
-    <p>
-      I discarded horizontal tab navigation and introduced a <strong>task-driven 15-module vertical progression tree</strong> anchored on the left viewport margin:
-    </p>
-
-    <div class="arch-table-wrap">
-      <table class="arch-table">
-        <colgroup>
-          <col style="width: 140px;">
-          <col style="width: 220px;">
-          <col style="width: 408px;">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Module Group</th>
-            <th>Primary Sub-Modules</th>
-            <th>Architectural Invariant &amp; Enforcement</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>01 · Entity Core</strong></td>
-            <td>Business Info, Operations, Locations</td>
-            <td>State jurisdiction validation, NAICS code lookup, automated tax ID (EIN) verification via backend API.</td>
-          </tr>
-          <tr>
-            <td><strong>02 · Asset Exposures</strong></td>
-            <td>Liability, Property, Auto Exposures</td>
-            <td>Building construction types, NHTSA VIN decoding, multi-vehicle garaging schedules.</td>
-          </tr>
-          <tr>
-            <td><strong>03 · Workforce &amp; Risk</strong></td>
-            <td>WC Exposures, Owners/Members, Drivers</td>
-            <td>NCCI class code payroll splitting, officer exclusion waivers, driver MVR records.</td>
-          </tr>
-          <tr>
-            <td><strong>04 · Rating Engine</strong></td>
-            <td>Claims History, UW Results, Pricing</td>
-            <td>Automated loss run ingestion, automated credit scoring, real-time premium recalculation.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="bottom-line-strip">
-      <span class="bl-tag">02 · VERTICAL IA</span>
-      <span class="bl-text"><strong>Decision Removed:</strong> Eliminated horizontal tab hopping. Underwriters navigate 80+ form fields without losing scroll position, validation context, or uncommitted draft state.</span>
-    </div>
-
-    <!-- SPECIMEN 02: BUSINESS & ENTITY INTAKE -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 02 · MODULE 01: BUSINESS &amp; ENTITY INTAKE SPECIFICATION</span>
-        </div>
-        <span class="specimen-pill specimen-pill-neutral">TOKEN · MUI DENSITY HIGH</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/three-business.png" alt="Three Insurance Business and Entity Intake Production Specification" width="2005" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>FORM CAD: 40PX FLOATING INPUT CLUSTERS · INLINE VALIDATION</span>
-        <span>AUTO-SAVE ENGINE: ZERO-RELOAD IMMER PATCH PERSISTENCE</span>
-      </div>
-    </div>
-
-    <!-- SECTION 03: ROLE-BASED GATING -->
-    <h2>03 · Role-Based Gating: Broker Intake vs. Carrier Underwriting</h2>
-    <p>
-      In regulated commercial insurance, licensed insurance producers (external brokers) must never possess the system authority to alter loss history, override state class codes, or apply discretionary pricing credits. Conversely, internal carrier underwriters require granular control over risk modifiers to salvage viable business submissions.
-    </p>
-    <p>
-      To enforce this compliance boundary at the design system level, I designed a <strong>dual-role UI gating architecture</strong>:
-    </p>
-    <ul>
-      <li><strong>Licensed Producers (Broker Portal):</strong> Constrained to eligibility pre-qualification, entity discovery, basic document attachment, and automated quote generation within fixed actuarial thresholds.</li>
-      <li><strong>Carrier Underwriters (Underwriting Suite):</strong> Gated access to Workers' Compensation class code splits, experience modification adjustments (Exp Mod 0.75–1.25), and discretionary Schedule Mod overrides.</li>
-    </ul>
-
-    <div class="bottom-line-strip">
-      <span class="bl-tag">03 · ROLE GATING</span>
-      <span class="bl-text"><strong>System Defense:</strong> Replaced informal email exception handling with cryptographically enforced role gating and immutable audit logs on every modifier adjustment.</span>
-    </div>
-
-    <!-- SPECIMEN 03: WORKERS COMP CLASS CODES -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 03 · MODULE 06: WORKERS' COMP CLASS CODES &amp; EXP MODS</span>
-        </div>
-        <span class="specimen-pill specimen-pill-orange">ACCESS · UNDERWRITER GATED</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/three-wc.png" alt="Three Insurance Workers Compensation Class Codes and Rating Matrix" width="2005" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>RATING MATRIX: NCCI CLASS CODE ENGINE · PAYROLL ALLOCATION</span>
-        <span>MODIFIERS: EXP MOD 1.00 / SCHEDULE MOD 1.05 ADJUSTMENTS</span>
-      </div>
-    </div>
-
-    <!-- SECTION 04: ENDORSEMENT MODE DEFENSE -->
-    <h2>04 · The Endorsement Mode Defense: Eliminating Policy Mutation Drift</h2>
-    <p>
-      In commercial policy lifecycle operations, mid-term endorsements (e.g. adding a new delivery vehicle or updating a commercial lease address) represent the single greatest source of actuarial leakage. When agents modify an active policy, accidental edits to unreviewed liability sections frequently pass unnoticed into production binders.
-    </p>
-    <blockquote>
-      “A design system is a control system. Its job is to make the wrong thing impossible to build.”
-    </blockquote>
-    <p>
-      To make accidental coverage alteration impossible, I introduced <strong>Context-Aware Endorsement Mode</strong>:
-    </p>
-    <ul>
-      <li><strong>Targeted Field Scoping:</strong> Upon initiating an endorsement, the portal enters a locked state. Only the specific mutated module (e.g. Auto Exposures) becomes editable; all surrounding modules (Property, Liability, WC) are rendered in a high-contrast read-only mask.</li>
-      <li><strong>Diff Verification Ledger:</strong> Prior to submission, the system generates an automated side-by-side ledger displaying original policy limits vs. proposed endorsed values.</li>
-      <li><strong>Audit Immutability:</strong> Every endorsement change generates a timestamped snapshot, eliminating unreviewed liability exposure across carrier underwriting books.</li>
-    </ul>
-
-    <!-- SPECIMEN 04: COMMERCIAL AUTO & FLEET -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 04 · MODULE 07: COMMERCIAL AUTO FLEET &amp; VIN DECODING</span>
-        </div>
-        <span class="specimen-pill specimen-pill-neutral">GRID · FIXED 38PX ROW HEIGHT</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/three-auto.png" alt="Three Insurance Commercial Fleet Auto Exposures and VIN Schedule" width="2005" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>FLEET SCHEDULING: NHTSA VIN DECODING · GARAGING MAPPING</span>
-        <span>TABLE GEOMETRY: 38PX INTEGER HEIGHT · BOX-SHADOW DIVIDERS</span>
-      </div>
-    </div>
-
-    <!-- SECTION 05: MULTI-TENANT WHITE-LABELING -->
-    <h2>05 · Multi-Tenant White-Labeling: Three, Ranger &amp; Mother Portals</h2>
-    <p>
-      Operating at Radity GmbH (Zurich), our strategic mandate extended beyond Three Insurance: the core underwriting engine was architected as an extensible <strong>multi-tenant design system</strong> capable of powering multiple distinct commercial carriers from a unified frontend code repository.
-    </p>
-    <p>
-      By implementing a strict <strong>semantic Material UI (MUI v5) token pipeline</strong>, the system dynamically adapted across three disparate insurance companies without mutating business logic:
+      In the US commercial insurance market, insuring a bakery, an electrical contractor, or a light-industrial fleet traditionally required four separate policies across different carriers: General Liability for third-party injury and property damage, Commercial Property for buildings and inventory, Commercial Auto for multi-vehicle schedules across state lines, and Workers' Compensation governed by state-mandated NCCI class codes and payroll audits.
     </p>
 
-    <div class="arch-table-wrap">
-      <table class="arch-table">
-        <colgroup>
-          <col style="width: 140px;">
-          <col style="width: 150px;">
-          <col style="width: 160px;">
-          <col style="width: 318px;">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Carrier Brand</th>
-            <th>Domain &amp; Geography</th>
-            <th>Scale &amp; Surface</th>
-            <th>Architectural Specialization</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Three Insurance</strong></td>
-            <td>Berkshire Hathaway (US)</td>
-            <td>80+ Screens · MUI v5</td>
-            <td>Consolidated 4-line commercial master policy, 15-module progressive underwriting tree.</td>
-          </tr>
-          <tr>
-            <td><strong>Ranger Insurance</strong></td>
-            <td>Modern Home &amp; Fleet (US)</td>
-            <td>120+ Screens · MUI v5</td>
-            <td>Two-role agent/admin portal, high-risk industrial property and fleet rating.</td>
-          </tr>
-          <tr>
-            <td><strong>Mother Inc</strong></td>
-            <td>Tech &amp; Cyber Liability (US)</td>
-            <td>45+ Screens · MUI v5</td>
-            <td>Instant quote API ingestion, automated cyber security posture scoring.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="bottom-line-strip">
-      <span class="bl-tag">05 · MULTI-TENANCY</span>
-      <span class="bl-text"><strong>Engineering Leverage:</strong> 85% component reuse achieved across three international carrier deployments. Brand theming abstracted entirely into semantic token layers.</span>
-    </div>
-
-    <!-- SPECIMEN 05: UNDERWRITING SUMMARY & PRICING -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 05 · MODULE 15: UNDERWRITING SUMMARY &amp; PRICING BREAKDOWN</span>
-        </div>
-        <span class="specimen-pill specimen-pill-success">ISSUANCE · BERKSHIRE HATHAWAY DIRECT</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/three-summary.png" alt="Three Insurance Underwriting Summary Coverage Limits and Monthly Pricing Breakdown" width="2005" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>COVERAGE MATRIX: $10,000,000 PER OCCURRENCE LIMIT · $20,000 DEDUCTIBLE</span>
-        <span>CARRIER BACKING: BERKSHIRE HATHAWAY DIRECT · S&amp;P AA+ / AM BEST A++</span>
-      </div>
-    </div>
-
-    <!-- SECTION 06: AUDITED BUSINESS ROI -->
-    <h2>06 · Audited Business ROI &amp; Operational Leverage</h2>
     <p>
-      The transformation of Three Insurance from an offline manual quoting desk into a high-density digital underwriting platform delivered verifiable, audited performance across commercial broker networks:
+      Berkshire Hathaway founded Three Insurance to collapse all four lines into a single master policy. While that simplified purchasing for small business owners, it pushed extreme intake complexity onto broker software: 80+ interdependent input fields, multi-vehicle garaging schedules, state jurisdiction rules, and payroll classifications all had to be captured without formal broker training.
     </p>
 
-    <div class="ledger-grid">
-      <div class="ledger-card">
-        <div class="ledger-val">12 Min</div>
-        <div class="ledger-label">Quote-to-Bind Latency</div>
-        <p class="ledger-desc">Slashed commercial submission turnaround from an industry average of 48 hours down to under 12 minutes (-95.8%).</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">-42%</div>
-        <div class="ledger-label">Underwriting Error Rate</div>
-        <p class="ledger-desc">Gated NCCI class code validation and endorsement field masking eliminated out-of-boundary risk mutations.</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">85%</div>
-        <div class="ledger-label">Component Architecture Reuse</div>
-        <p class="ledger-desc">Common MUI token pipeline enabled rapid rollout of Ranger Insurance (120+ screens) and Mother Inc with zero frontend rewrites.</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">6 Weeks</div>
-        <div class="ledger-label">MVP Time to Delivery</div>
-        <p class="ledger-desc">From initial stakeholder discovery workshops to fully documented engineering handoff across Zurich and US development teams.</p>
-      </div>
-    </div>
+    <h2>Replacing horizontal tabs with a 15-module vertical tree</h2>
 
-    <div class="bottom-line-strip">
-      <span class="bl-tag">06 · PROVABLE ROI</span>
-      <span class="bl-text"><strong>Bottom Line:</strong> Proved that high-density enterprise UX reduces operational cost, enforces statutory compliance, and accelerates commercial distribution for tier-one global insurers.</span>
-    </div>
+    <p>
+      Legacy underwriting portals relied on nested horizontal tabs. Audits with commercial underwriters revealed recurring failures: horizontal overflow hid required fields, tab switching caused accidental draft resets, and underwriters lost track of which physical location or risk class they were reviewing.
+    </p>
 
-    <!-- FOOTER NAV -->
-    <div class="footer-nav">
-      <a href="/allianz" class="footer-prev">← Allianz Türkiye (1.5M MAU)</a>
-      <a href="/elogo" class="footer-next">eLogo B2B Payment Gateway →</a>
-    </div>
+    <p>
+      I replaced horizontal tab rows with a persistent <strong>15-module vertical progression tree</strong> anchored along the left edge. Brokers and underwriters move across four logical stages without losing scroll context, validation flags, or uncommitted draft state.
+    </p>
 
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Stage</th>
+          <th>Modules</th>
+          <th>Enforced domain behavior</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Entity core</td>
+          <td>Business Info, Operations, Locations</td>
+          <td>State jurisdiction validation, NAICS classification lookup, and automated EIN tax verification.</td>
+        </tr>
+        <tr>
+          <td>Asset exposures</td>
+          <td>Liability, Property, Auto Exposures</td>
+          <td>Building construction schedules, automated NHTSA VIN decoding, and multi-vehicle garaging mapping.</td>
+        </tr>
+        <tr>
+          <td>Workforce &amp; risk</td>
+          <td>WC Exposures, Owners/Members, Drivers</td>
+          <td>NCCI class code payroll allocation, officer exclusion waivers, and driver MVR records.</td>
+        </tr>
+        <tr>
+          <td>Rating engine</td>
+          <td>Claims History, UW Results, Pricing</td>
+          <td>Loss run ingestion, automated credit scoring, and real-time multi-line premium recalculation.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/three-business.png" data-caption="Module 01: Business and Entity Intake pairing the 15-module vertical progression rail with high-density Material UI input groups.">
+        <img src="assets/three-business.png" alt="Three Insurance Business and Entity Intake form specification with left vertical progression tree">
+      </button>
+      <figcaption>
+        Business and Entity Intake. Persistent left navigation keeps all 15 underwriting modules scannable while isolating inline validation to the active risk group.
+      </figcaption>
+    </figure>
+
+    <h2>Separating broker intake from carrier underwriting</h2>
+
+    <p>
+      In regulated commercial lines, external licensed producers must never have permission to modify loss history, override state class codes, or apply discretionary pricing credits. Internal carrier underwriters, by contrast, need direct access to risk modifiers to rescue borderline submissions without leaving the portal.
+    </p>
+
+    <p>
+      We enforced that boundary through role-gated UI permissions rather than informal email approvals. External brokers operate within eligibility pre-qualification, entity discovery, document attachment, and threshold-bound quote generation. Internal carrier underwriters unlock Workers' Compensation class code splits, experience modification factors (Exp Mod 0.75 to 1.25), and discretionary Schedule Mod overrides with timestamped audit trails on every adjustment.
+    </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/three-wc.png" data-caption="Module 06: Underwriter-gated Workers' Compensation class codes, payroll allocations, and Exp Mod / Schedule Mod adjustments.">
+        <img src="assets/three-wc.png" alt="Three Insurance Workers Compensation class code matrix and underwriting modifier controls">
+      </button>
+      <figcaption>
+        Workers' Compensation class codes and rating modifiers. Underwriter-only controls keep statutory payroll splits and Exp Mod overrides unreachable from external broker accounts.
+      </figcaption>
+    </figure>
+
+    <h2>Context-aware endorsement mode</h2>
+
+    <p>
+      Mid-term endorsements, such as adding a commercial delivery vehicle or updating a leased warehouse address, are a common source of silent underwriting leakage. When an active policy opens for editing, accidental changes to adjacent liability or property fields can pass unreviewed into live binders.
+    </p>
+
+    <p>
+      To block unintended policy mutations, I designed a <strong>Context-Aware Endorsement Mode</strong>. Initiating an endorsement locks the workspace so only the targeted module (for example, Auto Exposures) accepts input while surrounding modules render in a read-only mask. Before binding, a side-by-side diff ledger compares original policy limits against proposed endorsed values and records an immutable timestamped snapshot.
+    </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/three-auto.png" data-caption="Module 07: Commercial Auto fleet schedule featuring NHTSA VIN decoding, garaging assignments, and scoped endorsement editing.">
+        <img src="assets/three-auto.png" alt="Three Insurance Commercial Auto fleet schedule and VIN decoding table">
+      </button>
+      <figcaption>
+        Commercial Auto fleet and VIN schedule. Automated NHTSA VIN decoding cuts manual vehicle entry while scoped endorsement locking protects non-auto coverage lines.
+      </figcaption>
+    </figure>
+
+    <h2>Multi-tenant white-labeling across Three, Ranger, and Moter</h2>
+
+    <p>
+      At Radity, the underwriting engine was designed to support multiple US carriers from one shared Material UI (MUI v5) frontend foundation. Abstracting brand palettes, typography scales, and surface tokens out of component logic let engineering deploy distinct carrier portals without rewriting rating workflows.
+    </p>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Carrier</th>
+          <th>Domain</th>
+          <th>Surface</th>
+          <th>Architectural specialization</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Three Insurance</td>
+          <td>Berkshire Hathaway (US)</td>
+          <td>80+ screens · MUI v5</td>
+          <td>Consolidated 4-line small-business master policy and 15-module progression tree.</td>
+        </tr>
+        <tr>
+          <td>Ranger Insurance</td>
+          <td>Home &amp; Fleet (US)</td>
+          <td>120+ screens · MUI v5</td>
+          <td>Two-role agent and admin portal for high-risk property and fleet rating.</td>
+        </tr>
+        <tr>
+          <td>Moter Inc.</td>
+          <td>Connected Mobility &amp; Risk (US)</td>
+          <td>45+ screens · MUI v5</td>
+          <td>API-driven quote intake and automated risk scoring built on shared MUI primitives.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/three-summary.png" data-caption="Module 15: Underwriting Summary consolidating per-occurrence limits, deductibles, and monthly commercial pricing breakdown prior to bind.">
+        <img src="assets/three-summary.png" alt="Three Insurance Underwriting Summary showing coverage limits, deductibles, and pricing breakdown">
+      </button>
+      <figcaption>
+        Underwriting Summary and Pricing Breakdown. Consolidated coverage limits, deductibles, and final bind review bring all four commercial lines into one closing ledger.
+      </figcaption>
+    </figure>
+
+    <h2>Outcomes</h2>
+
+    <table class="ledger outcomes">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Production result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Quote-to-bind speed</td>
+          <td>Reduced commercial submission turnaround from an average of <strong>48 hours to under 12 minutes</strong>.</td>
+        </tr>
+        <tr>
+          <td>Underwriting errors</td>
+          <td><strong>42% reduction</strong> in underwriting input errors through gated NCCI validation and scoped endorsement locking.</td>
+        </tr>
+        <tr>
+          <td>White-label reuse</td>
+          <td><strong>85% component reuse</strong> across Three Insurance, Ranger Insurance (120+ screens), and Moter Inc. on a shared MUI v5 token pipeline.</td>
+        </tr>
+        <tr>
+          <td>MVP delivery</td>
+          <td><strong>6 weeks</strong> from initial stakeholder discovery to documented engineering handoff across Zurich and US squads.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="footer-nav">
+      <a href="/allianz">← Allianz Türkiye</a>
+      <a class="next" href="/elogo">eLogo Payment Gateway →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screen preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
   </div>
 
-
-  <!-- GAVIN NELSON 1:1 PAGE TRANSITION ENGINE -->
   <script>
-    (function() {
-      function handleTransitionLink(e) {
-        var link = e.target.closest('a');
-        if (!link) return;
-        var href = link.getAttribute('href');
-        var target = link.getAttribute('target');
-        
-        // Skip anchors, mailto, tel, javascript:, external target=_blank or modifier clicks
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:') || href.startsWith('tel:') || target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-          return;
-        }
-        // Skip external domains
-        if (link.hostname && link.hostname !== window.location.hostname) {
-          return;
-        }
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-cap');
 
-        e.preventDefault();
-        var targetUrl = link.href;
+      document.querySelectorAll('[data-zoom]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          lightboxImg.src = trigger.getAttribute('data-zoom');
+          lightboxImg.alt = trigger.querySelector('img').alt || '';
+          lightboxCap.textContent = trigger.getAttribute('data-caption') || '';
+          lightbox.classList.add('open');
+        });
+      });
 
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.transition = 'opacity 0.22s cubic-bezier(0.4, 0, 1, 1), filter 0.22s cubic-bezier(0.4, 0, 1, 1), transform 0.22s cubic-bezier(0.4, 0, 1, 1)';
-          container.style.opacity = '0';
-          container.style.filter = 'blur(8px)';
-          container.style.transform = 'translate3d(0, -8px, 0)';
-        }
-
-        setTimeout(function() {
-          window.location.href = targetUrl;
-        }, 200);
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
       }
 
-      document.addEventListener('click', handleTransitionLink);
-
-      window.addEventListener('pageshow', function(event) {
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.opacity = '';
-          container.style.filter = '';
-          container.style.transform = '';
-          container.style.transition = '';
-          if (event.persisted) {
-            container.style.animation = 'none';
-            container.offsetHeight; /* trigger reflow */
-            container.style.animation = 'gavinBlurMount 0.6s cubic-bezier(0.16, 1, 0.3, 1) both';
-          }
+      lightbox.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
         }
       });
     })();
   </script>
-
 </body>
 </html>

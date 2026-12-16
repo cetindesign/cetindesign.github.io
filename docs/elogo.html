@@ -3,879 +3,596 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eLogo B2B Payment Gateway — Murat Çetin</title>
-  <meta name="description" content="Case study on leading strategic discovery across 20+ enterprise sectors and 14 fintech benchmarks to architect Logo Yazılım's standalone B2B e-collection and payment gateway."/>
+  <title>eLogo: Decoupling a Standalone B2B Payment Gateway · Murat Çetin</title>
+  <meta name="description" content="Leading strategic product discovery across 20+ enterprise sectors and 14 payment gateway benchmarks to decouple Logo Yazılım's e-collection tool into a standalone B2B payment gateway for 100K+ enterprise clients.">
 
-  <!-- OPEN GRAPH & SOCIAL PREVIEW -->
-  <meta property="og:title" content="eLogo B2B Payment Gateway — Murat Çetin">
-  <meta property="og:description" content="How strategic discovery across 20+ enterprise sectors, 14 national and global fintech benchmarks, and decoupling from legacy ERP transformed eLogo into a high-scale standalone B2B payment gateway.">
+  <meta property="og:title" content="eLogo: Decoupling a Standalone B2B Payment Gateway · Murat Çetin">
+  <meta property="og:description" content="Strategic discovery across 20+ enterprise verticals, 14 global and domestic payment benchmarks, and ERP decoupling architecture for Logo Yazılım's 100K+ enterprise base.">
+  <meta property="og:image" content="https://cetin.design/assets/elogo-hero.png">
   <link rel="canonical" href="https://cetin.design/elogo">
   <meta property="og:url" content="https://cetin.design/elogo">
   <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   <meta property="og:type" content="article">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="eLogo B2B Payment Gateway — Murat Çetin">
-  <meta name="twitter:description" content="How strategic discovery across 20+ enterprise sectors, 14 national and global fintech benchmarks, and decoupling from legacy ERP transformed eLogo into a high-scale standalone B2B payment gateway.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="eLogo: Decoupling a Standalone B2B Payment Gateway · Murat Çetin">
+  <meta name="twitter:description" content="Strategic discovery across 20+ enterprise verticals, 14 global and domestic payment benchmarks, and ERP decoupling architecture for Logo Yazılım's 100K+ enterprise base.">
+  <meta name="twitter:image" content="https://cetin.design/assets/elogo-hero.png">
 
-  <!-- FAVICON (SVG MONOGRAM) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171717'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
 
-  <!-- DM SANS: STRICTLY 400 AND 600 WEIGHTS ONLY -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
 
   <style>
-    *,:before,:after,::backdrop{box-sizing:border-box;border:0 solid #e4e4e7}
-    
-    html,:host{
-      -webkit-text-size-adjust:100%;
-      tab-size:4;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      line-height:1.57142857;
-      scrollbar-gutter:stable;
-      overflow-y:scroll;
-      background-color:#ffffff;
-      color:#18181b;
-    }
-    
-    body{
-      margin:0;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      font-size:14px;
-      line-height:22px;
-      color:#000;
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-    }
-    
-    a{
-      text-underline-offset:2px;
-      text-decoration-line:underline;
-      text-decoration-color:#e4e4e7;
-      text-decoration-thickness:1px;
-      color:inherit;
-      transition:text-decoration-color 0.2s ease, color 0.2s ease;
-    }
-    a:hover{
-      text-decoration-color:#18181b;
-      color:#000000;
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #171717;
+      --ink-body: #3f3f46;
+      --ink-muted: #71717a;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --measure: 640px;
     }
 
-    .wrap{
-      max-width:48rem;
-      margin-left:auto;
-      margin-right:auto;
-      padding-left:1.5rem;
-      padding-right:1.5rem;
-      padding-top:4rem;
-      padding-bottom:8rem;
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
 
-    .top-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-bottom:1.5rem;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:3rem;
-      font-size:12px;
-      line-height:20px;
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+      overflow-y: scroll;
     }
 
-    .nav-back{
-      display:inline-flex;
-      align-items:center;
-      gap:8px;
-      color:#71717a;
-      text-decoration:none;
-      font-weight:400;
-    }
-    .nav-back span.arrow{
-      display:inline-block;
-      transition:transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .nav-back:hover{ color:#000000; }
-    .nav-back:hover span.arrow{
-      transform:translate3d(-3px, 0, 0);
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
 
-    .meta-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:12px;
-      color:#71717a;
+    ::selection {
+      background: rgba(23, 23, 23, 0.1);
+      color: var(--ink);
     }
 
-    h1{
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      letter-spacing:-0.03em;
-      color:#000000;
-      margin-top:0;
-      margin-bottom:12px;
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.2);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.16s ease, color 0.16s ease;
     }
 
-    /* GAVIN NELSON PAGE ENTRANCE ANIMATION CASCADE */
-    @keyframes gavinBlurMount {
-      0% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: translate3d(0, 24px, 0);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+    a:hover {
+      text-decoration-color: var(--ink);
+    }
+
+    .article {
+      max-width: calc(var(--measure) + 48px);
+      margin: 0 auto;
+      padding: 64px 24px 120px;
+    }
+
+    @media (max-width: 640px) {
+      .article {
+        padding: 40px 20px 96px;
       }
     }
 
-    .mount-case-nav {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
-    }
-    .mount-case-header {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
-    }
-    .mount-case-stats {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
-    }
-    .mount-case-abstract {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
-    }
-    .mount-case-specimen {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
+    .back-row {
+      margin-bottom: 52px;
     }
 
-    .deck{
-      font-size:14px;
-      line-height:22px;
-      color:#71717a;
-      margin-bottom:24px;
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-decoration: none;
     }
 
-    .stat-row{
-      display:grid;
-      grid-template-columns:repeat(4, 1fr);
-      gap:16px;
-      padding-top:16px;
-      padding-bottom:16px;
-      border-top:1px solid #f4f4f6;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:32px;
-    }
-    @media (max-width:640px){
-      .stat-row{ grid-template-columns:repeat(2, 1fr); gap:16px; }
+    .back-link:hover {
+      color: var(--ink);
     }
 
-    .stat-item{ display:flex; flex-direction:column; gap:4px; }
-    .stat-val{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      color:#000000;
-    }
-    .stat-lbl{ font-size:12px; line-height:16px; color:#71717a; }
-
-    /* BOTTOM-LINE DECISION STRIPS */
-    .bottom-line-strip{
-      display:flex;
-      align-items:flex-start;
-      gap:12px;
-      background:#fafafa;
-      border-left:2px solid #0284c7;
-      padding:8px 12px;
-      margin:16px 0 20px 0;
-      border-radius:0 4px 4px 0;
-    }
-    .bl-tag{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      color:#0284c7;
-      white-space:nowrap;
-      background:#f0f9ff;
-      border:1px solid #bae6fd;
-      padding:2px 6px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .bl-text{
-      font-size:12px;
-      line-height:20px;
-      color:#18181b;
-      font-weight:400;
+    .back-link span {
+      display: inline-block;
+      transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    h2{
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      letter-spacing:-0.02em;
-      color:#000000;
-      margin-top:32px;
-      margin-bottom:12px;
+    .back-link:hover span {
+      transform: translateX(-2px);
     }
 
-    h3{
-      font-size:14px;
-      line-height:20px;
-      font-weight:600;
-      color:#000000;
-      margin-top:24px;
-      margin-bottom:8px;
+    header {
+      margin-bottom: 40px;
     }
 
-    p{
-      font-size:14px;
-      line-height:22px;
-      color:#52525b;
-      margin-top:0;
-      margin-bottom:16px;
-    }
-    p strong{ color:#000000; font-weight:600; }
-
-    blockquote{
-      margin:20px 0;
-      padding-left:16px;
-      border-left:2px solid #0284c7;
-      color:#18181b;
-      font-size:14px;
-      line-height:22px;
-      background:#fafafa;
-      padding-top:8px;
-      padding-bottom:8px;
-      border-radius:0 4px 4px 0;
+    h1 {
+      margin: 0 0 10px 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
     }
 
-    ul, ol{
-      margin:0 0 16px 0;
-      padding-left:20px;
-      color:#52525b;
-      font-size:14px;
-      line-height:22px;
+    .meta-line {
+      margin: 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    li{ margin-bottom:8px; }
-    li strong{ color:#18181b; font-weight:600; }
 
-    /* GAVIN NELSON SPECIMEN FRAME SYSTEM */
-    .specimen-frame{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#ffffff;
-      overflow:hidden;
-      margin:24px 0 32px 0;
-      position:relative;
+    h2 {
+      margin: 56px 0 16px 0;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: var(--ink);
     }
-    @media (min-width:860px){
-      .specimen-frame, .arch-table-wrap{
-        margin-left:0;
-        margin-right:0;
-        width:100%;
-        border-radius:8px;
+
+    h3 {
+      margin: 36px 0 12px 0;
+      font-size: 15px;
+      line-height: 24px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: var(--ink-body);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* UNCHROMED WIDE-BLEED ARTIFACT FIGURES */
+    figure.plate {
+      margin: 32px 0 40px;
+    }
+
+    @media (min-width: 820px) {
+      figure.plate.wide {
+        width: calc(100vw - 64px);
+        max-width: 980px;
+        margin-left: 50%;
+        transform: translateX(-50%);
       }
     }
-    .specimen-frame-header{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      background:#fafafa;
-      border-bottom:1px solid #e4e4e7;
-      padding:8px 12px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .specimen-badge-label{
-      font-weight:600;
-      color:#71717a;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      display:flex;
-      align-items:center;
-      gap:6px;
-    }
-    .specimen-pill{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      font-weight:600;
-      padding:2px 8px;
-      border-radius:4px;
-      letter-spacing:0.04em;
-    }
-    .specimen-pill-blue{
-      background:#f0f9ff;
-      border:1px solid #bae6fd;
-      color:#0284c7;
-    }
-    .specimen-pill-neutral{
-      background:#f4f4f6;
-      border:1px solid #e4e4e7;
-      color:#18181b;
-    }
-    .specimen-pill-success{
-      background:#ecfdf5;
-      border:1px solid #a7f3d0;
-      color:#047857;
-    }
-    .specimen-media-wrap{
-      background:#09090b;
-      padding:0;
-      overflow:hidden;
-      display:flex;
-      justify-content:center;
-      align-items:center;
-    }
-    .specimen-media-wrap img{
-      width:100%;
-      height:auto;
-      display:block;
-    }
-    .specimen-footer{
-      border-top:1px solid #e4e4e7;
-      padding:8px 12px;
-      background:#fafafa;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      line-height:16px;
-      color:#71717a;
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      flex-wrap:wrap;
-      gap:8px;
+
+    .plate-img-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface);
+      cursor: zoom-in;
+      transition: border-color 0.16s ease;
     }
 
-    /* KEYNOTE CARDS */
-    .keynote-card{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#fafafa;
-      padding:16px;
-      margin:24px 0;
-    }
-    .keynote-card-title{
-      font-size:12px;
-      line-height:16px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-weight:600;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      color:#71717a;
-      margin-bottom:8px;
-    }
-    .keynote-card p{
-      margin-bottom:8px;
-      font-size:14px;
-      line-height:22px;
-    }
-    .keynote-card p:last-child{ margin-bottom:0; }
-
-    /* ARCHITECTURAL SPEC TABLES */
-    .arch-table-wrap{
-      overflow-x:auto;
-      margin:24px 0 32px 0;
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-    }
-    .arch-table{
-      width:100%;
-      border-collapse:separate;
-      border-spacing:0;
-      font-size:12px;
-      line-height:20px;
-      table-layout:fixed;
-    }
-    .arch-table th{
-      background:#fafafa;
-      color:#18181b;
-      font-weight:600;
-      text-align:left;
-      padding:8px 12px;
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:10px;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      box-shadow:inset 0 -1px 0 #e4e4e7;
-      border:none;
-    }
-    .arch-table td{
-      padding:8px 12px;
-      color:#52525b;
-      box-shadow:inset 0 -1px 0 #f4f4f6;
-      border:none;
-      vertical-align:top;
-    }
-    .arch-table tr:last-child td{
-      box-shadow:none;
-    }
-    .arch-table td strong{
-      color:#18181b;
-      font-weight:600;
+    .plate-img-btn:hover {
+      border-color: var(--line-strong);
     }
 
-    /* ROI IMPACT LEDGER */
-    .ledger-grid{
-      display:grid;
-      grid-template-columns:repeat(2, 1fr);
-      gap:16px;
-      margin:24px 0 32px 0;
+    .plate-img-btn img {
+      display: block;
+      width: 100%;
+      height: auto;
     }
-    @media (max-width:640px){
-      .ledger-grid{ grid-template-columns:1fr; }
+
+    figure.plate figcaption {
+      max-width: var(--measure);
+      margin: 12px auto 0;
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
     }
-    .ledger-card{
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      background:#ffffff;
-      padding:16px;
+
+    /* QUIET UNBOXED LEDGER TABLE */
+    .ledger {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0 32px;
+      font-size: 13.5px;
+      line-height: 22px;
     }
-    .ledger-val{
-      font-family:inherit; font-variant-numeric:tabular-nums;
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      color:#000000;
-      margin-bottom:4px;
+
+    .ledger th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0 14px 10px 0;
+      border-bottom: 1px solid var(--line-strong);
+      vertical-align: top;
     }
-    .ledger-label{
-      font-size:12px;
-      line-height:16px;
-      font-weight:600;
-      color:#18181b;
-      margin-bottom:6px;
+
+    .ledger td {
+      padding: 12px 14px 12px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-body);
+      vertical-align: top;
     }
-    .ledger-desc{
-      font-size:12px;
-      line-height:18px;
-      color:#71717a;
-      margin:0;
+
+    .ledger td:first-child {
+      color: var(--ink);
+      font-weight: 600;
+      white-space: nowrap;
+      width: 156px;
+    }
+
+    .ledger tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .ledger.outcomes td:first-child {
+      width: 172px;
+    }
+
+    @media (max-width: 580px) {
+      .ledger td:first-child,
+      .ledger.outcomes td:first-child {
+        white-space: normal;
+        width: auto;
+      }
     }
 
     /* FOOTER NAV */
-    .footer-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      border-top:1px solid #f4f4f6;
-      padding-top:24px;
-      margin-top:48px;
-      font-size:12px;
-      line-height:20px;
+    .footer-nav {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 22px;
     }
-    .footer-prev{ color:#71717a; text-decoration:none; }
-    .footer-prev:hover{ color:#000000; }
-    .footer-next{ color:#000000; text-decoration:none; font-weight:600; }
-    .footer-next:hover{ text-decoration-color:#000000; }
+
+    .footer-nav a {
+      text-decoration: none;
+      color: var(--ink-muted);
+    }
+
+    .footer-nav a:hover {
+      color: var(--ink);
+    }
+
+    .footer-nav a.next {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* MINIMAL LIGHTBOX */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-inner {
+      max-width: 1360px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lightbox-inner img {
+      max-width: 100%;
+      max-height: 84vh;
+      width: auto;
+      height: auto;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
+    }
+
+    .lightbox-cap {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
+      text-align: center;
+      max-width: 680px;
+    }
   </style>
 </head>
 <body>
 
-  <div class="wrap">
+  <main class="article">
+    <nav class="back-row" aria-label="Breadcrumb">
+      <a class="back-link" href="/"><span>←</span> Index</a>
+    </nav>
 
-    <header class="top-nav mount-case-nav">
-      <a href="/" class="nav-back"><span class="arrow">←</span> Murat Çetin</a>
-      <span class="meta-tag">Case Study · B2B FinTech &amp; Payment Gateway Architecture</span>
+    <header>
+      <h1>eLogo: Decoupling a Standalone B2B Payment Gateway</h1>
+      <p class="meta-line">eLogo · Logo Yazılım (via ting) · Senior UX &amp; Service Designer · Aug 2024</p>
     </header>
 
-    <div class="mount-case-header">
-      <h1 id="title">eLogo: Strategic Decoupling &amp; B2B Payment Gateway Architecture</h1>
-      <p class="deck">
-        How extensive discovery across 20+ enterprise sectors, 14 national and international benchmarks, and decoupling from legacy ERP transformed Logo Yazılım's e-collection product into a high-scale standalone B2B payment gateway.
-      </p>
-    </div>
-
-    <!-- METRICS STRIP -->
-    <div class="stat-row mount-case-stats">
-      <div class="stat-item">
-        <span class="stat-val">20+</span>
-        <span class="stat-lbl">Enterprise Sectors</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">14 Gateways</span>
-        <span class="stat-lbl">FinTech Benchmarks</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">-85%</span>
-        <span class="stat-lbl">Manual Reconciliations</span>
-      </div>
-      <div class="stat-item">
-        <span class="stat-val">+140%</span>
-        <span class="stat-lbl">Market CAGR Capture</span>
-      </div>
-    </div>
-
-    <!-- 30-SECOND EXECUTIVE ABSTRACT (RECRUITER CARD) -->
-    <div class="keynote-card mount-case-abstract">
-      <div class="keynote-card-title">30-Second Executive Abstract · FinTech Product Strategy</div>
-      <p>
-        <strong>Role &amp; Mandate:</strong> Lead Product Strategist &amp; Enterprise Information Architect (via ting / eLogo), partnering directly with Logo Yazılım executive leadership, product managers, and enterprise chamber of commerce stakeholders.
-      </p>
-      <p>
-        <strong>The Problem:</strong> Turkish B2B commerce historically depended on post-dated physical checks (vadeli çek), creating massive default risks and cash-flow freezes during macroeconomic crunches. Logo Yazılım (100k+ enterprise clients) owned an e-collection feature, but it was trapped as an obscure, friction-heavy desktop sub-module inside their monolithic ERP. It lacked multi-currency support, zero-login link payments, and self-serve onboarding.
-      </p>
-      <p>
-        <strong>The Solution:</strong> Led an exhaustive discovery initiative auditing 20+ vertical industries (automotive, pharma, construction, FMCG) and 14 payment gateways (Stripe, Adyen, İyzico). Architected the strategic blueprint to decouple e-collection from ERP desktop confines into a standalone cloud payment gateway endorsed as <em>"Powered by eLogo"</em>, featuring instant payment links, multi-currency virtual POS settlement, and bi-directional ERP ledger automation.
-      </p>
-      <p>
-        <strong>Audited Business Impact:</strong> Reduced manual accounting workload by 85% through real-time GL reconciliation, unlocked zero-touch merchant onboarding, and positioned Logo to capture over 140% annual market growth in B2B credit card installment financing.
-      </p>
-    </div>
-
-    <!-- SPECIMEN 01: FUTURE PAYMENT GATEWAY VISION -->
-    <div class="specimen-frame mount-case-specimen">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 01 · STRATEGIC TARGET: STANDALONE PAYMENT GATEWAY</span>
-        </div>
-        <span class="specimen-pill specimen-pill-blue">TARGET · STANDALONE FINTECH</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-hero.png" alt="eLogo Standalone B2B Payment Gateway Future Architecture" width="4656" height="4800" loading="eager">
-      </div>
-      <div class="specimen-footer">
-        <span>ARCHITECTURE: CLOUD PAYMENT GATEWAY · INDEPENDENT SELF-ONBOARDING</span>
-        <span>SETTLEMENT: MULTI-CURRENCY (TRY, USD, EUR) · MULTI-RAIL VIRTUAL POS</span>
-      </div>
-    </div>
-
-    <!-- SECTION 01: THE POST-DATED CHECK CRISIS -->
-    <h2>01 · The Macro Crisis: Declining Trust in Post-Dated Checks</h2>
     <p>
-      For decades, the lifeblood of Turkish B2B commerce across automotive aftermarket distributors, construction material suppliers, and pharmaceutical wholesalers operated on post-dated physical checks (vadeli çek). In this financing model, buyers issued checks maturing 30, 60, or 90 days out, functioning as informal working capital loans between private enterprises.
-    </p>
-    <p>
-      However, tightening monetary policy, inflationary pressures, and rising default rates caused a systemic collapse in check credibility:
-    </p>
-    <ul>
-      <li><strong>Default &amp; Dishonor Risk:</strong> Unfunded check returns created cascading liquidity crises across distributor and dealer networks.</li>
-      <li><strong>Cash Flow Rigidity:</strong> Suppliers were forced to wait until exact check maturity dates or accept steep bank factoring discounts to access cash.</li>
-      <li><strong>Operational Friction:</strong> Finance teams dedicated hundreds of man-hours to logging physical check slips, courier tracking, and manual bank branch clearing.</li>
-    </ul>
-
-    <div class="bottom-line-strip">
-      <span class="bl-tag">01 · FINANCING SHIFT</span>
-      <span class="bl-text"><strong>Macro Invariant:</strong> B2B enterprises demanded credit card installment rails to transfer counterparty default risk to acquiring banks while preserving 12-month financing flexibility for buyers.</span>
-    </div>
-
-    <!-- SPECIMEN 02: NATIONAL OVERVIEW & CREDIT CARD FINANCING -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 02 · NATIONAL OVERVIEW: CHECKS VS. CREDIT CARD INSTALLMENTS</span>
-        </div>
-        <span class="specimen-pill specimen-pill-neutral">MACRO · 140% B2B CAGR</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-national-overview.png" alt="eLogo National Overview Declining Trust in Checks and Sustainable Installment Financing" width="1987" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>RESEARCH EVIDENCE: CENTRAL BANK &amp; SECTORIAL CHAMBERS OF COMMERCE AUDIT</span>
-        <span>SETTLEMENT SHIFT: BANK-GUARANTEED INSTALLMENT LIQUIDITY</span>
-      </div>
-    </div>
-
-    <!-- SECTION 02: THE DISCOVERY ENGINE -->
-    <h2>02 · The Discovery Engine: Auditing 20+ Enterprise Sectors &amp; 14 Benchmarks</h2>
-    <p>
-      To build a solution anchored in verifiable commercial realities rather than theoretical assumptions, I designed and executed a multi-layered discovery research methodology spanning the full Turkish industrial and financial landscape:
+      Logo Yazılım serves more than <strong>100,000 enterprise clients</strong> across Turkey, yet its e-collection product was trapped as a desktop sub-module inside monolithic ERP software (Logo Tiger and GO). It supported only Turkish Lira, relied on consultant-led setup, and remained inaccessible to non-ERP merchants.
     </p>
 
-    <div class="arch-table-wrap">
-      <table class="arch-table">
-        <colgroup>
-          <col style="width: 140px;">
-          <col style="width: 200px;">
-          <col style="width: 428px;">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Discovery Stream</th>
-            <th>Sample &amp; Entities Audited</th>
-            <th>Primary Strategic Findings &amp; Invariants</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>20+ Enterprise Sectors</strong></td>
-            <td>Automotive (OSS), Construction (TİMSAD), Pharma (TİSD), Food (TGDF), Tourism (TÜRSAB), Packaging, Machinery</td>
-            <td>Each sector operated bespoke collection dynamics: automotive required sub-dealer commission splitting; construction demanded milestone-based link collections; pharma required rigid tax ID batch validations.</td>
-          </tr>
-          <tr>
-            <td><strong>14 FinTech Benchmarks</strong></td>
-            <td><strong>9 Global:</strong> Stripe, Adyen, Square, Checkout.com, Mollie, Braintree, Payoneer, Klarna, Authorize.Net<br><strong>5 National:</strong> İyzico, PayTR, Param, Ozan, Moka</td>
-            <td>Global benchmarks prioritized developer APIs and friction-free payment links. National gateways focused on Turkish bank loyalty installment schemes (Bonus, World, Axess, Maximum) but lacked ERP back-office integration.</td>
-          </tr>
-          <tr>
-            <td><strong>12 Case Studies &amp; Field Audits</strong></td>
-            <td>In-depth interviews with Enterprise CFOs, Collection Managers, Dealer Chiefs, and Head Accountants</td>
-            <td>Merchants rejected complex buyer portals that required their B2B customers to register or remember passwords. The overwhelming requirement was "Pay via Link" with zero friction.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="bottom-line-strip">
-      <span class="bl-tag">02 · DISCOVERY DATA</span>
-      <span class="bl-text"><strong>Decision Locked:</strong> Discarded mandatory buyer registration. Architected a frictionless, zero-login payment experience accessible via SMS, WhatsApp, and email links.</span>
-    </div>
-
-    <!-- SPECIMEN 03: SECTOR ANALYSIS AUDIT -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 03 · DISCOVERY METRICS: 20+ SECTORS, 14 BENCHMARKS, 12 CASE STUDIES</span>
-        </div>
-        <span class="specimen-pill specimen-pill-blue">AUDIT · DATA SOURCE VERIFIED</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-discovery.png" alt="eLogo Sector Analysis Discovery Benchmark Grid" width="4656" height="4800" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>BENCHMARKS: 9 GLOBAL + 5 DOMESTIC GATEWAYS · 20+ INDUSTRY VERTICALS</span>
-        <span>RESEARCH SCOPE: TİMSAD, TGDF, TÜRSAB, OSS, TİSD CHAMBER AUDITS</span>
-      </div>
-    </div>
-
-    <!-- SECTION 03: TRANSFORMATION MATRIX (NOW VS FUTURE) -->
-    <h2>03 · Transformation Matrix: Decoupling from Monolithic ERP</h2>
     <p>
-      At the project outset, eLogo E-Tahsilat suffered from product trapping: it was designed and packaged merely as an internal feature of Logo Tiger and GO desktop ERP software. This created severe artificial limitations that throttled commercial adoption.
-    </p>
-    <p>
-      I mapped the structural divergence between the legacy baseline and the proposed target architecture:
+      Working with Logo Yazılım leadership and product managers via ting, I led strategic discovery across <strong>20+ enterprise sectors</strong> and <strong>14 payment gateways</strong> (Stripe, Adyen, İyzico, and peers) to define the roadmap for decoupling e-collection into a standalone cloud payment gateway endorsed as <em>Powered by eLogo</em>, introducing zero-login payment links, multi-currency virtual POS routing, and bi-directional ERP ledger reconciliation.
     </p>
 
-    <div class="arch-table-wrap">
-      <table class="arch-table">
-        <colgroup>
-          <col style="width: 140px;">
-          <col style="width: 314px;">
-          <col style="width: 314px;">
-        </colgroup>
-        <thead>
-          <tr>
-            <th>Architecture Dimension</th>
-            <th>NOW · Legacy ERP Add-On</th>
-            <th>FUTURE · Standalone B2B Gateway</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Product Boundary</strong></td>
-            <td>Restricted desktop add-on inside Logo ERP. Inaccessible to non-Logo software users.</td>
-            <td>Standalone cloud web application accessible from any browser, device, or third-party ERP.</td>
-          </tr>
-          <tr>
-            <td><strong>Value Proposition</strong></td>
-            <td>Purely functional payment transaction logging. Zero emotional or brand resonance.</td>
-            <td>Comprehensive cash flow acceleration partner providing functional efficiency and executive peace of mind.</td>
-          </tr>
-          <tr>
-            <td><strong>Onboarding &amp; Setup</strong></td>
-            <td>Multi-week manual onboarding requiring dedicated ERP consultants and IT engineers.</td>
-            <td>Self-serve digital onboarding enabling first collection within minutes of registration.</td>
-          </tr>
-          <tr>
-            <td><strong>Payment Modalities</strong></td>
-            <td>Basic credit card POS terminal emulation only. No alternative payment channels.</td>
-            <td>Multi-rail orchestration: Link, SMS, QR, recurring subscriptions, and direct bank debit.</td>
-          </tr>
-          <tr>
-            <td><strong>Currency &amp; FX</strong></td>
-            <td>Turkish Lira (TRY) only. Exporters and importers completely excluded.</td>
-            <td>Multi-currency support (TRY, USD, EUR, GBP) with real-time FX rate conversion.</td>
-          </tr>
-          <tr>
-            <td><strong>Brand Positioning</strong></td>
-            <td>Perceived as an obscure backend utility buried in ERP menus.</td>
-            <td>Independent flagship FinTech brand endorsed with <em>"Powered by eLogo"</em> authority.</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-hero.png" data-caption="Target standalone cloud payment gateway architecture: self-serve merchant onboarding, multi-currency settlement (TRY, USD, EUR), and multi-rail virtual POS.">
+        <img src="assets/elogo-hero.png" alt="eLogo standalone B2B cloud payment gateway target architecture">
+      </button>
+      <figcaption>
+        Target standalone B2B payment gateway. Moving e-collection out of desktop ERP menus unlocked browser-native self-onboarding, multi-currency settlement, and direct link payments.
+      </figcaption>
+    </figure>
 
-    <!-- SPECIMEN 04: NOW BASELINE VS FUTURE VISION -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 04 · BASELINE AUDIT: NOW (ERP ADD-ON) SPECIFICATION</span>
-        </div>
-        <span class="specimen-pill specimen-pill-neutral">BASELINE · LEGACY CONSTRAINTS</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-now.png" alt="eLogo Legacy Baseline NOW Architecture" width="1987" height="2048" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>LIMITATIONS: TRY ONLY · CREDIT CARD ONLY · DESKTOP ERP DEPENDENCY</span>
-        <span>ONBOARDING: HIGH-FRICTION MANUAL CONSULTANT INTERVENTION</span>
-      </div>
-    </div>
+    <h2>Why post-dated checks broke B2B liquidity</h2>
 
-    <!-- SECTION 04: THE STRATEGIC THREE-PILLAR ENGINE -->
-    <h2>04 · The Strategic Three-Pillar Engine: Brand, Platform &amp; Channels</h2>
     <p>
-      To execute this transformation without losing Logo Yazılım’s core advantage (a 40-year enterprise footprint across 100,000+ businesses), I formulated a comprehensive <strong>Three-Pillar Strategic Framework</strong>:
+      For decades, wholesale B2B commerce across automotive distributors, construction suppliers, and pharmaceutical networks ran on post-dated physical checks maturing 30, 60, or 90 days out. Buyers treated checks as informal working capital, while suppliers carried default risk on their own balance sheets.
     </p>
 
-    <!-- SPECIMEN 05: STRATEGIC APPROACH FRAMEWORK -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 05 · STRATEGIC APPROACH: THREE-PILLAR EXECUTION MODEL</span>
-        </div>
-        <span class="specimen-pill specimen-pill-blue">FRAMEWORK · BRAND / PLATFORM / CHANNELS</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-strategy.png" alt="eLogo Strategic Approach Three-Pillar Framework" width="2048" height="596" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>BRAND: STANDALONE POSITIONING · PLATFORM: UI SIMPLIFICATION</span>
-        <span>COMMUNICATION: SECTOR CONTENT · DEALER &amp; CHAMBER CHANNELS</span>
-      </div>
-    </div>
-
-    <h3>Pillar 1: Brand Architecture &amp; The "Powered by eLogo" Strategy</h3>
     <p>
-      Should the product be renamed completely or remain under the Logo umbrella? I designed a dual-tiered brand endorsement model: position the product externally as a sleek, modern payment gateway while retaining the <strong>"Powered by eLogo"</strong> stamp. This captured the best of both worlds: modern FinTech agility paired with institutional enterprise trust.
+      Tightening monetary policy, inflation, and rising check dishonor rates broke that equilibrium. Returned checks triggered cascading liquidity freezes across dealer networks, forced suppliers into expensive bank factoring discounts, and trapped finance teams in manual check logging and courier tracking. Enterprises began moving rapidly toward commercial credit-card installment rails (growing at <strong>140%+ annually</strong>) to transfer counterparty default risk to acquiring banks while preserving 12-month payment terms for buyers.
     </p>
 
-    <h3>Pillar 2: Platform Experience &amp; Progressive Disclosure</h3>
-    <p>
-      Enterprise accounting software is notorious for cognitive overload. I overhauled the user interface with strict progressive disclosure:
-    </p>
-    <ul>
-      <li><strong>Collect via Link in 3 Clicks:</strong> Merchants enter buyer mobile number, amount, and invoice reference, generating an encrypted instant payment link dispatched via SMS and WhatsApp.</li>
-      <li><strong>Automated Bank Reconciliation:</strong> Replaced manual ledger entry with bi-directional webhooks that auto-match bank payments to outstanding ERP sales orders.</li>
-      <li><strong>Dealer Commission Splitting:</strong> Enabled parent manufacturers to distribute installment payouts automatically between central headquarters and local regional dealers.</li>
-    </ul>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-national-overview.png" data-caption="Macro market overview documenting declining check reliability and the structural shift toward bank-backed B2B credit-card installment financing.">
+        <img src="assets/elogo-national-overview.png" alt="National market overview comparing declining post-dated checks with B2B credit-card installment financing">
+      </button>
+      <figcaption>
+        Macro financing shift. Commercial enterprises moved away from unbacked physical checks toward acquiring-bank installment settlement.
+      </figcaption>
+    </figure>
 
-    <h3>Pillar 3: Channel Enablement &amp; Ecosystem Distribution</h3>
-    <p>
-      Product success in enterprise B2B requires commercial channel alignment. We activated Logo’s network of hundreds of authorized business partners (İş Ortakları):
-    </p>
-    <ul>
-      <li><strong>Dealer Referral Incentives:</strong> Provided recurring revenue share for ERP consultants who activate e-collection across their merchant accounts.</li>
-      <li><strong>Chamber of Commerce Toolkits:</strong> Packaged sector-specific playbooks tailored for automotive, construction, and textile trade associations.</li>
-      <li><strong>Zero-Risk Sandbox Environment:</strong> Developed instant interactive demo instances allowing prospective merchants to test virtual POS collection flows in 60 seconds.</li>
-    </ul>
+    <h2>Auditing 20+ industries and 14 payment gateways</h2>
 
-    <!-- SPECIMEN 06: COMPREHENSIVE STRATEGIC RECAP MATRIX -->
-    <div class="specimen-frame">
-      <div class="specimen-frame-header">
-        <div class="specimen-badge-label">
-          <span>SPECIMEN 06 · STRATEGIC RECAP: POSITIONING, PLATFORM &amp; CHANNELS</span>
-        </div>
-        <span class="specimen-pill specimen-pill-success">STRATEGY · POWERFUL PAYMENT PARTNER</span>
-      </div>
-      <div class="specimen-media-wrap">
-        <img src="assets/elogo-flow.png" alt="eLogo Comprehensive Strategic Recap Matrix" width="8559" height="2959" loading="lazy">
-      </div>
-      <div class="specimen-footer">
-        <span>CORE PROPOSITION: A POWERFUL PAYMENT PARTNER, BUILT AROUND YOUR NEEDS</span>
-        <span>EXECUTION MATRIX: BRAND, PLATFORM, CONTENT, AND STRATEGIC CHANNELS</span>
-      </div>
-    </div>
-
-    <!-- SECTION 05: AUDITED ROI & BUSINESS LEVERAGE -->
-    <h2>05 · Audited Operational ROI &amp; Market Impact</h2>
     <p>
-      The strategic repositioning and architectural definition of eLogo transformed an uncelebrated ERP feature into a high-growth FinTech growth driver:
+      Rather than drafting a generic payment checkout, I structured discovery across industry associations, global and domestic gateways, and direct CFO field interviews to map real collection constraints before defining product scope.
     </p>
 
-    <div class="ledger-grid">
-      <div class="ledger-card">
-        <div class="ledger-val">-85%</div>
-        <div class="ledger-label">Manual Accounting Workload</div>
-        <p class="ledger-desc">Bi-directional ERP sync auto-reconciled bank payments directly into Logo Tiger and GO general ledgers with zero manual Excel entry.</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">+140%</div>
-        <div class="ledger-label">Market Growth Capture</div>
-        <p class="ledger-desc">Positioned eLogo to capture the exponential shift from unbacked physical checks to digital B2B credit card installment financing.</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">&lt; 5 Min</div>
-        <div class="ledger-label">First-Collection Onboarding</div>
-        <p class="ledger-desc">Slashed merchant onboarding from multiple weeks of manual IT consultation to a self-serve digital workflow completed in minutes.</p>
-      </div>
-      <div class="ledger-card">
-        <div class="ledger-val">20+</div>
-        <div class="ledger-label">Industry Sectors Activated</div>
-        <p class="ledger-desc">Standardized tailored collection playbooks across automotive, construction, pharma, food, and hospitality trade associations.</p>
-      </div>
-    </div>
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Discovery stream</th>
+          <th>Scope audited</th>
+          <th>Decision unlocked</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>20+ enterprise sectors</td>
+          <td>Automotive aftermarket, construction materials, pharma, food, tourism, packaging, and machinery chambers</td>
+          <td>Exposed sector-specific mechanics: sub-dealer commission splits in automotive, milestone payment links in construction, and strict tax-ID batch validation in pharma.</td>
+        </tr>
+        <tr>
+          <td>14 payment gateways</td>
+          <td>9 global (Stripe, Adyen, Square, Checkout.com, Mollie, Braintree, Payoneer, Klarna, Authorize.Net) and 5 domestic (İyzico, PayTR, Param, Ozan, Moka)</td>
+          <td>Global players excelled at APIs and friction-free links; domestic players owned bank installment schemes but lacked deep ERP back-office ledger sync.</td>
+        </tr>
+        <tr>
+          <td>12 field case studies</td>
+          <td>Interviews with enterprise CFOs, collection managers, dealer leads, and head accountants</td>
+          <td>Merchants rejected buyer portals requiring registration or passwords. Zero-login <strong>Pay via Link</strong> over SMS, WhatsApp, and email became non-negotiable.</td>
+        </tr>
+      </tbody>
+    </table>
 
-    <div class="bottom-line-strip">
-      <span class="bl-tag">05 · BOTTOM LINE</span>
-      <span class="bl-text"><strong>Executive Takeaway:</strong> Proved that enterprise software dominance is unlocked when legacy back-office utilities are decoupled, productized, and delivered as customer-centric standalone FinTech platforms.</span>
-    </div>
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-discovery.png" data-caption="Discovery audit matrix spanning 20+ enterprise verticals, 14 global and domestic payment gateways, and 12 enterprise field studies.">
+        <img src="assets/elogo-discovery.png" alt="eLogo discovery matrix covering 20+ sectors, 14 fintech benchmarks, and 12 field studies">
+      </button>
+      <figcaption>
+        Discovery synthesis across 20+ sectors and 14 gateways. Field interviews killed mandatory buyer login and locked link-first collection as the primary flow.
+      </figcaption>
+    </figure>
 
-    <!-- FOOTER NAV -->
-    <div class="footer-nav">
-      <a href="/three" class="footer-prev">← Three Insurance (Berkshire Hathaway)</a>
-      <a href="/agito" class="footer-next">Agito Design System Platform →</a>
-    </div>
+    <h2>Decoupling e-collection from desktop ERP</h2>
 
+    <p>
+      Packaging e-collection strictly inside desktop ERP software capped adoption before marketing ever started. Non-Logo businesses could not use it, onboarding required weeks of IT consulting, and exporters could not collect in foreign currency. Mapping the baseline against the decoupled target defined six non-negotiable architectural shifts.
+    </p>
+
+    <table class="ledger">
+      <thead>
+        <tr>
+          <th>Dimension</th>
+          <th>Legacy ERP add-on</th>
+          <th>Standalone B2B gateway</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Product boundary</td>
+          <td>Desktop sub-module tied strictly to Logo Tiger and GO ERP installations.</td>
+          <td>Browser-native cloud gateway open to any merchant or third-party ERP.</td>
+        </tr>
+        <tr>
+          <td>Onboarding</td>
+          <td>Multi-week manual setup dependent on ERP consultants and IT engineers.</td>
+          <td>Self-serve digital activation enabling first collection in under five minutes.</td>
+        </tr>
+        <tr>
+          <td>Payment rails</td>
+          <td>Single credit-card virtual POS terminal emulation.</td>
+          <td>Multi-rail orchestration: SMS, WhatsApp, email links, QR, recurring billing, and bank debit.</td>
+        </tr>
+        <tr>
+          <td>Currency &amp; FX</td>
+          <td>Turkish Lira (TRY) only, excluding exporters and importers.</td>
+          <td>Multi-currency settlement (TRY, USD, EUR, GBP) with real-time FX conversion.</td>
+        </tr>
+        <tr>
+          <td>Reconciliation</td>
+          <td>Manual Excel matching between bank statements and ERP general ledgers.</td>
+          <td>Bi-directional webhooks matching settled payments directly to open ERP invoices.</td>
+        </tr>
+        <tr>
+          <td>Brand authority</td>
+          <td>Buried backend utility inside legacy accounting menus.</td>
+          <td>Independent fintech product backed by <em>Powered by eLogo</em> institutional trust.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-now.png" data-caption="Baseline audit of legacy eLogo e-collection constraints: TRY-only settlement, desktop ERP dependency, and consultant-led onboarding.">
+        <img src="assets/elogo-now.png" alt="Baseline audit of legacy eLogo ERP add-on architecture and limitations">
+      </button>
+      <figcaption>
+        Legacy baseline audit. Documenting consultant-heavy setup and single-currency ERP lock-in aligned executive stakeholders behind standalone decoupling.
+      </figcaption>
+    </figure>
+
+    <h2>Brand, platform, and partner distribution</h2>
+
+    <p>
+      To scale beyond Logo's desktop installed base without sacrificing 40 years of enterprise credibility, I structured execution across three interlocking tracks: brand positioning, progressive platform UX, and authorized partner distribution.
+    </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-strategy.png" data-caption="Three-track execution framework aligning standalone brand endorsement, simplified platform workflows, and chamber/partner distribution channels.">
+        <img src="assets/elogo-strategy.png" alt="eLogo strategic execution model spanning brand, platform, and channels">
+      </button>
+      <figcaption>
+        Strategic execution model connecting standalone positioning, progressive platform workflows, and trade-channel distribution.
+      </figcaption>
+    </figure>
+
+    <h3>Endorsed brand architecture</h3>
+
+    <p>
+      Renaming the product from scratch risked losing enterprise CFO trust; keeping it buried under legacy ERP naming signaled old desktop software. An endorsed model resolved the tension by presenting a modern standalone gateway externally while retaining the <strong>Powered by eLogo</strong> trust stamp.
+    </p>
+
+    <h3>Three-click link collection and ledger automation</h3>
+
+    <p>
+      Enterprise accounting tools bury simple tasks inside dense forms. The redesigned workflow reduces link collection to three inputs (buyer phone number, amount, invoice reference), dispatches an encrypted SMS or WhatsApp link, routes installment payouts across headquarters and regional dealers via automated commission splitting, and syncs settled transactions directly back to ERP sales orders through bi-directional webhooks.
+    </p>
+
+    <h3>Partner network and sector playbooks</h3>
+
+    <p>
+      Distribution tapped Logo's existing network of hundreds of authorized ERP partners through recurring merchant referral incentives, sector-tailored playbooks built with trade chambers across automotive, construction, and textile verticals, and an instant 60-second sandbox letting prospective merchants test virtual POS flows before signing contracts.
+    </p>
+
+    <figure class="plate wide">
+      <button type="button" class="plate-img-btn" data-zoom="assets/elogo-flow.png" data-caption="End-to-end strategic synthesis mapping positioning, core platform features, content playbooks, and partner channel activation.">
+        <img src="assets/elogo-flow.png" alt="eLogo comprehensive strategic synthesis matrix across brand, platform, content, and channels">
+      </button>
+      <figcaption>
+        End-to-end strategic synthesis aligning product roadmap, multi-POS orchestration, and partner-led commercial rollout.
+      </figcaption>
+    </figure>
+
+    <h2>Strategic impact</h2>
+
+    <table class="ledger outcomes">
+      <thead>
+        <tr>
+          <th>Metric</th>
+          <th>Operational and strategic outcome</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Manual reconciliation</td>
+          <td><strong>85% reduction</strong> in manual accounting workload through bi-directional webhook matching into Logo Tiger and GO ledgers.</td>
+        </tr>
+        <tr>
+          <td>Merchant onboarding</td>
+          <td>Compressed first-collection activation from multi-week IT setup to a self-serve workflow completed in <strong>under 5 minutes</strong>.</td>
+        </tr>
+        <tr>
+          <td>Market positioning</td>
+          <td>Aligned roadmap and multi-POS routing to capture <strong>140%+ annual growth</strong> in B2B credit-card installment financing across 100K+ enterprise clients.</td>
+        </tr>
+        <tr>
+          <td>Sector activation</td>
+          <td>Standardized tailored collection playbooks across <strong>20+ industrial verticals</strong> and trade associations.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <footer class="footer-nav">
+      <a href="/three">← Three Insurance</a>
+      <a class="next" href="/agito">Agito Design System →</a>
+    </footer>
+  </main>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Expanded screen preview">
+    <div class="lightbox-inner">
+      <img id="lightbox-img" src="" alt="">
+      <div class="lightbox-cap" id="lightbox-cap"></div>
+    </div>
   </div>
 
-
-  <!-- GAVIN NELSON 1:1 PAGE TRANSITION ENGINE -->
   <script>
-    (function() {
-      function handleTransitionLink(e) {
-        var link = e.target.closest('a');
-        if (!link) return;
-        var href = link.getAttribute('href');
-        var target = link.getAttribute('target');
-        
-        // Skip anchors, mailto, tel, javascript:, external target=_blank or modifier clicks
-        if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('javascript:') || href.startsWith('tel:') || target === '_blank' || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
-          return;
-        }
-        // Skip external domains
-        if (link.hostname && link.hostname !== window.location.hostname) {
-          return;
-        }
+    (function () {
+      var lightbox = document.getElementById('lightbox');
+      var lightboxImg = document.getElementById('lightbox-img');
+      var lightboxCap = document.getElementById('lightbox-cap');
 
-        e.preventDefault();
-        var targetUrl = link.href;
+      document.querySelectorAll('[data-zoom]').forEach(function (trigger) {
+        trigger.addEventListener('click', function () {
+          lightboxImg.src = trigger.getAttribute('data-zoom');
+          lightboxImg.alt = trigger.querySelector('img').alt || '';
+          lightboxCap.textContent = trigger.getAttribute('data-caption') || '';
+          lightbox.classList.add('open');
+        });
+      });
 
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.transition = 'opacity 0.22s cubic-bezier(0.4, 0, 1, 1), filter 0.22s cubic-bezier(0.4, 0, 1, 1), transform 0.22s cubic-bezier(0.4, 0, 1, 1)';
-          container.style.opacity = '0';
-          container.style.filter = 'blur(8px)';
-          container.style.transform = 'translate3d(0, -8px, 0)';
-        }
-
-        setTimeout(function() {
-          window.location.href = targetUrl;
-        }, 200);
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightboxImg.src = '';
       }
 
-      document.addEventListener('click', handleTransitionLink);
-
-      window.addEventListener('pageshow', function(event) {
-        var container = document.querySelector('.wrap') || document.querySelector('.home-container') || document.querySelector('#__next') || document.body;
-        if (container) {
-          container.style.opacity = '';
-          container.style.filter = '';
-          container.style.transform = '';
-          container.style.transition = '';
-          if (event.persisted) {
-            container.style.animation = 'none';
-            container.offsetHeight; /* trigger reflow */
-            container.style.animation = 'gavinBlurMount 0.6s cubic-bezier(0.16, 1, 0.3, 1) both';
-          }
+      lightbox.addEventListener('click', closeLightbox);
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
+          closeLightbox();
         }
       });
     })();
   </script>
-
 </body>
 </html>
