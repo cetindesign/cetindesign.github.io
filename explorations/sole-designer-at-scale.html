@@ -3,218 +3,260 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Scaling Design Architecture Across 14 Enterprise Products Without the Bottleneck — Murat Çetin</title>
-  <meta name="description" content="Why expanding design headcount accelerates UI entropy, and how a governed self-serve floorplan platform enables 14 autonomous engineering squads."/>
+  <title>Scaling Design Architecture Across 14 Enterprise Products Without the Bottleneck · Murat Çetin</title>
+  <meta name="description" content="Why expanding design headcount accelerates UI entropy, and how a governed floorplan taxonomy enables one architect to scale across 14+ regulated enterprise products."/>
   <link rel="canonical" href="https://cetin.design/explorations/sole-designer-at-scale">
   <script>if(location.protocol!=='file:'&&/\/index\.html$|\.html$/.test(location.pathname)){history.replaceState(null,'',location.pathname.replace(/\/index\.html$/,'/').replace(/\.html$/,'')+location.search+location.hash);}</script>
   
   <!-- FAVICON (SVG MONOGRAM) -->
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2318181b'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23171717'/><text x='16' y='22' font-family='system-ui,-apple-system,sans-serif' font-size='16' font-weight='600' fill='%23ffffff' text-anchor='middle'>M</text></svg>">
   
   <!-- DM SANS: STRICTLY 400 AND 600 WEIGHTS ONLY -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400;1,9..40,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <style>
-    *,:before,:after,::backdrop{box-sizing:border-box;border:0 solid #e5e7eb}
-    html,:host{
-      -webkit-text-size-adjust:100%;
-      font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-      line-height:1.57142857;
-      scrollbar-gutter:stable;
-      overflow-y:scroll;
-      background-color:#fff;
-      color:#000;
+    :root {
+      --bg: #ffffff;
+      --surface: #fafafa;
+      --ink: #171717;
+      --ink-body: #3f3f46;
+      --ink-muted: #71717a;
+      --line: rgba(0, 0, 0, 0.08);
+      --line-strong: rgba(0, 0, 0, 0.14);
+      --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --measure: 640px;
     }
-    body{ margin:0; font-family:'DM Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; font-size:14px; line-height:22px; color:#000; -webkit-font-smoothing:antialiased; }
-    a{
-      text-underline-offset:2px;
-      text-decoration-line:underline;
-      text-decoration-color:#eeeff2;
-      text-decoration-thickness:2px;
-      color:inherit;
-      transition:text-decoration-color 0.2s cubic-bezier(0.4, 0, 0.2, 1), color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+    *, *::before, *::after {
+      box-sizing: border-box;
     }
-    a:hover{ text-decoration-color:#a1a1aa; color:#000; }
-    .wrap{
-      max-width:42rem;
-      margin-left:auto;
-      margin-right:auto;
-      padding-left:1.5rem;
-      padding-right:1.5rem;
-      padding-top:4rem;
-      padding-bottom:8rem;
+
+    html {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-text-size-adjust: 100%;
+      scrollbar-gutter: stable;
+      overflow-y: scroll;
     }
-    .top-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      padding-bottom:1.5rem;
-      border-bottom:1px solid #f4f4f6;
-      margin-bottom:3rem;
-      font-size:12px;
-      line-height:20px;
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink-body);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 26px;
+      font-weight: 400;
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
     }
-    .nav-back{
-      display:inline-flex;
-      align-items:center;
-      gap:0.5rem;
-      color:#71717a;
-      text-decoration:none;
-      font-weight:400;
+
+    ::selection {
+      background: rgba(23, 23, 23, 0.1);
+      color: var(--ink);
     }
-    .nav-back:hover{ color:#000; }
-    .meta-tag{
-      font-size:12px;
-      line-height:20px;
-      color:#a1a1aa;
-      font-variant-numeric:tabular-nums;
+
+    a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-decoration-color: rgba(0, 0, 0, 0.2);
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+      transition: text-decoration-color 0.16s ease, color 0.16s ease;
     }
-    h1{
-      font-size:24px;
-      line-height:32px;
-      font-weight:600;
-      letter-spacing:-0.02em;
-      color:#000;
-      margin-top:0;
-      margin-bottom:1rem;
+
+    a:hover {
+      text-decoration-color: var(--ink);
     }
-    .deck{
-      font-size:14px;
-      line-height:22px;
-      color:#71717a;
-      margin-bottom:2.5rem;
+
+    .wrap {
+      max-width: calc(var(--measure) + 48px);
+      margin: 0 auto;
+      padding: 64px 24px 120px;
     }
-    h2{
-      font-size:16px;
-      line-height:24px;
-      font-weight:600;
-      letter-spacing:-0.01em;
-      color:#000;
-      margin-top:3rem;
-      margin-bottom:0.75rem;
-    }
-    p{
-      font-size:14px;
-      line-height:22px;
-      color:#52525b;
-      margin-top:0;
-      margin-bottom:1.25rem;
-    }
-    p strong{ color:#000; font-weight:600; }
-    blockquote{
-      margin:1.75rem 0;
-      padding-left:1rem;
-      border-left:2px solid #e4e4e7;
-      color:#52525b;
-      font-size:14px;
-      line-height:22px;
-    }
-    .spec-box{
-      background:#fafafa;
-      border:1px solid #e4e4e7;
-      border-radius:8px;
-      padding:1.25rem 1.5rem;
-      margin:1.75rem 0;
-      font-size:12px;
-      line-height:20px;
-    }
-    .spec-header{
-      font-size:12px;
-      line-height:20px;
-      text-transform:uppercase;
-      letter-spacing:0.04em;
-      color:#71717a;
-      margin-bottom:0.75rem;
-      font-weight:600;
-      font-variant-numeric:tabular-nums;
-    }
-    .spec-table{
-      width:100%;
-      border-collapse:separate;
-      border-spacing:0;
-      margin:1rem 0 0 0;
-      border:1px solid #e4e4e7;
-      border-radius:6px;
-      overflow:hidden;
-      font-size:12px;
-      line-height:20px;
-    }
-    .spec-table th{
-      background:#f4f4f5;
-      color:#18181b;
-      font-weight:600;
-      text-align:left;
-      padding:8px 12px;
-      border-bottom:1px solid #e4e4e7;
-      line-height:20px;
-    }
-    .spec-table td{
-      padding:8px 12px;
-      border-bottom:1px solid #f4f4f6;
-      color:#52525b;
-      line-height:20px;
-      vertical-align:top;
-    }
-    .spec-table tr:last-child td{
-      border-bottom:none;
-    }
-    .spec-table td strong{
-      color:#000;
-      font-weight:600;
-    }
-    .footer-nav{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      border-top:1px solid #f4f4f6;
-      margin-top:4rem;
-      padding-top:2rem;
-      font-size:12px;
-      line-height:20px;
-    }
-    .footer-prev, .footer-next{
-      color:#71717a;
-      text-decoration:none;
-    }
-    .footer-prev:hover, .footer-next:hover{ color:#000; }
-  
-    /* GAVIN NELSON BLUR-TO-FOCUS CASCADE ENGINE (0.85s SPRING + 12px BLUR + 24px RISE) */
-    @keyframes gavinBlurMount {
-      0% {
-        opacity: 0;
-        filter: blur(12px);
-        transform: translate3d(0, 24px, 0);
-      }
-      100% {
-        opacity: 1;
-        filter: blur(0px);
-        transform: translate3d(0, 0, 0);
+
+    @media (max-width: 640px) {
+      .wrap {
+        padding: 40px 20px 96px;
       }
     }
 
     .top-nav {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.00s both;
-      will-change: transform, opacity, filter;
-    }
-    h1, .deck {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.10s both;
-      will-change: transform, opacity, filter;
-    }
-    h2, p, ul, ol, blockquote {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.20s both;
-      will-change: transform, opacity, filter;
-    }
-    .spec-box {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.30s both;
-      will-change: transform, opacity, filter;
-    }
-    .footer-nav {
-      animation: gavinBlurMount 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
-      will-change: transform, opacity, filter;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 52px;
+      font-size: 13px;
+      line-height: 20px;
     }
 
+    .nav-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink-muted);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .nav-back:hover {
+      color: var(--ink);
+    }
+
+    .meta-tag {
+      font-size: 13px;
+      line-height: 20px;
+      color: var(--ink-muted);
+    }
+
+    h1 {
+      margin: 0 0 12px 0;
+      font-size: 24px;
+      line-height: 32px;
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .deck {
+      margin: 0 0 36px 0;
+      font-size: 15px;
+      line-height: 26px;
+      color: var(--ink-muted);
+    }
+
+    h2 {
+      margin: 52px 0 16px 0;
+      font-size: 17px;
+      line-height: 26px;
+      font-weight: 600;
+      letter-spacing: -0.018em;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0 0 20px 0;
+      color: var(--ink-body);
+    }
+
+    strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    p code,
+    td code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 2px 5px;
+    }
+
+    blockquote {
+      margin: 28px 0;
+      padding: 2px 0 2px 18px;
+      border-left: 2px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 26px;
+    }
+
+    .spec-box {
+      margin: 28px 0 32px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .spec-header {
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--line);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      line-height: 16px;
+      color: var(--ink-muted);
+    }
+
+    .spec-box pre {
+      margin: 0;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 20px;
+      color: var(--ink);
+      tab-size: 2;
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      font-size: 13.5px;
+      line-height: 22px;
+      text-align: left;
+    }
+
+    .spec-table th {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--line-strong);
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--surface);
+      vertical-align: top;
+    }
+
+    .spec-table td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--line);
+      color: var(--ink-body);
+      vertical-align: top;
+    }
+
+    .spec-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .footer-nav {
+      margin-top: 72px;
+      padding-top: 24px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 14px;
+      line-height: 22px;
+    }
+
+    .footer-prev,
+    .footer-next {
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+
+    .footer-prev:hover,
+    .footer-next:hover {
+      color: var(--ink);
+    }
+
+    .footer-next {
+      color: var(--ink);
+      font-weight: 600;
+    }
   </style>
 </head>
 <body>
@@ -226,12 +268,12 @@
 
     <h1>Scaling Design Architecture Across 14 Enterprise Products Without the Bottleneck</h1>
     <p class="deck">
-      Scaling design headcount across autonomous squads accelerates UI fragmentation. Replacing manual screen drafting with a canonical floorplan taxonomy enables 14 engineering teams to ship consistent enterprise software without design blockers.
+      Scaling design headcount across autonomous product streams accelerates UI fragmentation. Replacing ad-hoc screen drafting with a canonical floorplan taxonomy and technical readiness gates enables one architect to govern 14+ enterprise products without becoming a sprint bottleneck.
     </p>
 
     <h2>Brooks’s Law Applied to Design Headcount</h2>
     <p>
-      Scaling design headcount across 14 squads increases communication overhead quadratically while degrading consistency. Fourteen independent designers produce divergent table behaviors, bespoke modal sizes, and conflicting validation rules.
+      Scaling design headcount across 14+ product lines increases communication overhead quadratically while degrading consistency. Independent designers working without shared structural constraints produce divergent table behaviors, bespoke modal sizes, and conflicting validation rules.
     </p>
     <p>
       Adding design headcount to unstandardized product development turns the design team into a blocking queue for every sprint.
@@ -296,13 +338,13 @@
 
     <h2>Throughput and Delivery Outcomes</h2>
     <p>
-      Decoupling feature development from design headcount produced measurable gains:
+      Decoupling product velocity from design headcount produced concrete workflow gains across 9+ active domain streams:
     </p>
     <p>
-      <strong>1. Screen Delivery Time:</strong> Standard screen assembly dropped from 14 hours to 2.5 hours per view by eliminating speculative wireframing.
+      <strong>1. Module Delivery Turnaround:</strong> Replacing manual Figma drafting with canonical floorplans, an executed Two-Gate technical lock with Lead Frontend Engineering, and a spec-constrained compilation pipeline compressed module turnaround from 12 to 13 days down to roughly 5 days.
     </p>
     <p>
-      <strong>2. Squad Autonomy:</strong> Fourteen engineering squads ship production features concurrently without waiting for visual asset handoffs, while the platform maintains strict visual and interaction cohesion.
+      <strong>2. Upstream PO Enablement:</strong> Training Product Owners through a 6-simulator assembly curriculum and locking container choice under a deterministic 5-Row Form Taxonomy removed layout guesswork before sprint estimation while keeping multi-product UX cohesive.
     </p>
 
     <div class="footer-nav">
